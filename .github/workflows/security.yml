@@ -1,0 +1,73 @@
+name: Security
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "17 6 * * 1" # Monday morning, so a new rule or advisory shows up without a commit
+
+permissions:
+  contents: read
+
+concurrency:
+  group: security-${{ github.ref }}
+  cancel-in-progress: true
+
+# Actions pinned to a commit; the comment carries the tag Dependabot tracks. The Semgrep image is pinned by digest
+# and bumped by hand (Dependabot does not read the image of a job).
+# There is no dependency audit: Cargo.toml has no dependency, and the mod has no package.json. The day one is
+# added, its audit comes with it.
+jobs:
+  semgrep:
+    name: Semgrep (code, secrets, workflows)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    container: semgrep/semgrep:1.184.0@sha256:cc1b68266f267878b39739373ea9985b9a78e5d64497dd875c8de100b22695ed
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # public/vendor is left out: it is xterm.js, third-party and minified, frozen with its hashes
+      # (public/vendor/xterm/README.md), and no scanner rule can be fixed there.
+      # Four audit rules of p/rust are left out, each a pointer to code to read rather than a flaw:
+      # unsafe-usage (the pseudo-terminals, the process table and the icon are raw system calls, each with its
+      # SAFETY line, since Dakor has no dependency), temp-dir (the attachments' folder, closed to other users,
+      # and tests), args and current-exe (the command line and the binary to copy, never a credential).
+      - name: Scan
+        run: >
+          semgrep scan --config p/rust --config p/javascript --config p/typescript --config p/secrets
+          --config p/github-actions
+          --exclude public/vendor
+          --exclude-rule rust.lang.security.unsafe-usage.unsafe-usage
+          --exclude-rule rust.lang.security.temp-dir.temp-dir
+          --exclude-rule rust.lang.security.args.args
+          --exclude-rule rust.lang.security.current-exe.current-exe
+          --error --sarif --output semgrep.sarif
+      - uses: github/codeql-action/upload-sarif@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4.39.4
+        if: always()
+        with:
+          sarif_file: semgrep.sarif
+          category: semgrep
+
+  gitleaks:
+    name: Gitleaks (secrets in history)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      # The official action needs a licence key for an organisation, so the release binary runs directly, pinned
+      # and checked against its published SHA-256.
+      - name: Install Gitleaks
+        run: |
+          curl -sSfL -o gitleaks.tar.gz https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz
+          echo "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  gitleaks.tar.gz" | sha256sum -c -
+          tar -xzf gitleaks.tar.gz gitleaks
+      - name: Scan the history
+        run: ./gitleaks git --config .gitleaks.toml --redact --verbose --no-banner

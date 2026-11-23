@@ -1,0 +1,3 @@
+{ "name": "dakor", "owner": { "name": "Kodetix" }, "plugins": [
+  { "name": "dakor", "source": "./mod", "description": "Companion mod for Dakor: usage, quota, instructions, what waits under the prompt" }
+] }

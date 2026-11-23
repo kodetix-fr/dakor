@@ -1,0 +1,11 @@
+node_modules/
+*.log
+.env
+.env.*
+# local runtime state and old logs: real session payloads, never committed
+spike/
+data/
+# types the Claude Code engine writes into a loaded mod folder
+**/.claude-plugin/types/
+# Rust build output
+/target

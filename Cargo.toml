@@ -1,0 +1,23 @@
+[package]
+name = "dakor"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+description = "A local control tower for the Claude Code sessions running on one machine."
+license = "MIT"
+repository = "https://github.com/kodetix-fr/dakor"
+publish = false
+
+# Standard library only: a crate needs a reason, written in docs/how-it-works.md.
+[dependencies]
+
+[lints.rust]
+unsafe_code = "deny"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true

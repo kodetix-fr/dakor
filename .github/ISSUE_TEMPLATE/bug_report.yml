@@ -1,0 +1,79 @@
+name: Bug report
+description: Something in Dakor does not behave as it should
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For a security vulnerability, do not open an issue: follow
+        [SECURITY.md](https://github.com/kodetix-fr/dakor/blob/main/SECURITY.md).
+
+        Do not paste a transcript, a command or a path that holds personal or confidential data.
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you expected, and what Dakor did instead. If the page showed an error, copy its text.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Start a session ...
+        2. Ask it to ...
+        3. ...
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Requests (permissions, questions, plans)
+        - Board and groups
+        - Session detail and thread
+        - Terminals in the page
+        - Messages sent to a session
+        - Companion mod
+        - Install and hooks
+        - Sign-in
+        - Look (skins, avatars)
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: system
+    attributes:
+      label: System and browser
+      placeholder: Windows 11, Firefox 140
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Dakor version or commit
+      description: Shown in the page's Settings.
+      placeholder: 0.1.0, or the commit you built
+    validations:
+      required: true
+
+  - type: input
+    id: claude
+    attributes:
+      label: Claude Code version
+      description: From `claude --version`.
+    validations:
+      required: true
+
+  - type: textarea
+    id: more
+    attributes:
+      label: Anything else
+      description: With `DAKOR_LOG=1`, Dakor records the hooks it receives; a line of it helps, once anything private is removed.

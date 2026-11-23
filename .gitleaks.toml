@@ -1,0 +1,8 @@
+# The default rules, minus public/vendor: it is xterm.js, third-party and minified, frozen with its hashes,
+# and a name in it (`FourKeyMap=`) reads as a key.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "xterm.js, third-party and minified"
+paths = ['''(^|/)public/vendor/''']

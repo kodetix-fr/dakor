@@ -1,0 +1,42 @@
+name: Feature request
+description: Suggest something Dakor should do
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Dakor stays small and local: one binary with no dependency, no server other than `127.0.0.1`, no
+        telemetry. An idea outside that frame may be declined; see the "Out of scope" section of
+        [docs/how-it-works.md](https://github.com/kodetix-fr/dakor/blob/main/docs/how-it-works.md#out-of-scope).
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do
+      description: The situation you run into, before any solution.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What you would like instead
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Anything you already tried
+      description: Existing tools or settings that come close but do not quite work.
+
+  - type: dropdown
+    id: dependency
+    attributes:
+      label: Does it need a crate, network access or a new way to answer a request?
+      options:
+        - "No"
+        - "Yes"
+        - I do not know
+    validations:
+      required: true
