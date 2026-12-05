@@ -25,8 +25,8 @@ lets you answer from there.
 - **Fewer interruptions**: permission rules suggested from what you approved by hand. Dakor shows
   them; it never writes your settings.
 
-Claude Code only, local only, one binary with no dependencies, Linux, macOS and Windows. Twenty skins, English
-and French.
+Claude Code only, local only, one binary with no dependencies, Linux, macOS and Windows. A light theme and a dark
+one, English and French.
 
 ## Try it
 

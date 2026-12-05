@@ -71,7 +71,7 @@ A few things that are easy to miss:
   its history. A deliberate simplification is marked `ponytail:` with its limit.
 - ASCII hyphen `-` everywhere, never an em dash or an en dash.
 - Commits in English, imperative, short.
-- Avatars: original drawings or CC0 only, OFL fonts.
+- Fonts under the SIL Open Font License only.
 
 ## Reporting a vulnerability
 

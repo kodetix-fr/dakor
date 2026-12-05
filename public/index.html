@@ -7,209 +7,41 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23141414'/%3E%3Ccircle cx='32' cy='32' r='21' fill='none' stroke='%23FFC21A' stroke-width='6'/%3E%3Cpath d='M22 33 L29 40 L43 24' fill='none' stroke='%23FFF' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style nonce="__NONCE__">
 /* ---- fonts: served by Dakor, SIL Open Font License, public/fonts ---- */
-@font-face { font-family: 'Atkinson Hyperlegible Next'; font-weight: 400 800; font-display: swap; src: url(/fonts/atkinsonhyperlegiblenext-400-800.woff2) format('woff2') }
-@font-face { font-family: 'Atkinson Hyperlegible Mono'; font-weight: 400 800; font-display: swap; src: url(/fonts/atkinsonhyperlegiblemono-400-800.woff2) format('woff2') }
-@font-face { font-family: 'Dela Gothic One'; font-weight: 400; font-display: swap; src: url(/fonts/delagothicone-400.woff2) format('woff2') }
-@font-face { font-family: 'IBM Plex Mono'; font-weight: 400; font-display: swap; src: url(/fonts/ibmplexmono-400.woff2) format('woff2') }
-@font-face { font-family: 'IBM Plex Mono'; font-weight: 700; font-display: swap; src: url(/fonts/ibmplexmono-700.woff2) format('woff2') }
-@font-face { font-family: 'Space Grotesk'; font-weight: 700; font-display: swap; src: url(/fonts/spacegrotesk-700.woff2) format('woff2') }
-@font-face { font-family: 'Archivo'; font-weight: 800; font-display: swap; src: url(/fonts/archivo-800.woff2) format('woff2') }
-@font-face { font-family: 'Fraunces'; font-weight: 600 800; font-display: swap; src: url(/fonts/fraunces-600-800.woff2) format('woff2') }
-@font-face { font-family: 'Archivo Black'; font-weight: 400; font-display: swap; src: url(/fonts/archivoblack-400.woff2) format('woff2') }
-@font-face { font-family: 'Silkscreen'; font-weight: 400; font-display: swap; src: url(/fonts/silkscreen-400.woff2) format('woff2') }
-@font-face { font-family: 'VT323'; font-weight: 400; font-display: swap; src: url(/fonts/vt323-400.woff2) format('woff2') }
-@font-face { font-family: 'Fredoka'; font-weight: 600; font-display: swap; src: url(/fonts/fredoka-600.woff2) format('woff2') }
-@font-face { font-family: 'DM Serif Display'; font-weight: 400; font-display: swap; src: url(/fonts/dmserifdisplay-400.woff2) format('woff2') }
-@font-face { font-family: 'IBM Plex Sans'; font-weight: 400 700; font-display: swap; src: url(/fonts/ibmplexsans-400-700.woff2) format('woff2') }
 @font-face { font-family: 'Geist'; font-weight: 400 700; font-display: swap; src: url(/fonts/geist-400-700.woff2) format('woff2') }
 @font-face { font-family: 'Geist Mono'; font-weight: 400 700; font-display: swap; src: url(/fonts/geistmono-400-700.woff2) format('woff2') }
 /* ---- skins: the only place colours, fonts, lines and shadows are written ---- */
-:root, [data-skin=manga] {
-  --font: 'Atkinson Hyperlegible Next', system-ui, sans-serif; --mono: 'Atkinson Hyperlegible Mono', ui-monospace, monospace; --fs: 16px; --focus: #2F6FE0;
-  --display: 'Dela Gothic One', sans-serif; --tape-font: var(--font); --pattern: radial-gradient(#E3E3E3 1px, transparent 1px); --pattern-size: 7px 7px;
-  --lvl-g: #1F9D5B; --lvl-y: #FFC21A; --lvl-o: #F08A24; --lvl-r: #E8341C; --scrim: rgba(20, 20, 20, .4);
-  --ink: #141414; --edge: #141414; --sel-edge: #141414; --paper: #FFFFFF; --page: #FFFFFF; --muted: #4A4A4A; --text2: #2A2A2A; --line: #C8C8C8; --line2: #8A8A8A;
-  --soft: #ECEEF2; --sel: #FFF4CC; --panel: #FAFAF7; --verified: #F1F5FD; --settled: #F4F4F4; --blueBg: #E4EDFB; --screen: #1C1F2B; --screenHead: #2A2F3F; --screenInk: #E6E6E6;
-  --green: #1B7A47; --okBg: #E1F4EA; --okInk: #16683D; --badBg: #FFE2DC; --danger: #A3200C; --ctxBg: #FFE9D2; --ctxInk: #8A4A12;
-  --accent: #FFC21A; --onAccent: #141414; --red: #C02A12; --onRed: #FFFFFF; --blue: #2457C5; --onBlue: #FFFFFF; --orange: #F08A24; --onOrange: #141414;
-  --primary: #141414; --onPrimary: #FFFFFF; --tape-bg: #141414; --tape-ink: #FFFFFF; --stop: #A3200C; --onStop: #FFFFFF;
-  --bw: 2px; --bw2: 3px; --r: 8px; --rs: 6px; --pill: 999px; --shadow: 5px 5px 0 #141414; --shadow-m: 4px 4px 0 #141414; --shadow-s: 3px 3px 0 #141414;
-  /* The groups' colours, the same in every skin: the avatars' palette (PALETTE in the script). */
+:root, [data-skin=glass] {
+  --font: 'Geist', system-ui, sans-serif; --mono: 'Geist Mono', ui-monospace, monospace; --fs: 15px; --focus: #4F55D6;
+  --display: var(--font); --tape-font: var(--font);
+  --lvl-g: #059669; --lvl-y: #D9A400; --lvl-o: #E07B00; --lvl-r: #DC2626; --scrim: rgba(20, 24, 38, .35);
+  --ink: #141826; --edge: rgba(20, 24, 38, .10); --sel-edge: #4F55D6; --paper: #F8F9FC; --page: #EEF1F7; --muted: #566076; --text2: #2A3042; --line: rgba(20, 24, 38, .09); --line2: rgba(20, 24, 38, .28);
+  --soft: #E6EAF2; --sel: #E8EAFD; --panel: #F3F5FA; --verified: #EAF0FD; --settled: #EDEFF4; --blueBg: #E3EAFC; --screen: #0B0E16; --screenHead: #151A26; --screenInk: #E6E9F2;
+  --green: #047857; --okBg: #DDF3EA; --okInk: #035E44; --badBg: #FCE4E5; --danger: #B4232A; --ctxBg: #FCEBD9; --ctxInk: #8A4300;
+  --accent: #4F55D6; --onAccent: #FFFFFF; --red: #C2262D; --onRed: #FFFFFF; --blue: #1D4ED8; --onBlue: #FFFFFF; --orange: #A35400; --onOrange: #FFFFFF;
+  --primary: #4F55D6; --onPrimary: #FFFFFF; --tape-bg: transparent; --tape-ink: #566076; --stop: #B4232A; --onStop: #FFFFFF;
+  --bw: 1px; --bw2: 1px; --r: 14px; --rs: 9px; --pill: 999px;
+  --shadow: inset 0 1px 0 rgba(255, 255, 255, .9), 0 10px 32px rgba(30, 41, 82, .10); --shadow-m: 0 0 0 2px #4F55D6; --shadow-s: 0 1px 2px rgba(31, 41, 75, .08);
+  /* Glass: what shows through a panel, its blur, and the light behind the page. */
+  --glass: rgba(255, 255, 255, .64); --glass2: rgba(255, 255, 255, .88); --glass-edge: rgba(255, 255, 255, .9); --blur: blur(22px) saturate(150%);
+  --sunk: rgba(20, 30, 60, .045); --chip: rgba(255, 255, 255, .72); --hover: rgba(20, 30, 60, .06); --code: rgba(20, 30, 60, .06); --sel-bg: rgba(79, 85, 214, .10);
+  --bg-image: radial-gradient(1100px 700px at 6% -12%, rgba(99, 102, 241, .20), transparent 60%), radial-gradient(900px 600px at 100% 0%, rgba(20, 184, 166, .14), transparent 55%), radial-gradient(1000px 700px at 55% 125%, rgba(236, 72, 153, .10), transparent 60%);
+  /* A session's state, on its tile and its line. */
+  --st-wait: #A35400; --st-watch: #B0186A; --st-read: #1D4ED8; --st-work: #047857; --st-asleep: #6D28D9; --st-idle: #566076; --st-infra: #B4232A;
+  /* The groups' colours, the same in both themes. */
   --hue0: #3D7BE0; --hue1: #8B5CF6; --hue2: #13A3A3; --hue3: #F06292; --hue4: #3BAA5C; --hue5: #F08A24; --hue6: #8A94A6;
 }
-[data-skin=manga-dark] {
-  --display: 'Dela Gothic One', sans-serif; --tape-font: var(--font); --pattern: radial-gradient(#262A36 1px, transparent 1px); --pattern-size: 7px 7px;
-  --ink: #ECECEC; --edge: #ECECEC; --sel-edge: #ECECEC; --paper: #1D2029; --page: #14161D; --muted: #B3B8C4; --text2: #D6D9E0; --line: #3A3F4D; --line2: #6B7080;
-  --soft: #2A2E3A; --sel: #3A3216; --panel: #181B23; --verified: #1B2540; --settled: #22252F; --blueBg: #1B2A4A; --screen: #0E1016; --screenHead: #1A1D27; --screenInk: #E6E6E6;
-  --green: #5FCB91; --okBg: #173826; --okInk: #7FD6A8; --badBg: #3D1A15; --danger: #FF7A66; --ctxBg: #3A2814; --ctxInk: #F2B27A;
-  --accent: #FFC21A; --onAccent: #141414; --red: #C02A12; --onRed: #FFFFFF; --blue: #2457C5; --onBlue: #FFFFFF; --orange: #F08A24; --onOrange: #141414;
-  --primary: #ECECEC; --onPrimary: #1D2029; --tape-bg: #ECECEC; --tape-ink: #1D2029; --stop: #A3200C; --onStop: #FFFFFF;
-  --bw: 2px; --bw2: 3px; --r: 8px; --rs: 6px; --pill: 999px; --shadow: 5px 5px 0 #ECECEC; --shadow-m: 4px 4px 0 #ECECEC; --shadow-s: 3px 3px 0 #ECECEC;
-}
-[data-skin=pro] {
-  --display: var(--font); --mono: 'IBM Plex Mono', ui-monospace, monospace; --fs: 15px; --tape-font: var(--font); --pattern: none; --pattern-size: auto;
-  --ink: #1A1D23; --edge: #DDE1E7; --sel-edge: #4F46E5; --paper: #FFFFFF; --page: #F5F6F8; --muted: #5B6270; --text2: #2B2F38; --line: #E2E5EA; --line2: #A0A7B4;
-  --soft: #EEF0F4; --sel: #EEF2FF; --panel: #FAFBFC; --verified: #F1F5FF; --settled: #F5F6F8; --blueBg: #EEF2FF; --screen: #111827; --screenHead: #1F2937; --screenInk: #E6E6E6;
-  --green: #15803D; --okBg: #DCFCE7; --okInk: #166534; --badBg: #FEE2E2; --danger: #B91C1C; --ctxBg: #FFEDD5; --ctxInk: #9A3412;
-  --accent: #4F46E5; --onAccent: #FFFFFF; --red: #DC2626; --onRed: #FFFFFF; --blue: #2563EB; --onBlue: #FFFFFF; --orange: #F59E0B; --onOrange: #1A1D23;
-  --primary: #4F46E5; --onPrimary: #FFFFFF; --tape-bg: transparent; --tape-ink: #5B6270; --stop: #B91C1C; --onStop: #FFFFFF;
-  --bw: 1px; --bw2: 1px; --r: 10px; --rs: 6px; --pill: 8px; --shadow: 0 1px 2px rgba(16,24,40,.06), 0 4px 12px rgba(16,24,40,.06); --shadow-m: 0 0 0 2px #4F46E5; --shadow-s: 0 1px 2px rgba(16,24,40,.08);
-}
-[data-skin=pro-dark] {
-  --display: var(--font); --mono: 'IBM Plex Mono', ui-monospace, monospace; --fs: 15px; --tape-font: var(--font); --pattern: none; --pattern-size: auto;
-  --ink: #E6E8EC; --edge: #2A2F38; --sel-edge: #818CF8; --paper: #16191F; --page: #0F1115; --muted: #9AA3B2; --text2: #C9CED8; --line: #262B33; --line2: #4A5260;
-  --soft: #1E222A; --sel: #1E2140; --panel: #13161B; --verified: #172036; --settled: #181B21; --blueBg: #172036; --screen: #0A0C10; --screenHead: #161A21; --screenInk: #E6E6E6;
-  --green: #4ADE80; --okBg: #12301F; --okInk: #6EE7A0; --badBg: #3A1518; --danger: #F87171; --ctxBg: #33240F; --ctxInk: #FBBF77;
-  --accent: #818CF8; --onAccent: #0F1115; --red: #DC2626; --onRed: #FFFFFF; --blue: #2563EB; --onBlue: #FFFFFF; --orange: #F59E0B; --onOrange: #0F1115;
-  --primary: #818CF8; --onPrimary: #0F1115; --tape-bg: transparent; --tape-ink: #9AA3B2; --stop: #DC2626; --onStop: #FFFFFF;
-  --bw: 1px; --bw2: 1px; --r: 10px; --rs: 6px; --pill: 8px; --shadow: 0 1px 2px rgba(0,0,0,.4), 0 4px 12px rgba(0,0,0,.25); --shadow-m: 0 0 0 2px #818CF8; --shadow-s: 0 1px 2px rgba(0,0,0,.4);
-}
-[data-skin=cockpit] {
-  --display: 'Space Grotesk', var(--font); --mono: 'IBM Plex Mono', ui-monospace, monospace; --fs: 15px; --tape-font: 'Space Grotesk', var(--font);
-  --pattern: linear-gradient(rgba(120,160,200,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(120,160,200,.07) 1px, transparent 1px); --pattern-size: 24px 24px;
-  --ink: #E6EDF3; --edge: #2A3441; --sel-edge: #22D3EE; --paper: #121821; --page: #0B0F14; --muted: #8B98A8; --text2: #C9D3DE; --line: #243040; --line2: #4A5768;
-  --soft: #1A2230; --sel: #10263A; --panel: #0F141B; --verified: #0F2236; --settled: #161C25; --blueBg: #0F2236; --screen: #06090D; --screenHead: #111821; --screenInk: #E6E6E6;
-  --green: #3FB950; --okBg: #12291A; --okInk: #56D364; --badBg: #3A1417; --danger: #FF7B72; --ctxBg: #33240F; --ctxInk: #F0B35A;
-  --accent: #22D3EE; --onAccent: #04121A; --red: #DA3633; --onRed: #FFFFFF; --blue: #1F6FEB; --onBlue: #FFFFFF; --orange: #F0883E; --onOrange: #0B0F14;
-  --primary: #22D3EE; --onPrimary: #04121A; --tape-bg: transparent; --tape-ink: #22D3EE; --stop: #DA3633; --onStop: #FFFFFF;
-  --bw: 1px; --bw2: 1px; --r: 8px; --rs: 6px; --pill: 6px; --shadow: 0 0 0 1px #2A3441; --shadow-m: 0 0 0 2px #22D3EE; --shadow-s: none;
-}
-[data-skin=suisse] {
-  --display: 'Archivo', var(--font); --tape-font: 'Archivo', var(--font); --pattern: none; --pattern-size: auto;
-  --ink: #111111; --edge: #111111; --sel-edge: #E30613; --paper: #FFFFFF; --page: #FFFFFF; --muted: #555555; --text2: #222222; --line: #DDDDDD; --line2: #999999;
-  --soft: #F2F2F2; --sel: #F2F2F2; --panel: #FAFAFA; --verified: #F7F7F7; --settled: #F7F7F7; --blueBg: #F2F2F2; --screen: #111111; --screenHead: #222222; --screenInk: #E6E6E6;
-  --green: #1F7A3A; --okBg: #EAF5EE; --okInk: #1F7A3A; --badBg: #FDECEC; --danger: #C8102E; --ctxBg: #FFF3E5; --ctxInk: #8A4A12;
-  --accent: #E30613; --onAccent: #FFFFFF; --red: #E30613; --onRed: #FFFFFF; --blue: #111111; --onBlue: #FFFFFF; --orange: #F28C28; --onOrange: #111111;
-  --primary: #111111; --onPrimary: #FFFFFF; --tape-bg: transparent; --tape-ink: #111111; --stop: #C8102E; --onStop: #FFFFFF;
-  --bw: 1px; --bw2: 2px; --r: 0px; --rs: 0px; --pill: 0px; --shadow: none; --shadow-m: 0 0 0 2px #E30613; --shadow-s: none;
-}
-[data-skin=editorial] {
-  --display: 'Fraunces', Georgia, serif; --tape-font: 'Fraunces', Georgia, serif; --pattern: none; --pattern-size: auto;
-  --ink: #1F1A14; --edge: #1F1A14; --sel-edge: #B5532B; --paper: #FFFDF8; --page: #F6F1E7; --muted: #6B5E4B; --text2: #2E271E; --line: #E3D9C6; --line2: #A8987C;
-  --soft: #EFE7D7; --sel: #F3E3C8; --panel: #FBF7EE; --verified: #EEF1F6; --settled: #F1EBDF; --blueBg: #E8EDF5; --screen: #231E18; --screenHead: #3A3128; --screenInk: #E6E6E6;
-  --green: #2F6B3A; --okBg: #E5EFE3; --okInk: #2F6B3A; --badBg: #F6E1D9; --danger: #9C2B14; --ctxBg: #F8E7CF; --ctxInk: #7A4513;
-  --accent: #B5532B; --onAccent: #FFFDF8; --red: #A8341C; --onRed: #FFFFFF; --blue: #2F4B7C; --onBlue: #FFFFFF; --orange: #C97B2E; --onOrange: #1F1A14;
-  --primary: #1F1A14; --onPrimary: #FFFDF8; --tape-bg: transparent; --tape-ink: #9C4724; --stop: #9C2B14; --onStop: #FFFFFF;
-  --bw: 1px; --bw2: 1px; --r: 2px; --rs: 2px; --pill: 2px; --shadow: 0 1px 0 #E3D9C6; --shadow-m: 0 0 0 2px #B5532B; --shadow-s: none;
-}
-[data-skin=foret] {
-  --display: 'DM Serif Display', Georgia, serif; --tape-font: 'DM Serif Display', Georgia, serif; --pattern: none; --pattern-size: auto;
-  --ink: #1E2B22; --edge: #2F4A36; --sel-edge: #2F4A36; --paper: #FBFCF8; --page: #EEF1E8; --muted: #5A6B5E; --text2: #26352B; --line: #D5DDCF; --line2: #94A596;
-  --soft: #E3EADB; --sel: #E6EFD5; --panel: #F4F7EF; --verified: #E7EEF2; --settled: #EDF0E8; --blueBg: #E3ECF0; --screen: #18231B; --screenHead: #26352B; --screenInk: #E6E6E6;
-  --green: #2E7D4F; --okBg: #E1F0E3; --okInk: #23633D; --badBg: #F6E2DA; --danger: #A3402A; --ctxBg: #F6E9D3; --ctxInk: #7A4F12;
-  --accent: #C8A24B; --onAccent: #1E2B22; --red: #B5462E; --onRed: #FFFFFF; --blue: #3B6E8F; --onBlue: #FFFFFF; --orange: #D98E3A; --onOrange: #1E2B22;
-  --primary: #2F4A36; --onPrimary: #FBFCF8; --tape-bg: #2F4A36; --tape-ink: #FBFCF8; --stop: #A3402A; --onStop: #FFFFFF;
-  --bw: 1.5px; --bw2: 2px; --r: 14px; --rs: 10px; --pill: 999px; --shadow: 0 2px 0 #D5DDCF, 0 8px 20px rgba(30,43,34,.06); --shadow-m: 0 0 0 2px #C8A24B; --shadow-s: none;
-}
-[data-skin=brutal] {
-  --display: 'Archivo Black', var(--font); --tape-font: 'Archivo Black', var(--font); --pattern: radial-gradient(rgba(0,0,0,.13) 1.5px, transparent 1.5px); --pattern-size: 14px 14px;
-  --ink: #000000; --edge: #000000; --sel-edge: #000000; --paper: #FFFFFF; --page: #FDF2E9; --muted: #333333; --text2: #111111; --line: #555555; --line2: #000000;
-  --soft: #E0F7FA; --sel: #FFE600; --panel: #C7F9CC; --verified: #A0E7FF; --settled: #EEEEEE; --blueBg: #A0E7FF; --screen: #000000; --screenHead: #222222; --screenInk: #E6E6E6;
-  --green: #00703C; --okBg: #B8F5C9; --okInk: #00552D; --badBg: #FFB3C1; --danger: #9A0024; --ctxBg: #FFD6A5; --ctxInk: #7A3B00;
-  --accent: #FF5CA8; --onAccent: #000000; --red: #FF3B30; --onRed: #000000; --blue: #3D7CFF; --onBlue: #000000; --orange: #FF9F1C; --onOrange: #000000;
-  --primary: #000000; --onPrimary: #FFE600; --tape-bg: #FF5CA8; --tape-ink: #000000; --stop: #B0002A; --onStop: #FFFFFF;
-  --bw: 3px; --bw2: 4px; --r: 0px; --rs: 0px; --pill: 0px; --shadow: 8px 8px 0 #000000; --shadow-m: 6px 6px 0 #000000; --shadow-s: 4px 4px 0 #000000;
-}
-[data-skin=arcade] {
-  --display: 'Silkscreen', var(--font); --mono: 'IBM Plex Mono', ui-monospace, monospace; --tape-font: 'Silkscreen', var(--font);
-  --pattern: linear-gradient(rgba(255,46,151,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(0,229,255,.06) 1px, transparent 1px); --pattern-size: 32px 32px;
-  --ink: #F5E9FF; --edge: #7B2FF7; --sel-edge: #00E5FF; --paper: #1D0A38; --page: #120424; --muted: #B9A4D9; --text2: #E7D9FF; --line: #3A1D66; --line2: #6A4A9A;
-  --soft: #2A1150; --sel: #3A0F4F; --panel: #170630; --verified: #10214A; --settled: #24113F; --blueBg: #10214A; --screen: #08020F; --screenHead: #1D0A38; --screenInk: #E6E6E6;
-  --green: #39FF88; --okBg: #0E3322; --okInk: #39FF88; --badBg: #3F0A26; --danger: #FF6B9E; --ctxBg: #3A2208; --ctxInk: #FFB347;
-  --accent: #FF2E97; --onAccent: #120424; --red: #FF3864; --onRed: #120424; --blue: #00E5FF; --onBlue: #120424; --orange: #FFB347; --onOrange: #120424;
-  --primary: #00E5FF; --onPrimary: #120424; --tape-bg: transparent; --tape-ink: #FF5CAE; --stop: #FF3864; --onStop: #120424;
-  --bw: 2px; --bw2: 2px; --r: 6px; --rs: 4px; --pill: 6px; --shadow: 0 0 0 1px #7B2FF7, 0 0 18px rgba(123,47,247,.45); --shadow-m: 0 0 0 2px #00E5FF, 0 0 16px rgba(0,229,255,.5); --shadow-s: 0 0 10px rgba(255,46,151,.4);
-}
-[data-skin=phosphore] {
-  --font: 'Atkinson Hyperlegible Mono', ui-monospace, monospace; --display: 'VT323', monospace; --tape-font: 'VT323', monospace;
-  --pattern: repeating-linear-gradient(0deg, rgba(0,255,102,.035) 0 1px, transparent 1px 3px); --pattern-size: auto;
-  --ink: #7CFF9B; --edge: #1F6B33; --sel-edge: #7CFF9B; --paper: #0A120A; --page: #050805; --muted: #4FB86A; --text2: #9DFFB3; --line: #173D22; --line2: #2E7A45;
-  --soft: #0F1F12; --sel: #133A1C; --panel: #081008; --verified: #0C1F12; --settled: #0C150C; --blueBg: #0C1F12; --screen: #020402; --screenHead: #0A120A; --screenInk: #9DFFB3;
-  --green: #7CFF9B; --okBg: #0F2A16; --okInk: #7CFF9B; --badBg: #2A1208; --danger: #FF6B4A; --ctxBg: #2A2108; --ctxInk: #FFB000;
-  --accent: #FFB000; --onAccent: #050805; --red: #FF6B4A; --onRed: #050805; --blue: #4FD1FF; --onBlue: #050805; --orange: #FFB000; --onOrange: #050805;
-  --primary: #7CFF9B; --onPrimary: #050805; --tape-bg: transparent; --tape-ink: #FFB000; --stop: #FF6B4A; --onStop: #050805;
-  --bw: 1px; --bw2: 1px; --r: 0px; --rs: 0px; --pill: 0px; --shadow: 0 0 0 1px #1F6B33; --shadow-m: 0 0 0 1px #7CFF9B, 0 0 12px rgba(124,255,155,.35); --shadow-s: none;
-}
-[data-skin=pastel] {
-  --display: 'Fredoka', var(--font); --tape-font: 'Fredoka', var(--font); --pattern: radial-gradient(#F6D9EA 1.2px, transparent 1.2px); --pattern-size: 18px 18px;
-  --ink: #3B2E4A; --edge: #E2CFEE; --sel-edge: #D2479A; --paper: #FFFFFF; --page: #FFF6FB; --muted: #6E5E80; --text2: #4A3B5C; --line: #EFE3F6; --line2: #C8B4D8;
-  --soft: #F4ECFA; --sel: #FDE7F3; --panel: #FBF6FF; --verified: #EEF4FF; --settled: #F7F2FA; --blueBg: #EAF1FF; --screen: #2B2238; --screenHead: #3B2E4A; --screenInk: #E6E6E6;
-  --green: #217A52; --okBg: #E3F7EE; --okInk: #1F7A50; --badBg: #FFE3E8; --danger: #B5304F; --ctxBg: #FFF0DD; --ctxInk: #8A4F10;
-  --accent: #FF8FC7; --onAccent: #3B2E4A; --red: #F0657F; --onRed: #2E1F3A; --blue: #7FA8FF; --onBlue: #22183A; --orange: #FFB86B; --onOrange: #3B2E4A;
-  --primary: #7C4DEB; --onPrimary: #FFFFFF; --tape-bg: #F4ECFA; --tape-ink: #6B3FD6; --stop: #B5304F; --onStop: #FFFFFF;
-  --bw: 2px; --bw2: 2px; --r: 18px; --rs: 12px; --pill: 999px; --shadow: 0 6px 18px rgba(124,77,235,.12); --shadow-m: 0 0 0 3px #FFB3DA; --shadow-s: 0 3px 10px rgba(124,77,235,.12);
-}
-[data-skin=contraste] {
-  --display: var(--font); --fs: 18px; --tape-font: var(--font); --pattern: none; --pattern-size: auto; --focus: #FFE600;
-  --ink: #FFFFFF; --edge: #FFFFFF; --sel-edge: #FFE600; --paper: #000000; --page: #000000; --muted: #E0E0E0; --text2: #FFFFFF; --line: #FFFFFF; --line2: #FFFFFF;
-  --soft: #1A1A1A; --sel: #332B00; --panel: #000000; --verified: #001A33; --settled: #1A1A1A; --blueBg: #001A33; --screen: #000000; --screenHead: #1A1A1A; --screenInk: #FFFFFF;
-  --green: #7CFF7C; --okBg: #003300; --okInk: #7CFF7C; --badBg: #330000; --danger: #FF8080; --ctxBg: #332200; --ctxInk: #FFD966;
-  --accent: #FFE600; --onAccent: #000000; --red: #FF8080; --onRed: #000000; --blue: #80C8FF; --onBlue: #000000; --orange: #FFB347; --onOrange: #000000;
-  --primary: #FFE600; --onPrimary: #000000; --tape-bg: #FFFFFF; --tape-ink: #000000; --stop: #FF8080; --onStop: #000000;
-  --bw: 2px; --bw2: 3px; --r: 4px; --rs: 4px; --pill: 4px; --shadow: none; --shadow-m: 0 0 0 3px #FFE600; --shadow-s: none;
-}
-[data-skin=graphite] {
-  --font: 'IBM Plex Sans', system-ui, sans-serif; --display: var(--font); --mono: 'IBM Plex Mono', ui-monospace, monospace; --fs: 15px; --tape-font: var(--font); --pattern: none; --pattern-size: auto;
-  --ink: #E4E6E8; --edge: #2E3236; --sel-edge: #4C8DFF; --paper: #1A1C1E; --page: #121314; --muted: #A1A7AE; --text2: #CDD1D5; --line: #2B2E32; --line2: #4B5056;
-  --soft: #212427; --sel: #1C2A3F; --panel: #16181A; --verified: #172238; --settled: #1B1D20; --blueBg: #172238; --screen: #0B0C0D; --screenHead: #1A1C1E; --screenInk: #E6E6E6;
-  --green: #4ADE80; --okBg: #12301F; --okInk: #6EE7A0; --badBg: #3A1518; --danger: #F87171; --ctxBg: #33240F; --ctxInk: #FBBF77;
-  --accent: #4C8DFF; --onAccent: #0B1220; --red: #DC2626; --onRed: #FFFFFF; --blue: #2563EB; --onBlue: #FFFFFF; --orange: #F59E0B; --onOrange: #121314;
-  --primary: #4C8DFF; --onPrimary: #0B1220; --tape-bg: transparent; --tape-ink: #A1A7AE; --stop: #DC2626; --onStop: #FFFFFF;
-  --bw: 1px; --bw2: 1px; --r: 6px; --rs: 4px; --pill: 6px; --shadow: 0 0 0 1px #2E3236; --shadow-m: 0 0 0 2px #4C8DFF; --shadow-s: none;
-}
-[data-skin=ardoise] {
-  --font: 'IBM Plex Sans', system-ui, sans-serif; --display: var(--font); --mono: 'IBM Plex Mono', ui-monospace, monospace; --fs: 15px; --tape-font: var(--font); --pattern: none; --pattern-size: auto;
-  --ink: #16202A; --edge: #D3DAE1; --sel-edge: #0F766E; --paper: #FFFFFF; --page: #F3F5F7; --muted: #536170; --text2: #26323E; --line: #DCE2E8; --line2: #9AA6B2;
-  --soft: #EAEEF2; --sel: #E6F4F2; --panel: #F8FAFB; --verified: #EEF4FB; --settled: #F1F4F6; --blueBg: #E8F0FA; --screen: #16202A; --screenHead: #26323E; --screenInk: #E6E6E6;
-  --green: #15803D; --okBg: #DCFCE7; --okInk: #166534; --badBg: #FDE8E8; --danger: #B91C1C; --ctxBg: #FFEDD5; --ctxInk: #9A3412;
-  --accent: #0F766E; --onAccent: #FFFFFF; --red: #C62828; --onRed: #FFFFFF; --blue: #1D4ED8; --onBlue: #FFFFFF; --orange: #D97706; --onOrange: #16202A;
-  --primary: #0F766E; --onPrimary: #FFFFFF; --tape-bg: transparent; --tape-ink: #536170; --stop: #B91C1C; --onStop: #FFFFFF;
-  --bw: 1px; --bw2: 1px; --r: 8px; --rs: 6px; --pill: 6px; --shadow: 0 1px 2px rgba(16,32,48,.08), 0 4px 12px rgba(16,32,48,.05); --shadow-m: 0 0 0 2px #0F766E; --shadow-s: 0 1px 2px rgba(16,32,48,.08);
-}
-[data-skin=encre] {
-  --font: 'Geist', system-ui, sans-serif; --display: var(--font); --mono: 'Geist Mono', ui-monospace, monospace; --fs: 15px; --tape-font: var(--font); --pattern: none; --pattern-size: auto;
-  --ink: #0A0A0A; --edge: #E5E5E5; --sel-edge: #0A0A0A; --paper: #FFFFFF; --page: #FAFAFA; --muted: #5E5E5E; --text2: #222222; --line: #EAEAEA; --line2: #A3A3A3;
-  --soft: #F4F4F4; --sel: #F0F0F0; --panel: #FAFAFA; --verified: #F0F6FF; --settled: #F5F5F5; --blueBg: #EBF3FF; --screen: #0A0A0A; --screenHead: #1A1A1A; --screenInk: #EDEDED;
-  --green: #16803C; --okBg: #E6F6EA; --okInk: #12672F; --badBg: #FDECEC; --danger: #C2272D; --ctxBg: #FFF4E0; --ctxInk: #8A4B00;
-  --accent: #0070F3; --onAccent: #FFFFFF; --red: #D93036; --onRed: #FFFFFF; --blue: #0062D1; --onBlue: #FFFFFF; --orange: #F5A524; --onOrange: #0A0A0A;
-  --primary: #0A0A0A; --onPrimary: #FFFFFF; --tape-bg: transparent; --tape-ink: #5E5E5E; --stop: #D93036; --onStop: #FFFFFF;
-  --bw: 1px; --bw2: 1px; --r: 8px; --rs: 6px; --pill: 999px; --shadow: 0 0 0 1px #EAEAEA, 0 2px 4px rgba(0,0,0,.04); --shadow-m: 0 0 0 2px #0A0A0A; --shadow-s: none;
-}
-[data-skin=encre-nuit] {
-  --font: 'Geist', system-ui, sans-serif; --display: var(--font); --mono: 'Geist Mono', ui-monospace, monospace; --fs: 15px; --tape-font: var(--font); --pattern: none; --pattern-size: auto;
-  --ink: #EDEDED; --edge: #262626; --sel-edge: #EDEDED; --paper: #0A0A0A; --page: #000000; --muted: #A1A1A1; --text2: #D4D4D4; --line: #1F1F1F; --line2: #454545;
-  --soft: #161616; --sel: #1C1C1C; --panel: #050505; --verified: #0D1A2B; --settled: #111111; --blueBg: #0D1A2B; --screen: #000000; --screenHead: #111111; --screenInk: #EDEDED;
-  --green: #62C073; --okBg: #0F2A18; --okInk: #62C073; --badBg: #2E1112; --danger: #FF6166; --ctxBg: #2B1E08; --ctxInk: #F5A524;
-  --accent: #3291FF; --onAccent: #000000; --red: #D93036; --onRed: #FFFFFF; --blue: #0062D1; --onBlue: #FFFFFF; --orange: #F5A524; --onOrange: #000000;
-  --primary: #EDEDED; --onPrimary: #0A0A0A; --tape-bg: transparent; --tape-ink: #A1A1A1; --stop: #D93036; --onStop: #FFFFFF;
-  --bw: 1px; --bw2: 1px; --r: 8px; --rs: 6px; --pill: 999px; --shadow: 0 0 0 1px #262626; --shadow-m: 0 0 0 2px #EDEDED; --shadow-s: none;
-}
-[data-skin=polaire] {
-  --display: var(--font); --tape-font: var(--font); --pattern: none; --pattern-size: auto;
-  --ink: #2E3440; --edge: #D8DEE9; --sel-edge: #4C6E99; --paper: #FFFFFF; --page: #ECEFF4; --muted: #4C566A; --text2: #3B4252; --line: #D8DEE9; --line2: #A3ABB9;
-  --soft: #E5E9F0; --sel: #E3ECF5; --panel: #F5F7FA; --verified: #E8EEF6; --settled: #EEF1F5; --blueBg: #E3ECF5; --screen: #2E3440; --screenHead: #3B4252; --screenInk: #ECEFF4;
-  --green: #3F6A2E; --okBg: #E4EEDC; --okInk: #3F6A2E; --badBg: #F5E3E5; --danger: #9A3F48; --ctxBg: #F7E6DD; --ctxInk: #8A4A2E;
-  --accent: #4C6E99; --onAccent: #FFFFFF; --red: #A94F58; --onRed: #FFFFFF; --blue: #4C6E99; --onBlue: #FFFFFF; --orange: #D08770; --onOrange: #1F232B;
-  --primary: #4C6E99; --onPrimary: #FFFFFF; --tape-bg: transparent; --tape-ink: #4C566A; --stop: #A94F58; --onStop: #FFFFFF;
-  --bw: 1px; --bw2: 1px; --r: 8px; --rs: 6px; --pill: 8px; --shadow: 0 1px 3px rgba(46,52,64,.08); --shadow-m: 0 0 0 2px #4C6E99; --shadow-s: none;
-}
-[data-skin=polaire-nuit] {
-  --display: var(--font); --tape-font: var(--font); --pattern: none; --pattern-size: auto;
-  --ink: #ECEFF4; --edge: #4C566A; --sel-edge: #88C0D0; --paper: #3B4252; --page: #2E3440; --muted: #C0C8D6; --text2: #E5E9F0; --line: #434C5E; --line2: #616E88;
-  --soft: #434C5E; --sel: #3E4A61; --panel: #333A47; --verified: #39465C; --settled: #363D4A; --blueBg: #39465C; --screen: #242933; --screenHead: #2E3440; --screenInk: #ECEFF4;
-  --green: #A3BE8C; --okBg: #3C4A3E; --okInk: #B5D29E; --badBg: #4E3A40; --danger: #F0A3AA; --ctxBg: #4A3E36; --ctxInk: #EBCB8B;
-  --accent: #88C0D0; --onAccent: #2E3440; --red: #A94F58; --onRed: #FFFFFF; --blue: #81A1C1; --onBlue: #2E3440; --orange: #D08770; --onOrange: #1F232B;
-  --primary: #88C0D0; --onPrimary: #2E3440; --tape-bg: transparent; --tape-ink: #C0C8D6; --stop: #A94F58; --onStop: #FFFFFF;
-  --bw: 1px; --bw2: 1px; --r: 8px; --rs: 6px; --pill: 8px; --shadow: 0 1px 3px rgba(0,0,0,.25); --shadow-m: 0 0 0 2px #88C0D0; --shadow-s: none;
-}
-[data-skin=contraste-clair] {
-  --display: var(--font); --fs: 18px; --tape-font: var(--font); --pattern: none; --pattern-size: auto; --focus: #0000C8;
-  --ink: #000000; --edge: #000000; --sel-edge: #0000C8; --paper: #FFFFFF; --page: #FFFFFF; --muted: #1F1F1F; --text2: #000000; --line: #000000; --line2: #000000;
-  --soft: #F0F0F0; --sel: #FFF3B0; --panel: #FFFFFF; --verified: #E6EEFF; --settled: #F0F0F0; --blueBg: #E6EEFF; --screen: #000000; --screenHead: #1A1A1A; --screenInk: #FFFFFF;
-  --green: #006B1F; --okBg: #DFF5E3; --okInk: #004D16; --badBg: #FFE0E0; --danger: #8A0000; --ctxBg: #FFEBCC; --ctxInk: #6B3A00;
-  --accent: #0000C8; --onAccent: #FFFFFF; --red: #B00000; --onRed: #FFFFFF; --blue: #0000C8; --onBlue: #FFFFFF; --orange: #8A4B00; --onOrange: #FFFFFF;
-  --primary: #000000; --onPrimary: #FFFFFF; --tape-bg: #000000; --tape-ink: #FFFFFF; --stop: #B00000; --onStop: #FFFFFF;
-  --bw: 2px; --bw2: 3px; --r: 4px; --rs: 4px; --pill: 4px; --shadow: none; --shadow-m: 0 0 0 3px #0000C8; --shadow-s: none;
+[data-skin=glass-dark] {
+  --lvl-g: #5EE0A0; --lvl-y: #FFD23F; --lvl-o: #FFB547; --lvl-r: #FF8A8A; --scrim: rgba(0, 0, 0, .55); --focus: #9AA8FF;
+  --ink: #E7EAF3; --edge: rgba(255, 255, 255, .09); --sel-edge: #9AA8FF; --paper: #161922; --page: #0A0C13; --muted: #A9B0C4; --text2: #CDD2E0; --line: rgba(255, 255, 255, .08); --line2: rgba(255, 255, 255, .26);
+  --soft: #1E2130; --sel: #23264A; --panel: #12141C; --verified: #182038; --settled: #1A1D27; --blueBg: #182038; --screen: #0B0E16; --screenHead: #151A26; --screenInk: #E6E9F2;
+  --green: #5EE0A0; --okBg: #123224; --okInk: #6EE7B0; --badBg: #3A1A20; --danger: #FF8A8A; --ctxBg: #33240F; --ctxInk: #FBBF77;
+  --accent: #9AA8FF; --onAccent: #0A0C13; --red: #C7333A; --onRed: #FFFFFF; --blue: #3B63E0; --onBlue: #FFFFFF; --orange: #FFB547; --onOrange: #0A0C13;
+  --primary: #9AA8FF; --onPrimary: #0A0C13; --tape-bg: transparent; --tape-ink: #A9B0C4; --stop: #C7333A; --onStop: #FFFFFF;
+  --shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 10px 40px rgba(0, 0, 0, .35); --shadow-m: 0 0 0 2px #9AA8FF; --shadow-s: 0 1px 2px rgba(0, 0, 0, .4);
+  --glass: rgba(255, 255, 255, .055); --glass2: rgba(20, 23, 34, .86); --glass-edge: rgba(255, 255, 255, .09);
+  --sunk: rgba(0, 0, 0, .22); --chip: rgba(255, 255, 255, .04); --hover: rgba(255, 255, 255, .07); --code: rgba(0, 0, 0, .34); --sel-bg: rgba(154, 168, 255, .12);
+  --bg-image: radial-gradient(1100px 700px at 6% -12%, rgba(99, 102, 241, .30), transparent 60%), radial-gradient(900px 600px at 100% 0%, rgba(20, 184, 166, .18), transparent 55%), radial-gradient(1000px 700px at 55% 125%, rgba(236, 72, 153, .14), transparent 60%);
+  --st-wait: #FFB547; --st-watch: #F9A8D4; --st-read: #7DB4FF; --st-work: #5EE0A0; --st-asleep: #C4B5FD; --st-idle: #A9B0C4; --st-infra: #FF8A8A;
 }
 /* ---- end of skins ---- */
 .dot.hue0 { background: var(--hue0) } .dot.hue1 { background: var(--hue1) } .dot.hue2 { background: var(--hue2) } .dot.hue3 { background: var(--hue3) }
@@ -219,8 +51,6 @@
 .flexline { display: flex; align-items: center; gap: 8px }
 .m0 { margin: 0 } .block { display: block } .fs14 { font-size: 14px } .fill { flex: 1 1 auto } .full { width: 100% } .w9 { width: 9em }
 .scroll-x { overflow-x: auto } .self-start { align-self: flex-start } .pad-empty { margin: 8px 12px }
-.railbtn { position: relative; padding: 3px; min-height: 0 }
-.railnum { position: absolute; top: -6px; right: -6px; min-width: 16px; height: 16px; padding: 0 }
 .startflat { justify-content: flex-start; padding: 0 }
 .optbtn { padding: 10px 14px; text-align: left; white-space: pre-wrap }
 .lead { margin: 0; font-weight: 800; font-size: 18px }
@@ -228,68 +58,68 @@
 .task-title { font-size: 16px; line-height: 1.35 }
 .task-text { margin: 0; font-size: 14px; line-height: 1.45; color: var(--muted) }
 .earlier { display: flex; align-items: center; gap: 6px; margin-top: 6px; font-weight: 800 }
-/* A look in the settings: the skin's own variables on a small page; the fonts of :root when the skin sets none. */
-:where(.look-pv) { --font: 'Atkinson Hyperlegible Next', system-ui, sans-serif; --mono: 'Atkinson Hyperlegible Mono', ui-monospace, monospace }
-.looks { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 10px }
-.look { display: grid; gap: 4px; padding: 4px; border: var(--bw) solid transparent; border-radius: var(--r); background: none; color: var(--ink); font: inherit; font-size: 13px; text-align: left; cursor: pointer }
-.look:hover { border-color: var(--line2) }
-.look[aria-pressed=true] { border-color: var(--sel-edge); box-shadow: var(--shadow-m) }
-.look-pv { display: grid; grid-template-rows: auto 1fr; height: 76px; overflow: hidden; border-radius: var(--rs); border: 1px solid var(--line); background: var(--page); background-image: var(--pattern); background-size: var(--pattern-size); color: var(--ink); font-family: var(--font) }
-.look-top { display: flex; align-items: center; gap: 3px; padding: 3px 6px; background: var(--paper); border-bottom: var(--bw) solid var(--edge) }
-.look-top b { margin-right: auto; font-family: var(--display); font-size: 13px; line-height: 1.1 }
-.look-top i { width: 9px; height: 9px; border-radius: var(--pill) }
-.look-top .r { background: var(--red) } .look-top .o { background: var(--orange) } .look-top .g { background: var(--green) }
-.look-card { display: grid; gap: 4px; align-content: start; margin: 6px; padding: 5px; background: var(--paper); border: var(--bw) solid var(--edge); border-radius: var(--rs); box-shadow: var(--shadow-s) }
-.look-card code { font-family: var(--mono); font-size: 9px; padding: 1px 4px; border-radius: 3px; background: var(--soft); color: var(--text2); white-space: nowrap; overflow: hidden }
-.look-btn { width: 30px; height: 8px; border-radius: var(--pill); background: var(--primary) }
-.packs { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px }
-.packs .look { justify-items: center; text-align: center }
 
 * { box-sizing: border-box }
-html, body { margin: 0; height: 100% }
-body { font-family: var(--font); font-size: var(--fs); line-height: 1.5; color: var(--ink); background-color: var(--page); background-image: var(--pattern); background-size: var(--pattern-size) }
+html, body { margin: 0; height: 100%; overflow: hidden }
+body { font-family: var(--font); font-size: var(--fs); line-height: 1.5; color: var(--ink); background: var(--bg-image), var(--page); background-attachment: fixed }
 button, input, select, textarea { font: inherit; color: inherit }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap }
 svg.i { flex: none; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round }
 code, pre, kbd { font-family: var(--mono) }
 
-.app { height: 100vh; display: flex; flex-direction: column }
-.top { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 10px 20px; border-bottom: var(--bw2) solid var(--edge); background: var(--paper) }
-.logo { display: inline-flex; flex: none; padding: 0; border: 0; border-radius: 14px; background: none; cursor: pointer }
+.app { height: 100vh; display: flex; flex-direction: column; gap: 12px; padding: 12px; overflow: hidden }
+.top { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 8px 14px }
+.logo { display: inline-flex; flex: none; padding: 0; border: 0; border-radius: 10px; background: none; color: var(--ink); cursor: pointer }
+.logo .lockup { display: inline-flex; align-items: center; gap: 9px; font-size: 17px; font-weight: 700; letter-spacing: -.01em }
+.logo .tilebg { fill: var(--sunk) } .logo .ring { stroke: var(--accent) } .logo .tick { stroke: var(--ink) }
 .counts { display: flex; gap: 8px }
-.count { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px; font-weight: 800; background: var(--paper); border: var(--bw) solid var(--edge); border-radius: var(--pill) }
-.count.wait { color: var(--onRed); background: var(--red); font: inherit; font-weight: 800; cursor: pointer }
-.count.watch { color: var(--onOrange); background: var(--orange) }
-.count.done svg { color: var(--green) }
+.count { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 12px; font-weight: 700; background: var(--chip); border: var(--bw) solid var(--edge); border-radius: var(--pill) }
+.count svg { color: var(--st-work) }
+.count .clabel { font-weight: 500 }
+.count.wait { color: var(--st-wait); background: color-mix(in srgb, var(--st-wait) 12%, transparent); border-color: color-mix(in srgb, var(--st-wait) 40%, transparent); font: inherit; font-weight: 800; cursor: pointer }
+.count.wait svg { color: inherit }
+.count.watch { color: var(--st-watch); background: color-mix(in srgb, var(--st-watch) 10%, transparent); border-color: transparent }
+.count.done { color: var(--st-read); background: color-mix(in srgb, var(--st-read) 10%, transparent); border-color: transparent }
+.count.work { color: var(--st-work); background: color-mix(in srgb, var(--st-work) 10%, transparent); border-color: transparent }
+.count svg { color: inherit }
 .spacer { flex: 1 1 8px }
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 16px; font-weight: 700; color: var(--ink); background: var(--paper); border: var(--bw) solid var(--edge); border-radius: var(--pill); cursor: pointer; text-decoration: none; white-space: nowrap }
-.btn.icon { width: 44px; padding: 0 }
-.btn.sm { min-height: 36px; padding: 0 12px; font-size: 14px }
-.btn.icon.sm { width: 36px; padding: 0 }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 36px; padding: 0 14px; font-weight: 600; color: var(--ink); background: var(--chip); border: var(--bw) solid var(--edge); border-radius: var(--rs); cursor: pointer; text-decoration: none; white-space: nowrap }
+.btn.icon { width: 36px; padding: 0 }
+.btn.sm { min-height: 30px; padding: 0 10px; font-size: 13px }
+.btn.icon.sm { width: 30px; padding: 0 }
+.btn:hover:not(:disabled) { border-color: var(--line2) }
 .btn.primary { color: var(--onPrimary); background: var(--primary); border-color: var(--primary) }
 .btn.danger { color: var(--danger); border-color: var(--danger) }
 .btn.stop { color: var(--onStop); background: var(--stop); border-color: var(--stop) }
 .btn.quiet { background: transparent; border-style: dashed }
 .btn.flat { background: transparent; border-color: transparent }
 .btn:disabled { opacity: .4; cursor: not-allowed }
-.search { flex: 1 1 220px; max-width: 380px; justify-content: flex-start; color: var(--muted); font-weight: 400 }
-.gauge { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 4px 10px; background: var(--paper); border: var(--bw) solid var(--edge); border-radius: var(--r); box-shadow: var(--shadow-s) }
-.gauge b { font-family: var(--display); font-size: 15px; line-height: 1 }
+.search { flex: 0 1 auto; justify-content: flex-start; color: var(--muted); font-weight: 500 }
+.search kbd { margin-left: 6px }
+.gauge { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; min-width: 130px; padding: 2px 4px; font-size: 12px }
+.gauge b { font-size: 12px; font-weight: 600; color: var(--text2); line-height: 1.2 }
+.gauge > .cells { order: 9; flex: 1 0 100%; gap: 1px }
+.gauge > .cells i { flex: 1 1 0; width: auto; height: 5px; border-radius: 0 }
+.gauge > .cells i:first-child { border-radius: 9px 0 0 9px } .gauge > .cells i:last-child { border-radius: 0 9px 9px 0 }
+.gauge strong { font: 600 12px var(--mono) } .gauge .meta { margin-left: auto; font: 12px var(--mono) }
 .cells { display: flex; gap: 2px }
-.cells i { width: 7px; height: 18px; border: 1.5px solid var(--edge); border-radius: 2px; background: var(--paper) }
-.cells.small i { width: 5px; height: 14px }
+.cells i { width: 6px; height: 16px; border-radius: 2px; background: var(--line) }
+.cells.small { gap: 1px } .cells.small i { width: 8px; height: 4px; border-radius: 0 }
 .cells i.on.g { background: var(--lvl-g) } .cells i.on.y { background: var(--lvl-y) } .cells i.on.o { background: var(--lvl-o) } .cells i.on.r { background: var(--lvl-r) }
 .pill { display: inline-flex; align-items: center; gap: 4px; padding: 1px 8px; font-size: 13px; font-weight: 800; border-radius: var(--pill) }
 .pill.dry { color: var(--onOrange); background: var(--orange) }
 .meta { font-size: 13px; color: var(--muted) }
 
-.body { flex: 1 1 auto; display: flex; min-height: 0 }
-.queue { flex: 0 1 var(--queue-w, 420px); min-width: 300px; max-width: 640px; overflow: auto; padding: 16px; display: flex; flex-direction: column; gap: 18px; border-right: var(--bw2) solid var(--edge) }
-.rail { flex: 0 0 84px; overflow: auto; padding: 12px 8px; display: flex; flex-direction: column; align-items: center; gap: 10px; border-right: var(--bw2) solid var(--edge) }
-.rail hr { width: 44px; margin: 0; border: 0; border-top: 2px solid var(--line) }
+.body { flex: 1 1 auto; display: flex; gap: 12px; min-height: 0 }
+.queue { flex: 0 1 var(--queue-w, 420px); min-width: 300px; max-width: 640px; overflow: auto; padding: 12px; display: flex; flex-direction: column; gap: 12px }
+/* Folded, the board keeps its groups and the whole names of their sessions, and no more. */
+.queue.rail { flex: 0 0 216px; min-width: 0; padding: 10px 8px; gap: 10px }
+.queue.rail .srow .what, .queue.rail .srow .when, .queue.rail .srow .small-meter, .queue.rail .gact, .queue.rail .group .mem, .queue.rail .keys, .queue.rail .chips > :not(:first-child) { display: none }
+.queue.rail .srow > b { flex: 1 1 auto; min-width: 0; max-width: none }
+.queue.rail .foldrow { flex-wrap: wrap; padding: 4px }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center }
-.chip { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 8px 0 12px; font-size: 14px; font-weight: 700; color: var(--ink); background: var(--paper); border: var(--bw) solid var(--edge); border-radius: var(--pill); cursor: pointer }
+.chip { display: inline-flex; align-items: center; gap: 6px; min-height: 30px; padding: 0 8px 0 12px; font-size: 13px; font-weight: 600; color: var(--ink); background: var(--chip); border: var(--bw) solid var(--edge); border-radius: var(--pill); cursor: pointer }
 .chip[aria-pressed=true] { color: var(--onPrimary); background: var(--primary); border-color: var(--primary) }
 .dot { width: 10px; height: 10px; border-radius: 50%; flex: none }
 .n { min-width: 20px; height: 20px; padding: 0 5px; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; border-radius: var(--pill) }
@@ -298,7 +128,7 @@ code, pre, kbd { font-family: var(--mono) }
 .env.prod { color: var(--onRed); background: var(--red) }
 .env.unknown { color: var(--danger); background: var(--badBg); border-color: var(--danger) }
 .env.staging { color: var(--onAccent); background: var(--accent) }
-.env.local { color: var(--ink); background: var(--soft) }
+.env.local { color: var(--ink); background: var(--sunk) }
 .kind { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%; border: var(--bw) solid var(--edge) }
 .kind.question { color: var(--onBlue); background: var(--blue) }
 .kind.plan { color: var(--onAccent); background: var(--accent) }
@@ -312,7 +142,7 @@ details.fold[open] summary { color: var(--onPrimary); background: var(--primary)
 .folds details[open] { flex-basis: 100% }
 .foldrow { display: flex; align-items: center; gap: 8px; min-height: 32px; padding: 0 8px }
 .foldrow > .grow { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
-.group { display: flex; flex-direction: column; gap: 1px; padding: 4px; border: var(--bw) solid var(--edge); border-radius: var(--r); background: var(--panel) }
+.group { display: flex; flex-direction: column; gap: 1px; padding: 4px; border: var(--bw) solid var(--edge); border-radius: var(--r) }
 .group > header { display: flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 4px }
 .group .gact { display: flex; gap: 2px; opacity: 0 }
 .group > header:hover .gact, .group > header:focus-within .gact { opacity: 1 }
@@ -320,36 +150,34 @@ details.fold[open] summary { color: var(--onPrimary); background: var(--primary)
 .group .gact .btn.icon.sm { width: 28px; height: 28px; min-height: 28px }
 /* The queue: one line per session, at its place in its group for good; its colour, its icon and a small
    animation say its state, the word is in the icon's title. */
-.srow { position: relative; display: flex; align-items: center; gap: 8px; width: 100%; min-height: 34px; margin: 0; padding: 0 8px 0 14px; text-align: left; font: inherit; color: var(--ink); background: none; border: var(--bw) solid transparent; border-radius: var(--rs); cursor: pointer; overflow: hidden }
-.srow::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: var(--line) }
-.srow:hover { background: var(--soft) }
-.srow[aria-current=true] { border-color: var(--sel-edge); box-shadow: var(--shadow-s) }
-.srow > .st { flex: none; display: inline-flex; color: var(--muted) }
+.srow { position: relative; display: flex; align-items: center; gap: 10px; width: 100%; min-height: 40px; margin: 0; padding: 4px 8px; text-align: left; font: inherit; color: var(--ink); background: none; border: var(--bw) solid transparent; border-radius: var(--rs); cursor: pointer; overflow: hidden }
+.srow:hover { background: var(--hover) }
+.srow[aria-current=true] { background: var(--sel-bg); border-color: var(--sel-edge) }
+.srow > .st { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 8px; color: var(--st-idle); background: color-mix(in srgb, currentColor 13%, transparent) }
+.queue.rail .srow > .st { width: 22px; height: 22px; border-radius: 6px }
+.queue.rail .srow > .st svg { width: 14px; height: 14px }
 .srow > b { flex: none; max-width: 45%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700 }
 .srow .what { flex: 1 1 auto; min-width: 0; font-size: 14px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
 .srow .what.mono { font-family: var(--mono); font-size: 13px; color: var(--text2) }
 .srow .when { flex: none; display: inline-flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 700; color: var(--muted); white-space: nowrap }
 .srow.infra { background: var(--badBg); animation: ring-red 1.3s ease-out infinite; animation-delay: var(--breath, 0s) }
-.srow.infra::before { background: var(--red) }
 .srow.infra > .st { color: var(--danger); animation: wiggle 1.3s ease-in-out infinite; animation-delay: var(--breath, 0s); transform-origin: 50% 10% }
-.srow.wait { background: var(--ctxBg); animation: ring-orange 2.4s ease-out infinite; animation-delay: var(--breath, 0s) }
-.srow.wait::before { background: var(--orange) }
-.srow.wait > .st, .srow.watch > .st { color: var(--ctxInk) }
-.srow.watch::before { background: var(--orange) }
+.srow.wait { background: color-mix(in srgb, var(--st-wait) 10%, transparent); animation: ring-orange 2.4s ease-out infinite; animation-delay: var(--breath, 0s) }
+.srow.wait > .st { color: var(--st-wait) }
+.srow.watch > .st { color: var(--st-watch) }
+.srow.read > .st { color: var(--st-read) }
+.srow.work > .st { color: var(--st-work) }
 .srow.decided { background: var(--okBg); animation: settle .5s ease-out }
-.srow.decided::before, .srow.read::before { background: var(--green) }
-.srow.decided > .st, .srow.read > .st, .srow.decided .what { color: var(--okInk) }
-.srow.failed::before { background: var(--danger) }
+.srow.decided > .st, .srow.decided .what { color: var(--okInk) }
 .srow.failed > .st { color: var(--danger) }
-.srow.work::before { background: repeating-linear-gradient(180deg, var(--blue) 0 6px, var(--blueBg) 6px 12px); background-size: 100% 24px; animation: flow 1s linear infinite }
 .srow > .drain { position: absolute; left: 0; bottom: 0; height: 3px; background: var(--green); animation: drain 5s linear forwards }
 .gwait { flex: none; display: inline-flex; align-items: center; gap: 3px; min-height: 22px; padding: 0 8px; font-size: 13px; font-weight: 800; border: var(--bw) solid var(--edge); border-radius: var(--pill) }
 .gwait.infra { color: var(--onRed); background: var(--red); animation: ring-red 1.3s ease-out infinite; animation-delay: var(--breath, 0s) }
-.gwait.wait { color: var(--onOrange); background: var(--orange); animation: ring-orange 2.4s ease-out infinite; animation-delay: var(--breath, 0s) }
+.gwait.wait { color: var(--st-wait); background: color-mix(in srgb, var(--st-wait) 12%, transparent); border-color: color-mix(in srgb, var(--st-wait) 40%, transparent); animation: ring-orange 2.4s ease-out infinite; animation-delay: var(--breath, 0s) }
 /* One small animation per state, nothing at rest; their phase follows the clock, so a redraw does not restart them. */
 @keyframes wave { 0%, 60%, 100% { opacity: .25; transform: none } 30% { opacity: 1; transform: translateY(-2px) } }
 .busy { flex: none; display: inline-flex; align-items: center; gap: 2px }
-.busy i { width: 4px; height: 4px; border-radius: 50%; background: var(--blue); animation: wave 1.2s ease-in-out infinite; animation-delay: var(--wave, 0s) }
+.busy i { width: 4px; height: 4px; border-radius: 50%; background: var(--st-work); animation: wave 1.2s ease-in-out infinite; animation-delay: var(--wave, 0s) }
 .busy i:nth-child(2) { animation-delay: calc(var(--wave, 0s) + .15s) }
 .busy i:nth-child(3) { animation-delay: calc(var(--wave, 0s) + .3s) }
 @keyframes ring-red { 0% { box-shadow: 0 0 0 0 var(--red) } 70%, 100% { box-shadow: 0 0 0 7px transparent } }
@@ -358,33 +186,33 @@ details.fold[open] summary { color: var(--onPrimary); background: var(--primary)
 @keyframes settle { 35% { transform: scale(1.02) } }
 @keyframes flow { to { background-position: 0 24px } }
 .grip { flex: none; position: relative; z-index: 2; width: 12px; margin: 0 0 0 -12px; padding: 0; background: none; border: 0; cursor: col-resize }
-.grip::after { content: ''; position: absolute; top: calc(50% - 28px); right: 0; width: 10px; height: 56px; background: var(--paper); border: var(--bw) solid var(--edge); border-right: 0; border-radius: var(--rs) 0 0 var(--rs) }
+.grip::after { content: ''; position: absolute; top: calc(50% - 28px); right: 3px; width: 6px; height: 56px; background: var(--line2); border: var(--bw) solid var(--edge); border-right: 0; border-radius: var(--rs) 0 0 var(--rs) }
 .grip:focus-visible::after { outline: 3px solid var(--focus) }
 .group .toggle { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 8px; padding: 0 4px; font: inherit; font-weight: 800; color: var(--ink); background: none; border: 0; cursor: pointer; text-align: left }
 .group .toggle .name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
-.stopped .avatar { filter: grayscale(1); opacity: .7 }
 .mem { flex: none; white-space: nowrap }
 /* The padding is on xterm's own element: its fit reads the height of the host whole, and takes off only
    the padding of that element. On the host, it would count a line too many and cut the last one. */
-.xterm-host { flex: 1 1 auto; min-height: 320px; height: 100%; background: var(--screen); border-radius: var(--r) }
+.xterm-host { flex: 1 1 0; min-height: 0; overflow: hidden; background: var(--screen); border-radius: var(--r) }
 .xterm-host .xterm { padding: 6px }
 .dropping { outline: 3px dashed var(--accent); outline-offset: 2px }
 .keys { margin: auto 0 0; padding-top: 8px; display: flex; flex-wrap: wrap; gap: 8px 14px; font-size: 13px; color: var(--muted) }
-kbd { font-size: 12px; font-weight: 700; padding: 1px 6px; color: var(--ink); background: var(--paper); border: 1.5px solid var(--edge); border-radius: 4px }
+kbd { font-size: 12px; font-weight: 600; padding: 0 6px; color: var(--muted); background: var(--glass); border: 1px solid var(--line2); border-radius: 5px }
 .empty { margin: 0; color: var(--muted) }
 
-.pane { flex: 1 1 640px; min-width: 0; display: flex; flex-direction: column; background: var(--paper) }
-.head { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; padding: 14px 24px; border-bottom: var(--bw) solid var(--edge) }
-.head h1 { margin: 0; font-size: 24px; font-weight: 800; line-height: 1.2 }
+.pane { flex: 1 1 640px; min-width: 0; min-height: 0; display: flex; flex-direction: column; overflow: hidden }
+.head { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 12px 20px; border-bottom: var(--bw) solid var(--line) }
+.head h1 { margin: 0; font-size: 20px; font-weight: 700; line-height: 1.2 }
 .head .who { display: flex; flex-direction: column; gap: 4px; min-width: 0 }
 .head .title { display: flex; align-items: center; gap: 10px; flex-wrap: wrap }
-.badge { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 800; padding: 3px 10px; border-radius: var(--pill); background: var(--soft) }
+.stword { font-size: 13px; font-weight: 600; color: var(--st-idle) } .stword.wait, .stword.question, .stword.go, .stword.denied { color: var(--st-wait) } .stword.work { color: var(--st-work) } .stword.infra { color: var(--st-infra) }
+.badge { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 800; padding: 3px 10px; border-radius: var(--pill); background: var(--sunk) }
 .metas { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; font-size: 13px; color: var(--muted) }
 .metas span { display: inline-flex; align-items: center; gap: 5px }
 .split { flex: 1 1 auto; min-height: 0; display: flex }
-.center { position: relative; flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column }
+.center { position: relative; flex: 1 1 auto; min-width: 0; min-height: 0; display: flex; flex-direction: column }
 /* Files dragged over a session: the whole of it takes them. */
-.center.dropping::after { content: attr(data-drop); position: absolute; inset: 8px; z-index: 3; display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 800; color: var(--ink); background: var(--sel); border: 3px dashed var(--accent); border-radius: var(--r); pointer-events: none }
+.center.dropping::after { content: attr(data-drop); position: absolute; inset: 8px; z-index: 3; display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 800; color: var(--ink); background: var(--sel-bg); border: 3px dashed var(--accent); border-radius: var(--r); pointer-events: none }
 /* The right panel: hidden down to a column of icons, or dragged between 240 and 520 px. */
 .inspector.shut { flex: 0 0 48px; padding: 10px 4px; align-items: center; gap: 6px }
 .inspector.shut .btn { position: relative }
@@ -393,15 +221,15 @@ kbd { font-size: 12px; font-weight: 700; padding: 1px 6px; color: var(--ink); ba
 .grip.left::after { left: 0; right: auto; border: var(--bw) solid var(--edge); border-left: 0; border-radius: 0 var(--rs) var(--rs) 0 }
 .clamp { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden }
 .textlink { align-self: flex-start; padding: 0; font: inherit; font-size: 13px; font-weight: 700; color: var(--blue); background: none; border: 0; cursor: pointer }
-.art { display: flex; align-items: center; gap: 10px; padding: 8px 10px; color: var(--ink); text-decoration: none; background: var(--paper); border: var(--bw) solid var(--edge); border-radius: var(--r) }
-.art.before { color: var(--text2); background: var(--panel); border-style: dashed; border-color: var(--line2) }
+.art { display: flex; align-items: center; gap: 10px; padding: 8px 10px; color: var(--ink); text-decoration: none; background: var(--sunk); border: var(--bw) solid var(--edge); border-radius: var(--r) }
+.art.before { color: var(--text2); background: var(--sunk); border-style: dashed; border-color: var(--line2) }
 .art > span { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; line-height: 1.25 }
 /* The thread, one turn per message: what you asked, what it did, what it answered. */
 .turn { display: flex; flex-direction: column; gap: 8px }
-.turn .bilan { display: flex; flex-direction: column; gap: 8px; padding: 10px 12px; border: var(--bw) solid var(--line); border-radius: var(--r); background: var(--panel) }
+.turn .bilan { display: flex; flex-direction: column; gap: 8px; padding: 10px 12px; border: var(--bw) solid var(--line); border-radius: var(--r); background: var(--sunk) }
 .turn .bilan.live { border-color: var(--blue) }
 .bilan > .row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap }
-.tchip { display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 9px; font-size: 13px; font-weight: 800; white-space: nowrap; color: var(--text2); background: var(--soft); border-radius: var(--pill) }
+.tchip { display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 9px; font-size: 13px; font-weight: 800; white-space: nowrap; color: var(--text2); background: var(--sunk); border-radius: var(--pill) }
 .tchip.ok { color: var(--okInk); background: var(--okBg) }
 .tchip.bad { color: var(--danger); background: var(--badBg) }
 .acts { display: flex; flex-direction: column; gap: 5px }
@@ -409,37 +237,40 @@ kbd { font-size: 12px; font-weight: 700; padding: 1px 6px; color: var(--ink); ba
 .act > svg { margin-top: 3px }
 .act.bad { color: var(--danger) }
 .act.say { color: var(--muted); font-style: italic }
-.act code { font-family: var(--mono); font-size: 13px; padding: 0 4px; background: var(--soft); border-radius: 3px; overflow-wrap: anywhere }
+.act code { font-family: var(--mono); font-size: 13px; padding: 0 4px; background: var(--sunk); border-radius: 3px; overflow-wrap: anywhere }
 .act .asked { font-weight: 700; color: var(--okInk) }
 .act .asked.no { color: var(--danger) }
 .resumed { align-self: center; font-size: 13px; color: var(--muted) }
 .seg2 { align-self: flex-end; display: flex; border: var(--bw) solid var(--edge); border-radius: var(--pill); overflow: hidden }
-.seg2 button { height: 30px; padding: 0 14px; font: inherit; font-size: 13px; font-weight: 800; color: var(--ink); background: var(--paper); border: 0; cursor: pointer }
+.seg2 button { height: 30px; padding: 0 14px; font: inherit; font-size: 13px; font-weight: 800; color: var(--ink); background: var(--chip); border: 0; cursor: pointer }
 .seg2 button + button { border-left: var(--bw) solid var(--edge) }
 .seg2 button[aria-pressed=true] { color: var(--onPrimary); background: var(--primary) }
-.att { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 2px 0 4px; background: var(--paper); border: var(--bw) solid var(--edge); border-radius: var(--r) }
-.att .thumb { width: 36px; height: 34px; display: flex; align-items: center; justify-content: center; object-fit: cover; border-radius: 5px; background: var(--soft) }
+.att { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 2px 0 4px; background: var(--sunk); border: var(--bw) solid var(--edge); border-radius: var(--r) }
+.att .thumb { width: 36px; height: 34px; display: flex; align-items: center; justify-content: center; object-fit: cover; border-radius: 5px; background: var(--sunk) }
 .att > span { display: flex; flex-direction: column; line-height: 1.15; font-size: 13px }
 .inspector .file > :not(code) { flex: none; white-space: nowrap; overflow-wrap: normal }
-.tabs { flex: none; display: flex; gap: 4px; padding: 0 24px; border-bottom: var(--bw) solid var(--edge) }
-.tab { display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 16px; margin-bottom: calc(-1 * var(--bw)); font-weight: 600; color: var(--ink); background: transparent; border: 0; border-bottom: 4px solid transparent; cursor: pointer }
-.tab[aria-selected=true] { font-weight: 800; border-bottom-color: var(--sel-edge) }
+/* Thread and Terminal first, as a segmented control: what the user lives in. */
+.tabs { flex: none; display: flex; align-items: center; gap: 8px; padding: 8px 20px }
+.segtabs { display: flex; gap: 2px; padding: 3px; background: var(--sunk); border: 1px solid var(--line); border-radius: 11px }
+.tab { display: inline-flex; align-items: center; gap: 7px; min-height: 32px; padding: 0 12px; font-weight: 600; color: var(--text2); background: transparent; border: 0; border-radius: 8px; cursor: pointer }
+.tab kbd { color: inherit; background: none; border-color: currentColor; opacity: .6 }
+.tab[aria-selected=true] { color: var(--onAccent); background: var(--accent) }
 .thread { flex: 1 1 auto; min-height: 0; overflow: auto; overflow-anchor: none; padding: 20px 24px; display: flex; flex-direction: column; gap: 14px }
 .bubble { align-self: flex-end; max-width: 70%; display: flex; flex-direction: column; align-items: flex-end; gap: 4px }
-.bubble > div { padding: 10px 14px; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--sel); border: var(--bw) solid var(--edge); border-radius: var(--r) var(--r) var(--rs) var(--r) }
+.bubble > div { padding: 10px 14px; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--sel-bg); border: var(--bw) solid var(--edge); border-radius: var(--r) var(--r) var(--rs) var(--r) }
 .said { margin: 0; max-width: 900px; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.6 }
-.said code { font-size: 14px; padding: 0 4px; background: var(--soft); border-radius: 3px }
+.said code { font-size: 14px; padding: 0 4px; background: var(--sunk); border-radius: 3px }
 .said .heading { font-size: 17px }
 .saidrow { display: flex; align-items: flex-start; gap: 6px; max-width: 900px }
 .saidrow .said { flex: 1 1 auto; min-width: 0 }
 .trace { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; font-size: 14px; font-weight: 700; background: var(--okBg); color: var(--okInk); border: var(--bw) solid var(--edge); border-radius: var(--pill) }
-.alert { position: sticky; top: 0; z-index: 1; background: var(--paper); display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 12px 14px; border: var(--bw2) solid var(--edge); border-radius: var(--r); box-shadow: var(--shadow-m) }
+.alert { position: sticky; top: 0; z-index: 1; background: var(--glass2); backdrop-filter: var(--blur); display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 12px 14px; border: var(--bw2) solid var(--edge); border-radius: var(--r); box-shadow: var(--shadow-m) }
 .alert.loop { background: var(--badBg) } .alert.stall, .alert.context { background: var(--ctxBg) }
 .alert div { flex: 1 1 300px; min-width: 0 }
-.card { max-width: 980px; display: flex; flex-direction: column; gap: 12px; padding: 16px 18px; background: var(--paper); border: var(--bw2) solid var(--edge); border-radius: var(--r); box-shadow: var(--shadow) }
+.card { max-width: 980px; display: flex; flex-direction: column; gap: 12px; padding: 14px 16px; background: var(--sunk); border: var(--bw2) solid var(--line2); border-radius: var(--r); box-shadow: var(--shadow) }
 .card.hot { border-color: var(--red) }
 .card.review { border-color: var(--green) }
-.card.settledcard { background: var(--settled); border-style: dashed; color: var(--muted); box-shadow: none }
+.card.settledcard { background: var(--sunk); border-style: dashed; color: var(--muted); box-shadow: none }
 .card .top-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px }
 .bigenv { white-space: nowrap; font-size: 15px; font-weight: 800; letter-spacing: .08em; padding: 4px 12px; border-radius: var(--rs); border: var(--bw) solid var(--edge) }
 .classbadge { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; padding: 3px 10px; color: var(--onPrimary); background: var(--primary); border-radius: var(--pill) }
@@ -450,10 +281,10 @@ pre.cmd { margin: 0; padding: 12px 14px; color: var(--screenInk); background: va
 .card h3 span { font-weight: 400; letter-spacing: 0; text-transform: none }
 .claim p { margin: 0; font-size: 20px; font-weight: 800; line-height: 1.3 }
 .steps { display: flex; flex-direction: column; gap: 6px }
-.steplist { background: var(--paper); border: var(--bw) solid var(--edge); border-radius: var(--rs); overflow: hidden }
+.steplist { background: var(--sunk); border: var(--bw) solid var(--edge); border-radius: var(--rs); overflow: hidden }
 .step { display: flex; align-items: flex-start; gap: 10px; padding: 8px 10px }
 .step + .step { border-top: 1px solid var(--line) }
-.step .ico { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; color: var(--muted); background: var(--soft) }
+.step .ico { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; color: var(--muted); background: var(--sunk) }
 .step.write { background: var(--ctxBg) }
 .step.write .ico { color: var(--onOrange); background: var(--orange) }
 .step.infra { background: var(--badBg) }
@@ -461,7 +292,7 @@ pre.cmd { margin: 0; padding: 12px 14px; color: var(--screenInk); background: va
 .step .what { min-width: 0; display: flex; flex-direction: column; gap: 2px }
 .step .what code { font: 13px var(--mono); color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
 .rawtoggle { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; padding: 2px 4px; font: inherit; font-size: 14px; font-weight: 700; color: var(--blue); background: none; border: 0; cursor: pointer }
-pre.rawcmd { margin: 0; padding: 10px 12px; font: 14px/1.5 var(--mono); color: var(--text2); background: var(--settled); border: var(--bw) solid var(--line); border-radius: var(--rs); white-space: pre-wrap; overflow-wrap: anywhere; max-height: 240px; overflow: auto }
+pre.rawcmd { margin: 0; padding: 10px 12px; font: 14px/1.5 var(--mono); color: var(--text2); background: var(--sunk); border: var(--bw) solid var(--line); border-radius: var(--rs); white-space: pre-wrap; overflow-wrap: anywhere; max-height: 240px; overflow: auto }
 /* A link in what the session or the user wrote: the text's own colour, underlined, cut anywhere. */
 .thread a[target=_blank] { color: inherit; text-decoration: underline; text-decoration-color: var(--blue); text-underline-offset: 2px; overflow-wrap: anywhere }
 .card .context { margin: 0; font-size: 14px; color: var(--text2) }
@@ -470,39 +301,39 @@ pre.rawcmd { margin: 0; padding: 10px 12px; font: 14px/1.5 var(--mono); color: v
 .denyform .field { flex: none }
 /* The answer stays in view at the bottom while a long card scrolls. */
 .card > .answer { position: sticky; bottom: 0; z-index: 1 }
-.card > .actions.answer { padding: 10px 0 2px; background: var(--paper); border-top: 1px solid var(--line) }
+.card > .actions.answer { margin: 0 -16px -14px; padding: 10px 16px 12px; background: var(--glass2); backdrop-filter: var(--blur); border-top: 1px solid var(--line); border-radius: 0 0 var(--r) var(--r) }
 .btn.big { min-height: 48px; padding: 0 22px; font-size: 17px }
-.btn kbd { font: 12px var(--mono); padding: 0 5px; border: 1px solid currentColor; border-radius: 4px; opacity: .8 }
+.btn kbd { font: 12px var(--mono); padding: 0 5px; border: 1px solid currentColor; border-radius: 4px; opacity: .8; color: inherit; background: none }
 .classbadge.write { color: var(--ctxInk); background: var(--ctxBg) }
 .classbadge.infra { color: var(--onRed); background: var(--red) }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px }
-.field { min-height: 44px; padding: 8px 12px; color: var(--ink); background: var(--paper); border: var(--bw) solid var(--edge); border-radius: var(--rs) }
+.field { min-height: 44px; padding: 8px 12px; color: var(--ink); background: var(--sunk); border: var(--bw) solid var(--edge); border-radius: var(--rs) }
 .field.grow { flex: 1 1 220px; min-width: 0 }
 textarea.field { width: 100%; resize: vertical }
 fieldset { margin: 0; padding: 0; border: 0; display: grid; gap: 8px }
 legend { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 18px; font-weight: 800 }
 .option { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border: var(--bw) solid var(--edge); border-radius: var(--rs); cursor: pointer }
-.option:has(input:checked) { background: var(--sel) }
+.option:has(input:checked) { background: var(--sel-bg) }
 .option small { display: block; font-size: 14px; color: var(--muted) }
 .working { margin: 0; display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--muted) }
 .working i { width: 10px; height: 10px; border-radius: 50%; background: var(--green); animation: blink 1.4s ease-in-out infinite }
-.term { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; margin: 16px 24px; background: var(--screen); border: var(--bw2) solid var(--edge); border-radius: var(--r); overflow: hidden }
+.term { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; margin: 0 12px 12px; background: var(--screen); border: var(--bw2) solid var(--edge); border-radius: var(--r); overflow: hidden }
 .term header { padding: 8px 14px; color: var(--screenInk); background: var(--screenHead); font: 13px var(--mono) }
 .term pre { flex: 1 1 auto; margin: 0; overflow: auto; padding: 14px 16px; color: var(--screenInk); font: 14px/1.55 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere }
-.composer { flex: none; display: flex; flex-direction: column; gap: 6px; padding: 12px 24px 14px; border-top: var(--bw) solid var(--edge) }
+.composer { flex: none; display: flex; flex-direction: column; gap: 6px; padding: 10px 20px 12px; border-top: var(--bw) solid var(--line) }
 .composer .row { display: flex; align-items: flex-end; gap: 10px }
 .send { width: 52px; height: 52px }
-.inspector { flex: 0 0 var(--insp-w, 320px); min-width: 0; max-width: 520px; overflow-x: hidden; overflow-y: auto; overflow-wrap: anywhere; padding: 16px; display: flex; flex-direction: column; gap: 18px; border-left: var(--bw) solid var(--edge); background: var(--panel) }
+.inspector { flex: 0 0 var(--insp-w, 320px); min-width: 0; max-width: 520px; overflow-x: hidden; overflow-y: auto; overflow-wrap: anywhere; padding: 16px; display: flex; flex-direction: column; gap: 18px; border-left: var(--bw) solid var(--line) }
 .insp h3, .setting h3 { margin: 0; display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase }
 .insp section { display: flex; flex-direction: column; gap: 6px }
 .step { display: flex; align-items: flex-start; gap: 8px; font-size: 14px; line-height: 1.4; color: var(--muted) }
 .step.now { color: var(--ink); font-weight: 800 }
 .step.done svg { color: var(--green) }
-.file { display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 8px; font-size: 13px; background: var(--paper); border: 1.5px solid var(--line); border-radius: var(--rs) }
+.file { display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 8px; font-size: 13px; background: var(--sunk); border: 1.5px solid var(--line); border-radius: var(--rs) }
 a.file { color: var(--ink); text-decoration: none }
 .file code { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
 .plus { font-weight: 800; color: var(--green) } .minus { font-weight: 800; color: var(--danger) }
-.ok { color: var(--okInk); background: var(--okBg) } .ko { color: var(--danger); background: var(--badBg) } .none { color: var(--muted); background: var(--soft) }
+.ok { color: var(--okInk); background: var(--okBg) } .ko { color: var(--danger); background: var(--badBg) } .none { color: var(--muted); background: var(--sunk) }
 .agent { display: flex; align-items: center; gap: 8px; font-size: 14px }
 .agent b { flex: 1 1 auto }
 .agent .loop { color: var(--danger); font-weight: 800 }
@@ -512,73 +343,87 @@ a.file { color: var(--ink); text-decoration: none }
 .overlay::backdrop { background: var(--scrim) }
 /* The toast is a popover, in the top layer above an open dialog; the box inside places itself. */
 .shelf { inset: auto; width: 0; height: 0; margin: 0; padding: 0; border: 0; overflow: visible; background: transparent }
-.dialog { width: 100%; max-width: 720px; max-height: calc(100vh - 100px); overflow: auto; display: flex; flex-direction: column; gap: 16px; padding: 20px 22px; background: var(--paper); border: var(--bw2) solid var(--edge); border-radius: var(--r); box-shadow: var(--shadow) }
+.dialog { width: 100%; max-width: 720px; max-height: calc(100vh - 100px); overflow: auto; display: flex; flex-direction: column; gap: 16px; padding: 20px 22px; background: var(--glass2) }
 .dialog.wide { max-width: 1000px }
 .dialog h2 { flex: 1 1 auto; margin: 0; display: inline-flex; align-items: center; gap: 8px; font-size: 20px; font-weight: 800 }
 .dialog h3 { margin: 4px 0 0; font-size: 14px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase }
 .dialog .row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px }
 .seg { display: flex }
-.seg button { min-height: 38px; padding: 0 12px; margin-left: calc(-1 * var(--bw)); font-size: 14px; font-weight: 700; color: var(--ink); background: var(--paper); border: var(--bw) solid var(--edge); cursor: pointer }
+.seg button { min-height: 38px; padding: 0 12px; margin-left: calc(-1 * var(--bw)); font-size: 14px; font-weight: 700; color: var(--ink); background: var(--chip); border: var(--bw) solid var(--edge); cursor: pointer }
 .seg button[aria-pressed=true] { color: var(--onPrimary); background: var(--primary) }
 .seg button:disabled { opacity: .5; cursor: not-allowed }
 /* The folder of a new task: the five used last, one per line, then a picker for any other. */
 .picks { display: flex; flex-direction: column; gap: 4px }
-.pick { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 40px; padding: 0 12px; font: inherit; text-align: left; color: var(--ink); background: var(--paper); border: var(--bw) solid var(--line); border-radius: var(--rs); cursor: pointer }
-.pick:hover { background: var(--soft) }
-.pick[aria-pressed=true] { background: var(--sel); border-color: var(--sel-edge); box-shadow: var(--shadow-s) }
+.pick { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 40px; padding: 0 12px; font: inherit; text-align: left; color: var(--ink); background: var(--chip); border: var(--bw) solid var(--line); border-radius: var(--rs); cursor: pointer }
+.pick:hover { background: var(--hover) }
+.pick[aria-pressed=true] { background: var(--sel-bg); border-color: var(--sel-edge); box-shadow: var(--shadow-s) }
 .pick > .meta { margin-left: auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--mono) }
 .pick.other { color: var(--muted); border-style: dashed }
-.picker:not(:empty) { display: flex; flex-direction: column; gap: 8px; padding: 12px; background: var(--panel); border: var(--bw) solid var(--edge); border-radius: var(--r) }
+.picker:not(:empty) { display: flex; flex-direction: column; gap: 8px; padding: 12px; background: var(--sunk); border: var(--bw) solid var(--edge); border-radius: var(--r) }
 .crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 2px }
 .crumbs button { padding: 2px 6px; font: 700 14px var(--mono); color: var(--ink); background: none; border: 0; border-radius: var(--rs); cursor: pointer }
-.crumbs button:hover { background: var(--soft) }
+.crumbs button:hover { background: var(--hover) }
 .crumbs button[aria-current=true] { color: var(--onPrimary); background: var(--primary) }
-.flist { display: flex; flex-direction: column; max-height: 240px; overflow: auto; background: var(--paper); border: var(--bw) solid var(--line); border-radius: var(--rs) }
+.flist { display: flex; flex-direction: column; max-height: 240px; overflow: auto; background: var(--sunk); border: var(--bw) solid var(--line); border-radius: var(--rs) }
 .flist .pick { min-height: 36px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0 }
 .hits { display: flex; flex-direction: column; gap: 6px }
-.hit { display: flex; align-items: center; gap: 10px; padding: 8px 10px; text-align: left; color: var(--ink); background: var(--paper); border: var(--bw) solid var(--line); border-radius: var(--rs); cursor: pointer }
-.hit[aria-selected=true] { background: var(--sel); border-color: var(--sel-edge) }
+.hit { display: flex; align-items: center; gap: 10px; padding: 8px 10px; text-align: left; color: var(--ink); background: var(--chip); border: var(--bw) solid var(--line); border-radius: var(--rs); cursor: pointer }
+.hit[aria-selected=true] { background: var(--sel-bg); border-color: var(--sel-edge) }
 table { width: 100%; border-collapse: collapse; font-size: 14px }
 th, td { padding: 6px 8px; text-align: left; border-bottom: 1px solid var(--line) }
-.toast { position: fixed; left: 50%; bottom: 24px; z-index: 50; transform: translateX(-50%); display: flex; align-items: center; gap: 14px; min-width: 380px; padding: 10px 10px 14px 16px; color: var(--onPrimary); background: var(--primary); border-radius: var(--r); box-shadow: 4px 4px 0 var(--accent); overflow: hidden; animation: rise .2s ease-out both }
+.toast { position: fixed; left: 50%; bottom: 24px; z-index: 50; transform: translateX(-50%); display: flex; align-items: center; gap: 14px; min-width: 380px; padding: 10px 10px 14px 16px; color: var(--ink); background: var(--glass2); border: 1px solid var(--line2); backdrop-filter: var(--blur); border-radius: var(--r); box-shadow: var(--shadow); overflow: hidden; animation: rise .2s ease-out both }
 .toast span { flex: 1 1 auto; font-weight: 700 }
 .toast i { position: absolute; left: 0; bottom: 0; height: 4px; background: var(--accent); animation: drain 5s linear forwards }
-.avatar { display: inline-flex; flex: none }
 .menu { display: grid; gap: 14px }
 .menu label { display: grid; gap: 4px; font-size: 13px; font-weight: 700 }
 @keyframes blink { 0%, 100% { opacity: 1 } 50% { opacity: 0 } }
 @keyframes drain { from { width: 100% } to { width: 0 } }
 @keyframes rise { from { opacity: 0; transform: translate(-50%, 16px) } to { opacity: 1; transform: translate(-50%, 0) } }
-@keyframes cb-bob { 0%, 100% { transform: translateY(0) } 50% { transform: translateY(-1.6px) } }
-@keyframes cb-drip { 0% { transform: translateY(-2px); opacity: 0 } 25% { opacity: 1 } 100% { transform: translateY(5px); opacity: 0 } }
-@keyframes cb-throb { 0%, 100% { transform: scale(1) } 50% { transform: scale(1.28) } }
-@keyframes cb-twinkle { 0%, 100% { transform: scale(.7); opacity: .6 } 50% { transform: scale(1.15); opacity: 1 } }
-@keyframes cb-float { 0% { transform: translate(0, 3px); opacity: 0 } 30% { opacity: 1 } 100% { transform: translate(3px, -5px); opacity: 0 } }
-@keyframes cb-shake { 0%, 100% { transform: translateX(0) } 25% { transform: translateX(-1.2px) } 75% { transform: translateX(1.2px) } }
-@keyframes cb-speed { 0%, 100% { opacity: .2 } 50% { opacity: .85 } }
-@keyframes cb-spin { to { transform: rotate(360deg) } }
-@keyframes cb-boing { 0%, 100% { transform: rotate(-6deg) } 50% { transform: rotate(6deg) } }
-.a-drip { transform-box: fill-box; animation: cb-drip 1.8s ease-in infinite }
-.a-float { animation: cb-float 2.4s ease-out infinite } .a-late8 { animation-delay: .8s }
-.a-spin { transform-box: fill-box; transform-origin: center; animation: cb-spin 2.4s linear infinite }
-.a-speed { animation: cb-speed .9s ease-in-out infinite }
-.a-shake { animation: cb-shake .45s ease-in-out infinite }
-.a-bob { animation: cb-bob 1.6s ease-in-out infinite }
-.a-throb { transform-box: fill-box; transform-origin: center; animation: cb-throb .9s ease-in-out infinite }
-.a-twinkle { transform-box: fill-box; transform-origin: center; animation: cb-twinkle 1.4s ease-in-out infinite } .a-late7 { animation-delay: .7s }
-.a-sway { transform-box: fill-box; transform-origin: 50% 100%; animation: cb-bob 2.6s ease-in-out infinite }
-.a-boing { transform-box: fill-box; transform-origin: 50% 100%; animation: cb-boing 1.3s ease-in-out infinite }@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important } }
 .setting { display: flex; flex-direction: column; gap: 8px; max-width: 760px; padding-bottom: 16px; border-bottom: 1px solid var(--line) }
 .setting p { margin: 0 }
-.tab .n { min-width: 10px; height: 10px; padding: 0 }
 .back, .logo .mark { display: none }
 .app { height: 100dvh }
+/* Glass: the panels let the light behind the page through, blurred. */
+.top, .waits, .queue, .pane, .dialog { border: 1px solid var(--glass-edge); border-radius: 18px; box-shadow: var(--shadow); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur) }
+.top, .waits, .queue, .pane { background: var(--glass) }
+/* A session's state as a tile, in the state's colour. */
+.tile { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 10px; color: var(--st-idle); background: color-mix(in srgb, currentColor 13%, transparent); border: 1px solid color-mix(in srgb, currentColor 28%, transparent) }
+.tile.sm { width: 28px; height: 28px; border-radius: 8px } .tile.lg { width: 44px; height: 44px; border-radius: 12px }
+.tile.wait, .tile.question, .tile.go, .tile.denied { color: var(--st-wait) } .tile.infra { color: var(--st-infra) } .tile.work { color: var(--st-work) }
+.tile.read { color: var(--st-read) } .tile.dizzy { color: var(--st-watch) } .tile.asleep { color: var(--st-asleep) }
+/* What waits for you, answered from here when one click is enough; gone when nothing waits. */
+.waits { flex: 0 0 300px; min-width: 0; overflow: auto; padding: 12px; display: flex; flex-direction: column; gap: 8px }
+.waits[hidden] { display: none }
+.waits h2 { margin: 6px 4px 0; display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted) }
+.witem { display: flex; flex-direction: column; gap: 6px; padding: 8px; background: var(--chip); border: var(--bw) solid var(--edge); border-radius: var(--r) }
+.witem[aria-current=true] { background: var(--sel-bg); border-color: var(--sel-edge) }
+.witem.hot { border-color: var(--st-infra) }
+.witem > button { width: 100%; display: flex; align-items: center; gap: 8px; padding: 0; font: inherit; text-align: left; color: var(--ink); background: none; border: 0; cursor: pointer }
+.witem .wkind { display: flex; align-items: center; gap: 7px; white-space: nowrap; font-size: 12px; font-weight: 600; color: var(--st-wait) }
+.witem .wkind > i { width: 8px; height: 8px; border-radius: 50%; background: currentColor; animation: blink 1.6s ease-in-out infinite }
+.witem .wkind .meta { margin-left: auto; font: 12px var(--mono) }
+.witem .wkind.infra { color: var(--st-infra) } .witem .wkind.dizzy { color: var(--st-watch) } .witem .wkind.read { color: var(--st-read) }
+.witem .actions > .btn { flex: 1 1 0 }
+.witem > button > span:not(.tile) { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; line-height: 1.25 }
+.witem b, .witem code { overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.witem code { font-size: 12px; color: var(--text2); white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical }
+.witem .actions { gap: 6px }
+/* What the session needs from you, above its thread and its terminal; over the terminal, its first line
+   and its answers until opened. */
+.cardzone { flex: none; max-height: 55%; overflow: auto; padding: 4px 20px 10px; display: flex; flex-direction: column; gap: 10px }
+.cardzone:empty { display: none }
+.cardzone.compact .card > :not(.top-row, .claim, .lead, .steps, fieldset, .actions, .answer, .denyform), .cardzone.compact .option, .cardzone.compact .card h3 { display: none }
+.cardzone.compact .claim p, .cardzone.compact .lead, .cardzone.compact legend { margin: 0; font-size: 15px }
+.cardzone.compact .card { padding: 8px 12px; gap: 8px }
 /* A tablet: the inspector becomes the Details tab. */
+@media (max-width: 1280px) { .waits { display: none } }
+@media (max-width: 1500px) { .count .clabel, .search span { display: none } }
 @media (max-width: 1100px) {
   .queue { flex: 0 0 320px; min-width: 0 }
   .search { flex: 0 0 44px; padding: 0; justify-content: center }
   .search span { display: none }
-  .tabs { padding: 0 8px; overflow: auto hidden }
+  .tabs { padding: 6px 8px; overflow: auto hidden }
   .tab { padding: 0 12px }
   .tab .label { display: none }
   .tab[aria-selected=true] .label { display: inline }
@@ -586,7 +431,8 @@ th, td { padding: 6px 8px; text-align: left; border-bottom: 1px solid var(--line
 /* A phone: the queue or one session, the header down to what a thumb needs. */
 @media (max-width: 760px) {
   body[data-screen=queue] .pane, body[data-screen=pane] .queue { display: none }
-  .queue { flex: 1 1 auto; min-width: 0; padding: 12px; border-right: 0 }
+  .queue { flex: 1 1 auto; min-width: 0; padding: 12px }
+  .app { gap: 8px; padding: 8px }
   .top { gap: 8px; padding: 8px 12px }
   .counts, .top .opt, .logo .lockup, .keys { display: none }
   .logo .mark, .back { display: inline-flex }
@@ -611,6 +457,7 @@ th, td { padding: 6px 8px; text-align: left; border-bottom: 1px solid var(--line
 <div class="app">
   <header class="top" id="top"></header>
   <div class="body">
+    <aside id="waits" class="waits" hidden></aside>
     <nav id="side" aria-label="Queue"></nav>
     <main class="pane" id="pane"></main>
   </div>
@@ -619,7 +466,7 @@ th, td { padding: 6px 8px; text-align: left; border-bottom: 1px solid var(--line
 <div id="toast" class="shelf" popover="manual"></div>
 <script nonce="__NONCE__">
 // Everything that comes from a session (commands, questions, messages) goes through h() as text, never
-// through innerHTML. The avatar and icon SVG are built from constants only.
+// through innerHTML. The icon SVG are built from constants only.
 const $ = (sel, root = document) => root.querySelector(sel)
 // Drawn by the server for each load: given to the scripts and styles the page adds itself.
 const NONCE = document.currentScript?.nonce ?? ''
@@ -665,7 +512,7 @@ function fill(el, ...children) {
   if (back) { back.focus({ preventScroll: true }); refocus = null }
 }
 
-// Per browser: the look, the language, the avatar pack and its seasons, single-key shortcuts, ignored
+// Per browser: the look, the language, single-key shortcuts, ignored
 // sessions, muted groups and sessions, folded groups, the folded queue and its width, the panel shown or not
 // and its width, the folder and the group of the last task started.
 const store = {
@@ -705,13 +552,11 @@ const pause = (ms) => new Promise((ok) => setTimeout(ok, ms))
 const I18N = {
   en: {
     waiting: 'Waiting for you', watch: 'To watch', review: 'To read', working: 'Working', idle: 'Idle', asleep: 'Asleep', ignored: 'Ignored',
-    
     groups: 'Groups', 'groups.manage': 'Manage groups', 'group.change': 'Change the group', 'group.mute': 'Mute the group', 'group.unmute': 'Notify again for the group', 'group.interrupt': 'Interrupt the whole group', sessions: '{n} sessions',
     'nothing.here': 'Nothing here.',
     search: 'Go to a session or a command', journal: 'Journal', settings: 'Settings', 'new.task': 'New task', fold: 'Fold the queue', unfold: 'Unfold the queue',
-    skin: 'Look', lang: 'Language', pack: 'Avatars', 'pack.initials': 'Initials', 'look.sober': 'Sober', 'look.fun': 'Playful', 'look.auto': '{name} · light or dark', 'look.auto.hint': 'Light or dark as the system is',
-    'pack.pastille': 'Badge', 'pack.formes': 'Shapes', 'pack.trait': 'Outlined initials', 'pack.noel': 'Christmas', 'pack.fete': 'New Year', 'pack.chats': 'Cats', 'pack.astro': 'Astronauts', 'pack.pirates': 'Pirates', 'pack.paques': 'Easter', 'pack.printemps': 'Spring', 'pack.ete': 'Summer',
-    'pack.auto': 'As the look suggests', 'pack.seasons': 'Seasonal costumes: Easter week, spring, summer, Halloween from 20 October, Christmas in December, New Year until 3 January', notify: 'Turn on notifications', 'notify.on': 'Notifications are on',
+    'skin.glass': 'Light', 'skin.glass-dark': 'Dark', 'look.auto': 'As the system', 'theme.switch': 'Light or dark',
+    skin: 'Look', lang: 'Language', notify: 'Turn on notifications', 'notify.on': 'Notifications are on',
     browsers: 'Signed-in browsers', 'browser.this': 'this browser', 'browser.seen': 'last used {date}', 'sign.out': 'Sign out', 'sign.out.others': 'Sign out the others', 'signed.out': 'This browser is not signed in to Dakor any more.', 'signed.out.how': 'Run this command in a terminal: the page opens here, signed in.',
     'group.none': 'No group', 'group.new': 'New group', 'group.name': 'Group name', 'group.create': 'Create', 'group.delete': 'Delete the group', 'group.move': 'Put in a group', 'group.empty': 'Nothing here yet: put a session in it from its header.', 'groups.none': 'No group yet.', stopped: 'Stopped', 'forget.title': 'Delete from Dakor (its transcript stays)', forgot: 'Deleted from Dakor · {name}', 'mem.total': 'Memory of every session', 'mem.group': 'Memory of the group', 'unit.mb': 'MB', 'unit.kb': 'KB', 'unit.gb': 'GB', 'close.asleep': 'Close the asleep sessions ({n})', 'stop.frees': 'Quitting frees about {mem}.', 'n.waiting': 'Requests waiting: {n}', 'next.go': 'Next: {name}', 'n.stopped': '{n} stopped',
     'attach.failed': 'The file was not added: {error}', 'term.ended': 'The session ended.', 'term.paste.denied': 'The browser did not give the clipboard: allow it for this page, or paste with Ctrl+V.', server: 'dakor', 'restart.go': 'Restart Dakor', 'restart.note': 'A restart waits until the sessions running in Dakor are idle, then reopens them. Stopping Dakor ends them; they reopen at its next start.', 'restart.waiting': 'Restart once {n} session(s) are idle', 'restart.force': 'Now', 'restart.cancel': 'Cancel', 'quit.go': 'Stop Dakor', 'quit.sure': 'Click again: its sessions end', 'queue.width': 'Width of the queue: drag it, or use the arrow keys; double-click for 420 px', failed: 'Stopped on an error', 'turn.done': 'Done in {d} · {n} actions', 'turn.live': 'Working for {d}', 'turn.show': 'What it did', 'turn.hide': 'Hide the detail', 'turn.files': '{n} files changed', 'turn.tests.ok': 'tests pass', 'turn.tests.ko': 'tests fail', 'turn.commits': '{n} commit(s)', 'turn.failed': '{n} failed', resumed: 'Resumed after its context was compacted', you: 'You',
@@ -768,7 +613,7 @@ const I18N = {
     'waits.terminal': 'waits for you in its terminal', 
     'err.gone': 'Already answered, or the session moved on.', 'err.answer': 'Pick an answer for each question.', 'err.start': 'The session did not start: {error}',
     offline: 'Dakor is not answering', 
-    'tab.action': 'Action', 'tab.thread': 'Thread', 'tab.terminal': 'Terminal', 'tab.details': 'Details', 'tab.settings': 'Settings',
+    'search.label': 'Search', 'close.asleep.short': 'Close {n} asleep', 'card.more': 'Show the card', 'card.less': 'Fold the card', 'wait.open': 'Open', 'tab.thread': 'Thread', 'tab.terminal': 'Terminal', 'tab.details': 'Details', 'tab.settings': 'Settings',
     'nothing.todo': 'Nothing to do for this session.', back: 'Back to the queue', copy: 'Copy', copied: 'Copied',
     'set.name': 'Name', 'set.rename': 'Rename', 'set.rename.note': 'Sent as /rename. Its terminal tab keeps its title; Dakor still finds it.',
     'set.compact': 'Compact the context', 'set.compact.note': 'Sent as /compact, run once the session is idle.', 'set.group': 'Group',
@@ -787,22 +632,18 @@ const I18N = {
     link: 'Connection', 'link.hooks.ok': 'Hooks: received, its requests reach this page', 'link.hooks.none': 'Hooks: none received yet; they attach by themselves to running sessions',
     'link.mod.ok': 'Companion mod: up to date', 'link.mod.old': 'Companion mod: an old version, type /reload-plugins in its terminal', 'link.mod.none': 'Companion mod: absent, type /reload-plugins in its terminal, or resume it',
     'agents.working': '{n} sub-agents at work', 'stop.none': 'No session is running.', 'stop.requests': 'Their requests waiting on this page go with their turn.', interrupted: 'Interrupt sent to {name}',
-    'skin.pro': 'Studio pro', 'skin.pro-dark': 'Pro dark', 'skin.graphite': 'Graphite', 'skin.ardoise': 'Slate', 'skin.encre': 'Ink', 'skin.encre-nuit': 'Ink night', 'skin.polaire': 'Polar', 'skin.polaire-nuit': 'Polar night', 'skin.cockpit': 'Cockpit', 'skin.suisse': 'Swiss',
-    'skin.editorial': 'Editorial', 'skin.foret': 'Forest', 'skin.contraste-clair': 'High contrast light', 'skin.contraste': 'High contrast', 'skin.manga': 'Manga', 'skin.manga-dark': 'Manga dark', 'skin.brutal': 'Neo-brutal', 'skin.arcade': 'Neon arcade', 'skin.phosphore': 'Phosphor', 'skin.pastel': 'Pastel',
-    'pack.robots': 'Robots', 'pack.halloween': 'Halloween', 'dur.none': '<1 min', 'dur.min': '{n} min', 'dur.h': '{h} h {m}',
+            'dur.none': '<1 min', 'dur.min': '{n} min', 'dur.h': '{h} h {m}',
     'err.detail': 'This session could not be read: {error}', 'err.folders': 'The folders could not be listed: {error}', 'err.browsers': 'The signed-in browsers could not be listed: {error}',
     'err.xterm': 'The terminal could not be loaded: leave this tab and come back to try again.', 'err.copy': 'The browser did not give the clipboard: allow it for this page.',
     'keys.single': 'Single-key shortcuts (j, k, a, d, e, r, n, t, i, [, 1 to 9)',
   },
   fr: {
     waiting: "T'attendent", watch: 'À surveiller', review: 'À relire', working: 'Au travail', idle: 'Au repos', asleep: 'Endormies', ignored: 'Ignorées',
-    
     groups: 'Groupes', 'groups.manage': 'Gérer les groupes', 'group.change': 'Changer de groupe', 'group.mute': 'Mettre le groupe en sourdine', 'group.unmute': 'Réactiver les notifications du groupe', 'group.interrupt': 'Interrompre tout le groupe', sessions: '{n} sessions',
     'nothing.here': 'Rien ici.',
     search: 'Aller à une session ou à une commande', journal: 'Journal', settings: 'Réglages', 'new.task': 'Nouvelle tâche', fold: 'Replier la file', unfold: 'Déplier la file',
-    skin: 'Apparence', lang: 'Langue', pack: 'Avatars', 'pack.initials': 'Initiales', 'look.sober': 'Sobres', 'look.fun': 'Ludiques', 'look.auto': '{name} · clair ou sombre', 'look.auto.hint': 'Clair ou sombre comme le système',
-    'pack.pastille': 'Pastille', 'pack.formes': 'Formes', 'pack.trait': 'Initiales au trait', 'pack.noel': 'Noël', 'pack.fete': 'Nouvel an', 'pack.chats': 'Chats', 'pack.astro': 'Astronautes', 'pack.pirates': 'Pirates', 'pack.paques': 'Pâques', 'pack.printemps': 'Printemps', 'pack.ete': 'Été',
-    'pack.auto': 'Selon l\'apparence', 'pack.seasons': 'Costumes de saison : semaine de Pâques, printemps, été, Halloween dès le 20 octobre, Noël en décembre, Nouvel an jusqu\'au 3 janvier', notify: 'Activer les notifications', 'notify.on': 'Notifications activées',
+    'skin.glass': 'Clair', 'skin.glass-dark': 'Sombre', 'look.auto': 'Comme le système', 'theme.switch': 'Clair ou sombre',
+    skin: 'Apparence', lang: 'Langue', notify: 'Activer les notifications', 'notify.on': 'Notifications activées',
     browsers: 'Navigateurs connectés', 'browser.this': 'ce navigateur', 'browser.seen': 'utilisé le {date}', 'sign.out': 'Déconnecter', 'sign.out.others': 'Déconnecter les autres', 'signed.out': "Ce navigateur n'est plus connecté à dakor.", 'signed.out.how': "Lancez cette commande dans un terminal : la page s'ouvre ici, connectée.",
     'group.none': 'Sans groupe', 'group.new': 'Nouveau groupe', 'group.name': 'Nom du groupe', 'group.create': 'Créer', 'group.delete': 'Supprimer le groupe', 'group.move': 'Ranger dans un groupe', 'group.empty': 'Rien ici pour l\'instant : range une session depuis son en-tête.', 'groups.none': 'Aucun groupe pour l\'instant.', stopped: 'Arrêtées', 'forget.title': 'Supprimer de Dakor (son transcript reste)', forgot: 'Supprimée de Dakor · {name}', 'mem.total': 'Mémoire de toutes les sessions', 'mem.group': 'Mémoire du groupe', 'unit.mb': 'Mo', 'unit.kb': 'Ko', 'unit.gb': 'Go', 'close.asleep': 'Fermer les sessions endormies ({n})', 'stop.frees': 'Quitter libère environ {mem}.', 'n.waiting': 'Demandes en attente : {n}', 'next.go': 'Suivante : {name}', 'n.stopped': '{n} arrêtées',
     'attach.failed': "Le fichier n'a pas été ajouté : {error}", 'term.ended': 'La session est terminée.', 'term.paste.denied': "Le navigateur n'a pas donné le presse-papiers : autorisez-le pour cette page, ou collez avec Ctrl+V.", server: 'dakor', 'restart.go': 'Redémarrer Dakor', 'restart.note': 'Un redémarrage attend que les sessions qui tournent dans Dakor soient au repos, puis les rouvre. Arrêter Dakor les termine ; elles se rouvrent à son prochain démarrage.', 'restart.waiting': 'Redémarrage quand {n} session(s) seront au repos', 'restart.force': 'Maintenant', 'restart.cancel': 'Annuler', 'quit.go': 'Arrêter Dakor', 'quit.sure': 'Clique encore : ses sessions se terminent', 'queue.width': 'Largeur de la file : tire-la, ou utilise les flèches ; double-clic pour 420 px', failed: 'Arrêtée sur une erreur', 'turn.done': 'Terminé en {d} · {n} actions', 'turn.live': 'En cours depuis {d}', 'turn.show': "Ce qu'il a fait", 'turn.hide': 'Masquer le détail', 'turn.files': '{n} fichiers modifiés', 'turn.tests.ok': 'tests verts', 'turn.tests.ko': 'tests en échec', 'turn.commits': '{n} commit(s)', 'turn.failed': '{n} en échec', resumed: 'Reprise après compactage du contexte', you: 'Toi',
@@ -859,7 +700,7 @@ const I18N = {
     'waits.terminal': "t'attend dans son terminal", 
     'err.gone': 'Déjà répondue, ou la session est passée à autre chose.', 'err.answer': 'Choisis une réponse pour chaque question.', 'err.start': "La session n'a pas démarré : {error}",
     offline: 'Dakor ne répond pas', 
-    'tab.action': 'Action', 'tab.thread': 'Fil', 'tab.terminal': 'Terminal', 'tab.details': 'Détails', 'tab.settings': 'Réglages',
+    'search.label': 'Rechercher', 'close.asleep.short': 'Fermer {n} endormies', 'card.more': 'Voir la carte', 'card.less': 'Réduire la carte', 'wait.open': 'Ouvrir', 'tab.thread': 'Fil', 'tab.terminal': 'Terminal', 'tab.details': 'Détails', 'tab.settings': 'Réglages',
     'nothing.todo': 'Rien à faire pour cette session.', back: 'Retour à la file', copy: 'Copier', copied: 'Copié',
     'set.name': 'Nom', 'set.rename': 'Renommer', 'set.rename.note': 'Envoyé en /rename. Son onglet de terminal garde son titre ; Dakor le retrouve quand même.',
     'set.compact': 'Compacter le contexte', 'set.compact.note': 'Envoyé en /compact, lancé dès que la session est au repos.', 'set.group': 'Groupe',
@@ -878,26 +719,20 @@ const I18N = {
     link: 'Liaison', 'link.hooks.ok': 'Hooks : reçus, ses demandes arrivent sur cette page', 'link.hooks.none': "Hooks : aucun reçu pour l'instant ; ils se rattachent seuls aux sessions en cours",
     'link.mod.ok': 'Mod compagnon : à jour', 'link.mod.old': 'Mod compagnon : ancienne version, tape /reload-plugins dans son terminal', 'link.mod.none': 'Mod compagnon : absent, tape /reload-plugins dans son terminal, ou relance-la',
     'agents.working': '{n} sous-agents au travail', 'stop.none': 'Aucune session en cours.', 'stop.requests': 'Leurs demandes en attente ici partent avec leur tour.', interrupted: 'Interruption envoyée à {name}',
-    'skin.pro': 'Studio pro', 'skin.pro-dark': 'Pro sombre', 'skin.graphite': 'Graphite', 'skin.ardoise': 'Ardoise', 'skin.encre': 'Encre', 'skin.encre-nuit': 'Encre nuit', 'skin.polaire': 'Polaire', 'skin.polaire-nuit': 'Polaire nuit', 'skin.cockpit': 'Cockpit', 'skin.suisse': 'Suisse',
-    'skin.editorial': 'Éditorial', 'skin.foret': 'Forêt', 'skin.contraste-clair': 'Haut contraste clair', 'skin.contraste': 'Haut contraste', 'skin.manga': 'Manga', 'skin.manga-dark': 'Manga sombre', 'skin.brutal': 'Néo-brutal', 'skin.arcade': 'Arcade néon', 'skin.phosphore': 'Phosphore', 'skin.pastel': 'Pastel',
-    'pack.robots': 'Robots', 'pack.halloween': 'Halloween', 'dur.none': '<1 min', 'dur.min': '{n} min', 'dur.h': '{h} h {m}',
+            'dur.none': '<1 min', 'dur.min': '{n} min', 'dur.h': '{h} h {m}',
     'err.detail': "Cette session n'a pas pu être lue : {error}", 'err.folders': "Les dossiers n'ont pas pu être listés : {error}", 'err.browsers': "Les navigateurs connectés n'ont pas pu être listés : {error}",
     'err.xterm': "Le terminal n'a pas pu être chargé : quitte cet onglet et reviens-y pour réessayer.", 'err.copy': "Le navigateur n'a pas donné le presse-papiers : autorise-le pour cette page.",
     'keys.single': 'Raccourcis à une touche (j, k, a, d, e, r, n, t, i, [, 1 à 9)',
   },
 }
-// The looks, named in the dictionary (`skin.<id>`), sober first.
-const SOBER_SKINS = ['pro', 'pro-dark', 'graphite', 'ardoise', 'encre', 'encre-nuit', 'polaire', 'polaire-nuit', 'cockpit', 'suisse', 'editorial', 'foret', 'contraste-clair', 'contraste']
-const SKINS = [...SOBER_SKINS, 'manga', 'manga-dark', 'brutal', 'arcade', 'phosphore', 'pastel']
-const ROBOT_SKINS = ['arcade', 'phosphore']
+// The two themes, named in the dictionary (`skin.<id>`); the look "auto" is the one the system is in.
+const SKINS = ['glass', 'glass-dark']
 // What a session can be started with or set to, in the order every list shows them.
 const MODELS = ['fable', 'opus', 'sonnet', 'haiku']
 const MODES = ['default', 'acceptEdits', 'plan', 'auto']
 const EFFORTS = ['low', 'medium', 'high', 'xhigh', 'max']
-// A light skin and its dark one: the look "auto:<light>" is the one the system is in.
-const PAIRS = { pro: 'pro-dark', encre: 'encre-nuit', polaire: 'polaire-nuit', 'contraste-clair': 'contraste', manga: 'manga-dark' }
 const darkMode = matchMedia('(prefers-color-scheme: dark)')
-const skinOf = (look) => (look.startsWith('auto:') ? (darkMode.matches ? PAIRS[look.slice(5)] : look.slice(5)) : look)
+const skinOf = (look) => (look === 'auto' ? (darkMode.matches ? 'glass-dark' : 'glass') : look)
 
 // ---- state: all the page remembers from one drawing to the next ----
 // What the server last said.
@@ -908,11 +743,11 @@ let detailError = null // why its last read failed, when it did
 let detailTimer = null, detailAsk = 0 // its next read, and the number of the latest one asked
 // The user's choices, kept in this browser.
 let lang = store.get('lang', null) ?? (navigator.language?.startsWith('fr') ? 'fr' : 'en')
-let look = store.get('skin', null) ?? 'auto:pro' // a skin, or "auto:<light skin>"
-if (!SKINS.includes(skinOf(look))) look = 'auto:pro'
+let look = store.get('skin', null) ?? 'auto' // a skin, or "auto"
+if (!SKINS.includes(skinOf(look))) look = 'auto'
 let skin = skinOf(look) // the skin drawn
 let keysOn = store.get('keys', true) // single-key shortcuts answer
-let folded = store.get('folded', false) // the queue as a column of avatars
+let folded = store.get('folded', false) // the board as a narrow column of names
 let inspOpen = store.get('insp', true) // the right panel shows
 let ignored = new Set(store.get('ignored', [])) // session ids
 let muted = new Set(store.get('muted', [])) // group ids and session ids
@@ -920,6 +755,7 @@ let collapsed = new Set(store.get('collapsed', [])) // folded group blocks, by g
 // What the page shows.
 let sel = null // session id shown in the pane
 let tab = 'thread' // the pane's tab
+let cardOpen = false // the card shows whole over the terminal
 let opening = null // name of a session started from the page, opened in its terminal once it shows up
 let mineOnly = false // the thread shows only what the user wrote
 let taskOpen = false // the task's text shows whole in the panel
@@ -956,7 +792,8 @@ const ago = (ms) => minutes(Date.now() - ms)
 document.documentElement.lang = lang
 document.documentElement.dataset.skin = skin
 $('#side').setAttribute('aria-label', t('queue'))
-darkMode.addEventListener('change', () => { skin = skinOf(look); document.documentElement.dataset.skin = skin; render() })
+function setLook(v) { look = v; store.set('skin', v); skin = skinOf(v); document.documentElement.dataset.skin = skin; render() }
+darkMode.addEventListener('change', () => setLook(look))
 
 // ---- icons: stroke paths on a 24 px grid ----
 const RING = 'M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0'
@@ -981,6 +818,7 @@ const ICON = {
   agents: 'M6 8a3 3 0 1 0 6 0a3 3 0 1 0-6 0M3 20a6 6 0 0 1 12 0M14.5 9a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0M15.5 14.5A5 5 0 0 1 21 19', flag: 'M5 21V4M5 4h11l-2 4 2 4H5',
   flask: 'M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3', check: 'M5 12l5 5 9-10', checks: 'M2 12l5 5 9-10M12 16l1 1 9-10', x: 'M6 6l12 12M18 6L6 18',
   send: 'M4 12l16-8-6 16-3-6zM11 14l9-10', copy: 'M9 9h11v11H9zM5 15H4V4h11v1', clip: 'M20 11l-8 8a5 5 0 0 1-7-7l8-8a3.5 3.5 0 0 1 5 5l-8 8a2 2 0 0 1-3-3l7-7', panel: 'M4 4h16v16H4zM15 4v16', art: 'M4 4h16v12H4zM8 20h8M12 16v4M8 9l3 3 5-5', image: 'M4 5h16v14H4zM4 15l5-5 5 5 3-3 3 3', doc: 'M6 3h9l4 4v14H6zM14 3v5h5', read: 'M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2zM4 19V5M8 7h6', play: 'M7 4l13 8-13 8z', pencil: 'M4 20l1-5L16 4l4 4L9 19z', clock: RING + 'M12 7v5l3 2',
+  sun: 'M8 12a4 4 0 1 0 8 0a4 4 0 1 0-8 0M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4',
   next: 'M6 6l8 6-8 6zM18 6v12', now: 'M8 5l10 7-10 7z', todo: 'M12 12m-7 0a7 7 0 1 0 14 0a7 7 0 1 0-14 0', updown: 'M8 9l4-4 4 4M8 15l4 4 4-4',
 }
 function icon(name, size = 18) {
@@ -1024,8 +862,6 @@ const keyed = (text, key) => (keysOn ? `${text}  ${key}` : text)
 const kbd = (key) => (keysOn ? h('kbd', {}, key) : null)
 const btn = (cls, label, iconName, onclick, attrs = {}) => h('button', { type: 'button', class: `btn ${cls}`, title: attrs.title ?? label, 'aria-label': attrs.text ? null : label, 'data-focus': label, onclick, ...attrs, text: null }, iconName ? icon(iconName, attrs.size ?? 20) : null, attrs.text ?? null)
 
-// ---- avatars; fixed art, the same in every skin ----
-const PALETTE = [['#3D7BE0', '#1F4E9E', '#E4EDFB'], ['#8B5CF6', '#5B2FC0', '#EFE8FE'], ['#13A3A3', '#0B6B6B', '#DDF4F4'], ['#F06292', '#B0305C', '#FDE6EE'], ['#3BAA5C', '#22743A', '#E2F4E7'], ['#F08A24', '#A85A0C', '#FDEEDC'], ['#8A94A6', '#4F5869', '#ECEEF2']]
 // ---- pure: no DOM and no state, each takes what it reads; run by src/page.rs under node ----
 const folderName = (cwd = '') => cwd.split(/[\\/]/).filter(Boolean).pop() || '?'
 // Milliseconds as the dictionary says them, "<1 min", "12 min" or "5 h 01": the key and its values.
@@ -1187,29 +1023,6 @@ function linksOf(text) {
   out.push(s.slice(last))
   return out.filter((part) => part !== '')
 }
-// Easter Sunday of a year (Gregorian, Meeus): [month, day].
-function easterOf(y) {
-  const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3)
-  const h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451)
-  return [Math.floor((h + l - 7 * m + 114) / 31), ((h + l - 7 * m + 114) % 31) + 1]
-}
-// The costume of the season on a date (month 1 to 12): Easter in its week, spring, summer, Halloween, Christmas,
-// New Year, or none.
-function seasonOf(year, month, day) {
-  const [em, ed] = easterOf(year), at = Date.UTC(year, month - 1, day), easter = Date.UTC(year, em - 1, ed)
-  if (at >= easter - 6 * 864e5 && at <= easter + 864e5) return 'paques'
-  if ((month === 3 && day >= 20) || month === 4 || month === 5 || (month === 6 && day <= 20)) return 'printemps'
-  if ((month === 6 && day >= 21) || month === 7 || month === 8) return 'ete'
-  if ((month === 10 && day >= 20) || (month === 11 && day <= 2)) return 'halloween'
-  if (month === 12 && day <= 26) return 'noel'
-  if ((month === 12 && day >= 27) || (month === 1 && day <= 3)) return 'fete'
-  return null
-}
-// The initials an avatar shows: letters and digits only, which is what lets the avatar be drawn as markup.
-const initialsOf = (name) => {
-  const words = name.match(/[\p{L}\p{N}]+/gu) || ['?']
-  return (words.length > 1 ? [...words[0]][0] + [...words[1]][0] : [...words[0]].slice(0, 2).join('')).toUpperCase()
-}
 // A file as the inspector names it: relative to the session's folder, or its last two parts when long.
 const rel = (file, cwd) => {
   const f = file.replace(/\\/g, '/'), c = `${(cwd ?? '').replace(/\\/g, '/').replace(/\/$/, '')}/`
@@ -1241,196 +1054,14 @@ function questionAnswer(qs, picked, free) {
 // ---- end pure ----
 // A group's colour comes from its id, so that renaming it repaints nothing; a session in no group takes
 // the colour of its folder.
-const hueOf = (key) => hashOf(key) % PALETTE.length
-const colours = (key) => PALETTE[hueOf(key)]
+const hueOf = (key) => hashOf(key) % 7 // --hue0 to --hue6
 const hueKey = (s) => groupIdOf(s) || folderName(s?.cwd)
 const groupDot = (key) => h('span', { class: `dot hue${hueOf(key)}` })
-const NONE = 'M0 0'
-const OPEN = 'M23.3 33 a2.2 3 0 1 0 4.4 0 a2.2 3 0 1 0 -4.4 0 M36.3 33 a2.2 3 0 1 0 4.4 0 a2.2 3 0 1 0 -4.4 0'
-const WIDE = 'M22.9 33 a2.6 3.6 0 1 0 5.2 0 a2.6 3.6 0 1 0 -5.2 0 M35.9 33 a2.6 3.6 0 1 0 5.2 0 a2.6 3.6 0 1 0 -5.2 0'
-const EYES = {
-  work: [OPEN, NONE], wait: [OPEN, NONE], go: [WIDE, NONE], question: [OPEN, NONE],
-  denied: [NONE, 'M23 31 L27.5 33 L23 35 M41 31 L36.5 33 L41 35'], done: [NONE, 'M23 34 Q25.5 30.5 28 34 M36 34 Q38.5 30.5 41 34'],
-  sleep: [NONE, 'M23 33.5 Q25.5 35 28 33.5 M36 33.5 Q38.5 35 41 33.5'], dizzy: [NONE, 'M25.5 33 m-2.6 0 a2.6 2.6 0 1 0 2.6 -2.6 a1.6 1.6 0 1 0 1.6 1.6 M38.5 33 m-2.6 0 a2.6 2.6 0 1 0 2.6 -2.6 a1.6 1.6 0 1 0 1.6 1.6'],
-}
-const BROWS = {
-  dizzy: 'M22.5 28.5 Q25.5 27.5 28 28.5 M36 28.5 Q38.5 27.5 41.5 28.5', work: 'M22.5 28 L28 29.2 M41.5 28 L36 29.2', wait: 'M22.5 29 L28 27.8 M41.5 29 L36 27.8',
-  go: 'M22.5 27 Q25.5 25.5 28 27 M36 27 Q38.5 25.5 41.5 27', question: 'M22.5 27 Q25.5 25.5 28 27 M36 28.5 L41.5 28.5', denied: 'M22.5 27.5 L28 29.8 M41.5 27.5 L36 29.8',
-}
-const MOUTH = {
-  work: [NONE, 'M30 41.5 L34 41.5'], wait: [NONE, 'M28.5 42 Q30.2 40.8 32 42 Q33.8 43.2 35.5 42'], go: ['M32 39.6 a2 2.4 0 1 0 0.01 0', NONE], question: [NONE, 'M30.5 42 Q32 41 33.5 42'],
-  denied: [NONE, 'M28.5 42.5 L30.2 41 L32 42.5 L33.8 41 L35.5 42.5'], done: ['M27.5 40.2 Q32 40.8 36.5 40.2 Q36 45 32 45 Q28 45 27.5 40.2 Z', NONE],
-  sleep: [NONE, 'M32 41.2 a1.1 1.1 0 1 0 0.01 0'], dizzy: [NONE, 'M28.5 42 Q30.2 40.8 32 42 Q33.8 43.2 35.5 42'],
-}
-const SWEAT = '<g class="a-drip"><path d="M51 14.5 Q48.2 19.6 51 21.9 Q53.8 19.6 51 14.5 Z" fill="#8FD0F7" stroke="#2A6F9E"/></g>'
-const SYMBOL = {
-  sleep: '<text x="47" y="15" font-family="\'Dela Gothic One\', sans-serif" font-size="7" fill="#141414" class="a-float">z</text><text x="52" y="9" font-family="\'Dela Gothic One\', sans-serif" font-size="10" fill="#141414" class="a-float a-late8">Z</text>',
-  dizzy: SWEAT + '<g class="a-spin"><path d="M32 4.5 L33 6.6 L35.3 6.9 L33.6 8.4 L34.1 10.7 L32 9.6 L29.9 10.7 L30.4 8.4 L28.7 6.9 L31 6.6 Z M22 7.5 L22.7 8.9 L24.2 9.1 L23.1 10.1 L23.4 11.6 L22 10.9 L20.6 11.6 L20.9 10.1 L19.8 9.1 L21.3 8.9 Z M42 7.5 L42.7 8.9 L44.2 9.1 L43.1 10.1 L43.4 11.6 L42 10.9 L40.6 11.6 L40.9 10.1 L39.8 9.1 L41.3 8.9 Z" fill="#FFC21A" stroke="#141414" stroke-width=".6"/></g>',
-  work: '<g class="a-speed"><path d="M2.5 22 L10.5 24 M1.5 32 L9.5 32 M2.5 42 L10.5 40 M61.5 22 L53.5 24 M62.5 32 L54.5 32 M61.5 42 L53.5 40" stroke="#141414" stroke-width="1.4" stroke-linecap="round"/></g>',
-  wait: SWEAT,
-  go: '<g class="a-shake"><path d="M52 2 L57.6 2 L55.9 14.6 L53.7 14.6 Z" fill="#E8341C" stroke="#141414" stroke-linejoin="round"/><circle cx="54.8" cy="17.4" r="1.9" fill="#E8341C" stroke="#141414"/></g>',
-  question: '<g class="a-bob"><text x="55" y="16.5" text-anchor="middle" font-family="\'Dela Gothic One\', sans-serif" font-size="16" fill="#2F6FE0" stroke="#141414" stroke-width=".8">?</text></g>',
-  denied: '<g class="a-throb"><path d="M47.5 10 Q50 12.5 47.5 15 M49.5 8 Q52 10.5 54.5 8 M56.5 10 Q54 12.5 56.5 15 M49.5 17 Q52 14.5 54.5 17" stroke="#E8341C" stroke-width="2.3" fill="none" stroke-linecap="round"/></g>',
-  done: '<path class="a-twinkle" d="M53 3 L54.3 7.7 L59 9 L54.3 10.3 L53 15 L51.7 10.3 L47 9 L51.7 7.7 Z" fill="#FFC21A" stroke="#141414" stroke-width=".8" stroke-linejoin="round"/><path class="a-twinkle a-late7" d="M10 6 L10.8 8.7 L13.5 9.5 L10.8 10.3 L10 13 L9.2 10.3 L6.5 9.5 L9.2 8.7 Z" fill="#FFC21A" stroke="#141414" stroke-width=".7" stroke-linejoin="round"/>',
-}
-// The family of a model, which gives its avatar a trait: a quill, glasses, headphones, a tuft or an antenna.
+// A session's state as a tile: its icon in the state's colour. `size` is a class: sm, or lg.
+const TILE = { wait: 'bell', question: 'question', go: 'plan', denied: 'shield', infra: 'alert', work: 'work', done: 'done', read: 'eye', dizzy: 'loop', asleep: 'moon', stopped: 'stop', idle: 'done' }
+const tile = (state, size = '', label = null) => h('span', { class: `tile ${state} ${size}`, role: label ? 'img' : null, 'aria-label': label, 'aria-hidden': label ? null : 'true' }, icon(TILE[state] ?? 'done', size === 'lg' ? 22 : size === 'sm' ? 15 : 18))
+// The model a session runs, as a short name: what a resume starts it with.
 const gearOf = (model) => MODELS.find((m) => (model ?? '').includes(m)) ?? ''
-const CHIBI_GEAR = {
-  fable: () => '<path d="M45.5 21 Q43 10 52.5 2.5 Q55 12 47.5 21.5 Z" fill="#FFF" stroke="#141414" stroke-width="1.1" stroke-linejoin="round"/><path d="M45.5 23.5 L51 8.5" stroke="#141414" stroke-width="1" stroke-linecap="round"/>',
-  haiku: (hair) => `<path d="M31 11.5 Q33 2.5 40 4.5 Q35 5.5 33.5 11.5 Z" fill="${hair}" stroke="#141414" stroke-width="1.1" stroke-linejoin="round"/>`,
-  sonnet: (hair) => `<path d="M14.5 30 Q13.5 7.5 32 7.5 Q50.5 7.5 49.5 30" stroke="#141414" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="10.5" y="25.5" width="6" height="10.5" rx="2.4" fill="#141414"/><rect x="47.5" y="25.5" width="6" height="10.5" rx="2.4" fill="#141414"/><rect x="11.8" y="27.5" width="3.4" height="6.5" rx="1.4" fill="${hair}"/><rect x="48.8" y="27.5" width="3.4" height="6.5" rx="1.4" fill="${hair}"/>`,
-  opus: () => '<path d="M25.5 33 m-4.8 0 a4.8 4.8 0 1 0 9.6 0 a4.8 4.8 0 1 0 -9.6 0 M38.5 33 m-4.8 0 a4.8 4.8 0 1 0 9.6 0 a4.8 4.8 0 1 0 -9.6 0" fill="rgba(255,255,255,.18)" stroke="#141414" stroke-width="1.4"/><path d="M30.3 32.5 Q32 31.5 33.7 32.5" fill="none" stroke="#141414" stroke-width="1.4"/><path d="M22 30.4 L23.6 29.2 M35 30.4 L36.6 29.2" stroke="#FFF" stroke-width="1.1" stroke-linecap="round"/>',
-}
-const HAT = '<path d="M20 13 Q24 -2 37 -6 Q35 2 44 13 Z" fill="#3B2A5A" stroke="#141414" stroke-width="1.3" stroke-linejoin="round"/><ellipse cx="32" cy="13.5" rx="21" ry="3.6" fill="#3B2A5A" stroke="#141414" stroke-width="1.3"/><path d="M21.6 10.6 Q32 13 42.4 10.6 L42.9 12.6 Q32 15 21.1 12.6 Z" fill="#F08A24" stroke="#141414" stroke-width=".8"/>'
-const CAPE = '<path d="M21.5 48.6 L25.8 55.5 L32 50.2 L38.2 55.5 L42.5 48.6" fill="#F08A24" stroke="#141414" stroke-width=".9" stroke-linejoin="round"/>'
-function chibi(state, hue, size, model, costume) {
-  const gear = gearOf(model)
-  const witch = costume === 'halloween'
-  const [hair, eye, tint] = hue
-  const [eyesFill, eyesStroke] = EYES[state] || EYES.work
-  const [mouthFill, mouthStroke] = MOUTH[state] || MOUTH.work
-  const blush = ['wait', 'done', 'question'].includes(state) ? 0.75 : 0
-  return `<svg width="${size}" height="${size}" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="${tint}"/>
-<g class="a-sway">
-<path d="M13 64 Q14 49 32 48 Q50 49 51 64 Z" fill="${witch ? '#4A2370' : '#2B2A33'}"/>
-${witch ? CAPE : '<path d="M26.5 49 L32 55.5 L37.5 49" stroke="#FFF" stroke-width="1.6" fill="none" stroke-linejoin="round"/>'}
-<rect x="29" y="43" width="6" height="6" fill="#FFF1E4"/><ellipse cx="32" cy="31.5" rx="15" ry="14.5" fill="#FFF1E4" stroke="#141414" stroke-width="1.3"/>
-<path d="M19.1 38.5 a2.4 1.3 0 1 0 4.8 0 a2.4 1.3 0 1 0 -4.8 0 M40.1 38.5 a2.4 1.3 0 1 0 4.8 0 a2.4 1.3 0 1 0 -4.8 0" fill="#FF9DA8" opacity="${blush}"/>
-<path d="M16.5 31 Q14 11 32 10.5 Q50 11 47.5 31 L44.5 23 L40.5 27 L37 20.5 L32.5 26 L28 20 L24 26 L20.5 22 Z" fill="${hair}" stroke="#141414" stroke-width="1.3" stroke-linejoin="round"/>
-${gear && gear !== 'opus' ? CHIBI_GEAR[gear](hair) : ''}${witch ? HAT : ''}
-<path d="${eyesFill}" fill="${eye}"/>${eyesFill === NONE ? '' : '<path d="M26.4 31.4 a.85 .85 0 1 0 .01 0 M39.4 31.4 a.85 .85 0 1 0 .01 0" fill="#FFF"/>'}
-<path d="${eyesStroke}" fill="none" stroke="#141414" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="${BROWS[state] || NONE}" fill="none" stroke="#141414" stroke-width="1.5" stroke-linecap="round"/>${gear === 'opus' ? CHIBI_GEAR.opus() : ''}
-<path d="${mouthFill}" fill="#141414"/><path d="${mouthStroke}" fill="none" stroke="#141414" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-</g>${SYMBOL[state] || ''}</svg>`
-}
-const R_OPEN = 'M24 30 a2 2.6 0 1 0 4 0 a2 2.6 0 1 0 -4 0 M36 30 a2 2.6 0 1 0 4 0 a2 2.6 0 1 0 -4 0'
-const R_EYES = {
-  work: [R_OPEN, NONE], wait: [R_OPEN, NONE], question: [R_OPEN, NONE], go: ['M23.4 30 a2.6 3.3 0 1 0 5.2 0 a2.6 3.3 0 1 0 -5.2 0 M35.4 30 a2.6 3.3 0 1 0 5.2 0 a2.6 3.3 0 1 0 -5.2 0', NONE],
-  denied: [NONE, 'M23.5 28 L28 30 L23.5 32 M40.5 28 L36 30 L40.5 32'], done: [NONE, 'M23.5 31 Q26 27.5 28.5 31 M35.5 31 Q38 27.5 40.5 31'],
-  sleep: [NONE, 'M23.5 30.5 L28.5 30.5 M35.5 30.5 L40.5 30.5'], dizzy: [NONE, 'M26 30 m-2.4 0 a2.4 2.4 0 1 0 2.4 -2.4 a1.4 1.4 0 1 0 1.4 1.4 M38 30 m-2.4 0 a2.4 2.4 0 1 0 2.4 -2.4 a1.4 1.4 0 1 0 1.4 1.4'],
-}
-const R_BROWS = {
-  dizzy: 'M23.5 25.4 Q26 24.6 28.5 25.4 M35.5 25.4 Q38 24.6 40.5 25.4', work: 'M23.5 25.2 L28.5 26 M40.5 25.2 L35.5 26', wait: 'M23.5 26 L28.5 25 M40.5 26 L35.5 25',
-  go: 'M23.5 25 Q26 23.8 28.5 25 M35.5 25 Q38 23.8 40.5 25', question: 'M23.5 25 Q26 23.8 28.5 25 M35.5 25.6 L40.5 25.6', denied: 'M23.5 24.6 L28.5 26.4 M40.5 24.6 L35.5 26.4',
-}
-const R_MOUTH = {
-  work: [NONE, 'M29.5 37 L34.5 37'], wait: [NONE, 'M28.5 37.4 Q30.2 36.2 32 37.4 Q33.8 38.6 35.5 37.4'], go: ['M32 35.2 a1.8 2 0 1 0 0.01 0', NONE], question: [NONE, 'M30.5 37.4 Q32 36.6 33.5 37.4'],
-  denied: [NONE, 'M28.5 38 L30.2 36.6 L32 38 L33.8 36.6 L35.5 38'], done: ['M28 35.8 Q32 36.3 36 35.8 Q35.5 39.4 32 39.4 Q28.5 39.4 28 35.8 Z', NONE],
-  sleep: [NONE, 'M32 37 a0.9 0.9 0 1 0 0.01 0'], dizzy: [NONE, 'M28.5 37.4 Q30.2 36.2 32 37.4 Q33.8 38.6 35.5 37.4'],
-}
-const ROBOT_GEAR = {
-  fable: () => '<path d="M43.5 14.5 Q41.5 6 50 1 Q52.5 9 45.5 15 Z" fill="#FFF" stroke="#141414" stroke-width="1.1" stroke-linejoin="round"/><path d="M43.5 17 L48.5 5.5" stroke="#141414" stroke-width="1" stroke-linecap="round"/>',
-  haiku: (paint) => `<g class="a-boing"><path d="M32 13.5 L32 11.6 Q35.2 10.8 32 9.8 Q28.8 8.8 32 7.8 Q35.2 6.8 32 5.8" stroke="#141414" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="3.6" r="2.4" fill="${paint}" stroke="#141414" stroke-width="1.1"/></g>`,
-  sonnet: (paint) => `<path d="M10.5 29 Q9.5 6.5 32 6.5 Q54.5 6.5 53.5 29" stroke="#141414" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="7" y="23" width="7" height="13" rx="2.6" fill="#141414"/><rect x="50" y="23" width="7" height="13" rx="2.6" fill="#141414"/><rect x="8.6" y="25.2" width="3.8" height="8.6" rx="1.4" fill="${paint}"/><rect x="51.6" y="25.2" width="3.8" height="8.6" rx="1.4" fill="${paint}"/>`,
-  opus: () => '<path d="M26 30 m-5 0 a5 5 0 1 0 10 0 a5 5 0 1 0 -10 0 M38 30 m-5 0 a5 5 0 1 0 10 0 a5 5 0 1 0 -10 0" fill="rgba(255,255,255,.14)" stroke="#CFD5DF" stroke-width="1.5"/><path d="M31 29.5 Q32 28.6 33 29.5" fill="none" stroke="#CFD5DF" stroke-width="1.5"/><path d="M22.4 27.2 L24 26 M34.4 27.2 L36 26" stroke="#FFF" stroke-width="1.1" stroke-linecap="round"/>',
-}
-function robot(state, hue, size, model) {
-  const gear = gearOf(model)
-  const [paint, , tint] = hue
-  const [eyesFill, eyesStroke] = R_EYES[state] || R_EYES.work
-  const [mouthFill, mouthStroke] = R_MOUTH[state] || R_MOUTH.work
-  const blush = ['wait', 'done', 'question'].includes(state)
-  return `<svg width="${size}" height="${size}" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="${tint}"/>
-<g class="a-sway">
-<path d="M14 64 Q15 52 32 51 Q49 52 50 64 Z" fill="#2B2A33"/><path d="M24 64 L24 57 Q24 55.5 25.5 55.5 L38.5 55.5 Q40 55.5 40 57 L40 64" fill="#3A3946" stroke="#141414" stroke-width=".9"/>
-<circle cx="32" cy="59.5" r="2.1" fill="${paint}" stroke="#141414" stroke-width=".8"/><rect x="28" y="45" width="8" height="7" fill="#A9B1BF" stroke="#141414"/><path d="M28 47.5 L36 47.5 M28 49.8 L36 49.8" stroke="#141414" stroke-width=".6"/>
-${gear === 'haiku' || gear === 'fable' ? ROBOT_GEAR[gear](paint) : ''}
-<rect x="9.5" y="24" width="4.5" height="11" rx="1.6" fill="#A9B1BF" stroke="#141414" stroke-width="1.1"/><rect x="50" y="24" width="4.5" height="11" rx="1.6" fill="#A9B1BF" stroke="#141414" stroke-width="1.1"/>
-<rect x="13" y="13" width="38" height="33" rx="9" fill="${paint}" stroke="#141414" stroke-width="1.3"/><path d="M17.5 19 Q18.5 16.3 22 16" stroke="#FFF" stroke-width="1.4" fill="none" stroke-linecap="round" opacity=".7"/>
-<rect x="17.5" y="20" width="29" height="21" rx="5" fill="#1C1F2B" stroke="#141414" stroke-width="1.1"/>
-${blush ? '<path d="M19.4 35.6 L22 35.6 M42 35.6 L44.6 35.6" stroke="#FF9DA8" stroke-width="1.4" stroke-linecap="round"/>' : ''}
-<path d="${eyesFill}" fill="${tint}"/><path d="${eyesStroke}" fill="none" stroke="${tint}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="${R_BROWS[state] || NONE}" fill="none" stroke="${tint}" stroke-width="1.3" stroke-linecap="round"/><path d="${mouthFill}" fill="${tint}"/>
-<path d="${mouthStroke}" fill="none" stroke="${tint}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>${gear === 'opus' || gear === 'sonnet' ? ROBOT_GEAR[gear](paint) : ''}
-</g>${SYMBOL[state] || ''}</svg>`
-}
-// The sober pack: the session's initials on its group's tint, its state as a badge.
-const BADGE = {
-  work: ['#2563EB', '<path class="a-spin" d="M52 47.5A4.5 4.5 0 1 1 47.5 52" fill="none" stroke="#FFF" stroke-width="2" stroke-linecap="round"/>'],
-  wait: ['#D97706', '<path d="M52 48v4l2.5 1.8" fill="none" stroke="#FFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'],
-  go: ['#4F46E5', '<path d="M50 48.5v7l5.5-3.5z" fill="#FFF"/>'],
-  question: ['#7C3AED', '<path d="M50 50a2.2 2.2 0 1 1 3 2c-.6.3-1 .7-1 1.3M52 56.3v.01" fill="none" stroke="#FFF" stroke-width="2" stroke-linecap="round"/>'],
-  denied: ['#DC2626', '<path d="M49.2 49.2l5.6 5.6M54.8 49.2l-5.6 5.6" stroke="#FFF" stroke-width="2" stroke-linecap="round"/>'],
-  done: ['#16A34A', '<path d="M48.6 52.2l2.4 2.4 4.4-4.8" fill="none" stroke="#FFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'],
-  sleep: ['#8A94A6', '<path d="M49.5 52h5" stroke="#FFF" stroke-width="2" stroke-linecap="round"/>'],
-  dizzy: ['#EA580C', '<path d="M52 48.2v4.4M52 55.8v.01" stroke="#FFF" stroke-width="2.2" stroke-linecap="round"/>'],
-}
-// The state in a corner; larger on a small avatar, where a small one would be a dot.
-const badge = (state, size, ring) => {
-  const [fill, glyph] = BADGE[state] || BADGE.work, small = size <= 32
-  return `<g transform="translate(${small ? 49 : 52} ${small ? 49 : 52}) scale(${small ? 1.45 : 1}) translate(-52 -52)"><circle cx="52" cy="52" r="10" fill="${fill}"${ring ? ` stroke="${ring}" stroke-width="3"` : ''}/>${glyph}</g>`
-}
-function initials(state, hue, size, model, name = '') {
-  const small = size <= 32
-  return `<svg width="${size}" height="${size}" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="${hue[2]}"/>
-<text x="${small ? 26 : 29}" y="${small ? 36 : 38}" text-anchor="middle" font-family="'Atkinson Hyperlegible Next', sans-serif" font-weight="800" font-size="${small ? 20 : 22}" fill="${hue[1]}">${initialsOf(name)}</text>
-${badge(state, size, hue[2])}</svg>`
-}
-// The other sober packs: the state large in the group's ring, the group as a shape, a pattern drawn from the name, initials drawn in a line.
-const big = (state, scale) => `<g transform="translate(32 32) scale(${scale}) translate(-52 -52)">${(BADGE[state] || BADGE.work)[1]}</g>`
-const pastille = (state, hue, size) => `<svg width="${size}" height="${size}" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="${hue[2]}" stroke="${hue[0]}" stroke-width="6"/><circle cx="32" cy="32" r="20" fill="${(BADGE[state] || BADGE.work)[0]}"/>${big(state, 2.5)}</svg>`
-// One shape per colour of the palette: circle, square, diamond, hexagon, triangle, shield, octagon.
-const SHAPES = ['M32 5a27 27 0 1 0 .01 0', 'M14 6h36a8 8 0 0 1 8 8v36a8 8 0 0 1-8 8H14a8 8 0 0 1-8-8V14a8 8 0 0 1 8-8z', 'M32 3L61 32L32 61L3 32z', 'M32 3L57 17.5V46.5L32 61L7 46.5V17.5z', 'M32 4L61 58H3z', 'M32 3L58 12V32C58 48 46 57 32 61C18 57 6 48 6 32V12z', 'M21 4H43L60 21V43L43 60H21L4 43V21z']
-function formes(state, hue, size) {
-  const i = Math.max(0, PALETTE.indexOf(hue)), low = i === 4 ? 8 : 0
-  return `<svg width="${size}" height="${size}" viewBox="0 0 64 64" aria-hidden="true"><path d="${SHAPES[i]}" fill="${hue[2]}" stroke="${hue[1]}" stroke-width="3" stroke-linejoin="round"/><circle cx="32" cy="${32 + low}" r="15" fill="${(BADGE[state] || BADGE.work)[0]}"/><g transform="translate(0 ${low})">${big(state, 1.9)}</g></svg>`
-}
-function identicon(state, hue, size, model, name = '') {
-  let n = hashOf(name), cells = ''
-  for (let y = 0; y < 5; y++) for (let x = 0; x < 3; x++) { if (n & 1) for (const cx of new Set([x, 4 - x])) cells += `M${10 + cx * 8} ${10 + y * 8}h8v8h-8z`; n = (n >>> 1) || 0x9E3779B1 }
-  return `<svg width="${size}" height="${size}" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="${hue[2]}"/><path d="${cells}" fill="${hue[1]}"/>${badge(state, size, hue[2])}</svg>`
-}
-function trait(state, hue, size, model, name = '') {
-  return `<svg width="${size}" height="${size}" viewBox="0 0 64 64" aria-hidden="true"><circle cx="30" cy="30" r="25" fill="none" stroke="${hue[0]}" stroke-width="3"/><text x="30" y="37.5" text-anchor="middle" font-family="'Atkinson Hyperlegible Next', sans-serif" font-weight="800" font-size="20" fill="${hue[0]}">${initialsOf(name)}</text>${badge(state, size)}</svg>`
-}
-// Costumes on the manga drawing: another colour for the body, and what is worn drawn over the rest.
-// ponytail: leans on chibi's first </g> closing its figure and #2B2A33 being its body; a costume drawn in chibi if that changes.
-function dress(state, hue, size, model, body, over) {
-  let out = chibi(state, hue, size, model)
-  if (body) out = out.replace('fill="#2B2A33"', `fill="${body}"`)
-  const end = out.indexOf('</g>')
-  return out.slice(0, end) + over(hue) + out.slice(end)
-}
-const INK = 'stroke="#141414" stroke-width="1.2" stroke-linejoin="round"'
-const COSTUMES = {
-  noel: ['#C8282E', () => `<path d="M24 45.5 Q32 50.5 40 45.5 L41 49.5 Q32 55 23 49.5 Z" fill="#1F8A4C" ${INK}/><path d="M35.5 50 L39.5 61 L34.5 61.5 L33 51 Z" fill="#1F8A4C" ${INK}/><path d="M35.6 53.5 L38.4 53.2 M36.5 57 L39.2 56.7" stroke="#FFF" stroke-width="1.2"/>`
-    + `<path d="M15.5 13 Q19 -3 35 -1.5 Q47.5 0 53.5 10.5 L47.5 13 Z" fill="#C8282E" ${INK}/><rect x="13.5" y="10" width="37" height="6.5" rx="3.2" fill="#FFF" ${INK}/><circle cx="53.5" cy="11.5" r="4.2" fill="#FFF" ${INK}/>`],
-  fete: [null, ([paint]) => `<path d="M26.5 49.5 L32 52 L37.5 49.5 L37.5 55 L32 52.5 L26.5 55 Z" fill="#FFC21A" ${INK}/>`
-    + `<path d="M24 13 L36 -5 L43 12 Z" fill="${paint}" ${INK}/><path d="M27.5 8.5 L39.5 5 M31 3 L37.5 1" stroke="#FFC21A" stroke-width="1.8"/><circle cx="36" cy="-4.5" r="3" fill="#FFC21A" ${INK}/>`
-    + '<rect x="5" y="16" width="3" height="3" fill="#E8341C" transform="rotate(20 6.5 17.5)"/><rect x="56" y="24" width="3" height="3" fill="#3D7BE0" transform="rotate(-25 57.5 25.5)"/><circle cx="9" cy="28" r="1.4" fill="#1F9D5B"/><circle cx="55" cy="36" r="1.4" fill="#FFC21A"/>'],
-  chats: [null, ([hair]) => `<path d="M16.5 21 L18.5 3.5 L30 12.5 Z M47.5 21 L45.5 3.5 L34 12.5 Z" fill="${hair}" ${INK}/><path d="M20 15.5 L21 8 L26.5 12.5 Z M44 15.5 L43 8 L37.5 12.5 Z" fill="#FF9DA8"/>`
-    + '<path d="M11.5 37.5 L20.5 38.8 M11.5 41.8 L20.5 41 M52.5 37.5 L43.5 38.8 M52.5 41.8 L43.5 41" stroke="#141414" stroke-width="1" stroke-linecap="round"/><path d="M30.8 38 L33.2 38 L32 39.5 Z" fill="#E86A7E"/>'],
-  astro: ['#E9EDF3', ([paint]) => `<rect x="38" y="53" width="7" height="5" rx="1" fill="${paint}" stroke="#141414" stroke-width=".8"/><path d="M13 64 Q14 49 32 48 Q50 49 51 64" fill="none" stroke="#141414" stroke-width="1.2"/>`
-    + '<circle cx="32" cy="29.5" r="21.5" fill="#BFE3FF" fill-opacity=".16" stroke="#141414" stroke-width="1.6"/><path d="M17 22 Q20 13 28 10.5" stroke="#FFF" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".85"/><circle cx="32" cy="7" r="2.2" fill="#E8341C" stroke="#141414" stroke-width=".9"/>'],
-  pirates: ['#1E2A4A', () => `<path d="M16 23 Q15.5 8.5 32 8.5 Q48.5 8.5 48 23 Q32 16.5 16 23 Z" fill="#C8282E" ${INK}/><path d="M46.5 17 L57 12 L55.5 23 Z" fill="#C8282E" ${INK}/>`
-    + '<circle cx="24" cy="14" r="1.3" fill="#FFF"/><circle cx="32" cy="12" r="1.3" fill="#FFF"/><circle cx="40" cy="14" r="1.3" fill="#FFF"/><circle cx="17.6" cy="38.5" r="1.8" fill="none" stroke="#FFC21A" stroke-width="1.2"/>'
-    + '<path d="M18 55 L46 55 M16 60 L48 60" stroke="#FFF" stroke-width="1.6" opacity=".55"/>'],
-  paques: [null, () => `<path d="M20.5 15 Q16.5 0.5 23 0 Q29.5 0.5 27.5 13 Z M43.5 15 Q47.5 0.5 41 0 Q34.5 0.5 36.5 13 Z" fill="#FFF" ${INK}/><path d="M22.2 12 Q20.5 3.5 23.2 3 Q26 3.5 25.4 11.5 Z M41.8 12 Q43.5 3.5 40.8 3 Q38 3.5 38.6 11.5 Z" fill="#FF9DA8"/>`
-    + `<ellipse cx="12" cy="56" rx="4.6" ry="5.8" fill="#FFC21A" ${INK}/><path d="M7.6 55 L9.8 53.4 L12 55 L14.2 53.4 L16.4 55" fill="none" stroke="#E8341C" stroke-width="1.1"/><path d="M8 58.5 L16 58.5" stroke="#3D7BE0" stroke-width="1.1"/>`],
-  printemps: [null, () => '<path d="M17 19 Q32 8 47 19" fill="none" stroke="#3BAA5C" stroke-width="2" stroke-linecap="round"/>'
-    + [[18.5, 18.5, '#FF8FB1'], [25, 13.5, '#FFD34D'], [32, 12, '#9AD0FF'], [39, 13.5, '#FF8FB1'], [45.5, 18.5, '#FFD34D']]
-      .map(([x, y, c]) => `<circle cx="${x}" cy="${y}" r="3.4" fill="${c}" stroke="#141414" stroke-width=".9"/><circle cx="${x}" cy="${y}" r="1.2" fill="#F08A24"/>`).join('')],
-  ete: ['#1FA2B8', () => '<circle cx="20" cy="56" r="1.6" fill="#FFC21A"/><circle cx="44" cy="55" r="1.6" fill="#FFF"/><circle cx="25" cy="61" r="1.4" fill="#FFF"/><circle cx="40" cy="61" r="1.4" fill="#FFC21A"/>'
-    + `<rect x="18.5" y="14.5" width="11.5" height="6.5" rx="3" fill="#141414" ${INK}/><rect x="34" y="14.5" width="11.5" height="6.5" rx="3" fill="#141414" ${INK}/><path d="M30 17 Q32 15.6 34 17" fill="none" stroke="#141414" stroke-width="1.4"/><path d="M20.5 16.5 L23 16" stroke="#FFF" stroke-width="1" stroke-linecap="round" opacity=".8"/><path d="M36 16.5 L38.5 16" stroke="#FFF" stroke-width="1" stroke-linecap="round" opacity=".8"/>`],
-}
-const PACKS = {
-  initials, pastille, formes, identicon, trait,
-  manga: chibi, robots: robot, halloween: (state, hue, size, model) => chibi(state, hue, size, model, 'halloween'),
-  ...Object.fromEntries(Object.entries(COSTUMES).map(([k, [body, over]]) => [k, (state, hue, size, model) => dress(state, hue, size, model, body, over)])),
-}
-const SOBER_PACKS = ['initials', 'pastille', 'formes', 'identicon', 'trait']
-// A skin suggests a pack; a pack picked by hand wins; the costume of the season wins over both, when asked for.
-const packOf = () => {
-  const now = new Date(), season = store.get('seasons', false) && seasonOf(now.getFullYear(), now.getMonth() + 1, now.getDate())
-  const picked = store.get('pack', null)
-  return season || (PACKS[picked] ? picked : ROBOT_SKINS.includes(skin) ? 'robots' : SOBER_SKINS.includes(skin) ? 'initials' : 'manga')
-}
-function avatar(state, s, size, label) {
-  const el = h('span', label ? { class: 'avatar', role: 'img', 'aria-label': label } : { class: 'avatar', 'aria-hidden': 'true' })
-  el.innerHTML = PACKS[packOf()](state, colours(hueKey(s)), size, s?.model, nameOf(s))
-  return el
-}
 
 // ---- what the state says ----
 // What the page keeps per session or request is let go with it, or a page open for days only grows.
@@ -1509,7 +1140,7 @@ function renderTop() {
   const L = lists()
   const total = Object.values(snap.memory ?? {}).reduce((a, b) => a + b, 0)
   document.title = L.waiting.length + L.terminalWaits.length ? `(${L.waiting.length + L.terminalWaits.length}) Dakor` : 'Dakor'
-  const count = (cls, iconName, n, label) => h('span', { class: `count ${cls}`, title: label }, icon(iconName), String(n), h('span', { class: 'sr' }, label))
+  const count = (cls, iconName, n, label) => h('span', { class: `count ${cls}`, title: label }, icon(iconName, 15), String(n), h('span', { class: 'clabel' }, label))
   const quota = (snap.quota ?? []).filter((q) => t(`q.label.${q.kind}`) !== `q.label.${q.kind}`).map((q) => {
     // A window past its reset is empty until the next response opens a new one.
     const at = q.resetsAt ? Date.parse(q.resetsAt) : null
@@ -1533,31 +1164,30 @@ function renderTop() {
     h('div', { class: 'counts' },
       // The next request, around the groups, its group unfolded.
       h('button', { type: 'button', class: 'count wait', 'data-focus': 'next', title: keyed(t('waiting'), 'j'), onclick: () => select(nextWaiting(sel, L) ?? sel) },
-        icon('bell'), String(L.waiting.length + L.terminalWaits.length), h('span', { class: 'sr' }, t('waiting'))),
+        icon('bell', 15), String(L.waiting.length + L.terminalWaits.length), h('span', { class: 'clabel' }, t('waiting'))),
       count('watch', 'clock', L.watch.length, t('watch')),
       count('done', 'done', L.done.length, t('review')),
-      count('', 'work', L.working.length, t('working'))),
-    h('button', { type: 'button', class: 'btn search', 'data-focus': 'search', onclick: openSearch, 'aria-label': t('search') }, icon('search'), h('span', {}, 'Ctrl K')),
+      count('work', 'work', L.working.length, t('working'))),
+    h('button', { type: 'button', class: 'btn search', 'data-focus': 'search', onclick: openSearch, 'aria-label': t('search') }, icon('search', 16), h('span', {}, t('search.label')), h('kbd', {}, 'Ctrl K')),
     h('span', { class: 'spacer' }),
     restarting,
     stale,
     quota,
     total ? h('span', { class: 'meta mem', title: t('mem.total') }, icon('chip', 16), ' ', bytes(total)) : null,
-    L.asleep.length ? btn('icon', t('close.asleep', { n: L.asleep.length }), 'moon', () => openStop(L.asleep, true), { 'data-focus': 'asleep' }) : null,
+    L.asleep.length ? btn('sm', t('close.asleep', { n: L.asleep.length }), 'moon', () => openStop(L.asleep, true), { 'data-focus': 'asleep', text: t('close.asleep.short', { n: L.asleep.length }), size: 15 }) : null,
+    btn('icon opt', t('theme.switch'), skin === 'glass' ? 'moon' : 'sun', () => setLook(skin === 'glass' ? 'glass-dark' : 'glass')),
     btn('icon opt', t('settings'), 'sliders', openSettings),
     btn('icon opt', t('journal'), 'journal', openJournal),
     btn('icon danger', t('stop.all'), 'stop', () => openStop(running(), true)),
-    btn('icon primary', t('new.task'), 'plus', () => openPalette()))
+    btn('primary', t('new.task'), 'plus', () => openPalette(), { text: [t('new.task'), kbd('n')], size: 16 }))
 }
 
-// The logo, a radar echo and the check of a cleared flight: fixed colours on its own tile, the same in every
-// skin. Two forms, of which the stylesheet shows one: the lockup with the name, and the mark alone on a
-// phone. The favicon is the mark, without the sweep.
+// The logo, a radar echo and the check of a cleared flight, in the theme's colours. Two forms, of which the
+// stylesheet shows one: the mark with the name, and the mark alone on a phone.
 function logo() {
-  const el = h('span', { class: 'lockup', 'aria-hidden': 'true' })
-  const mark = h('span', { class: 'mark', 'aria-hidden': 'true' })
-  mark.innerHTML = '<svg width="44" height="44" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#141414"/><circle cx="32" cy="32" r="21" fill="none" stroke="#FFC21A" stroke-width="6"/><path d="M22 33 L29 40 L43 24" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>'
-  el.innerHTML = '<svg width="136" height="44" viewBox="0 0 136 44"><rect width="136" height="44" rx="12" fill="#141414"/><g transform="translate(4 4) scale(.5625)"><path d="M32 32 L32 11 A21 21 0 0 1 50.2 21.5 Z" fill="#FFC21A" opacity=".4"/><circle cx="32" cy="32" r="21" fill="none" stroke="#FFC21A" stroke-width="5"/><path d="M22 33 L29 40 L43 24" fill="none" stroke="#FFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g><text x="48" y="29" font-family="\'Dela Gothic One\', sans-serif" font-size="20" fill="#FFFFFF">dakor</text></svg>'
+  const svg = '<svg width="28" height="28" viewBox="0 0 32 32"><rect class="tilebg" width="32" height="32" rx="9"/><circle class="ring" cx="16" cy="16" r="9.5" fill="none" stroke-width="2.6"/><path class="tick" d="M11.5 16.5l3 3 6-7" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+  const el = h('span', { class: 'lockup', 'aria-hidden': 'true' }), mark = h('span', { class: 'mark', 'aria-hidden': 'true' })
+  el.innerHTML = svg; el.append('Dakor'); mark.innerHTML = svg
   return [el, mark]
 }
 
@@ -1589,36 +1219,55 @@ function renderQueue() {
   drawing()
   const L = lists()
   const side = $('#side')
-  if (folded && !phone.matches) {
-    const rail = (sessionId, state, dot, label) => {
-      const s = sessionOr(sessionId)
-      return h('button', { type: 'button', class: 'btn flat railbtn', 'data-session': sessionId, 'aria-label': `${nameOf(s)}, ${label}`, title: `${nameOf(s)}, ${label}`, onclick: () => select(sessionId) },
-        avatar(state, s, 48), dot ? h('span', { class: `n ${dot} railnum` }) : null)
-    }
-    side.className = 'rail'
-    queueGrip.hidden = true
-    fill(side, btn('icon', t('unfold'), 'unfold', () => fold(false)),
-      L.waiting.map((r) => rail(r.session, AVATAR[r.kind], 'w', kindLabel(r))),
-      L.terminalWaits.map((s) => rail(s.sessionId, 'wait', 'w', t('waits.terminal'))), h('hr'),
-      L.watch.map((s) => rail(s.sessionId, 'dizzy', 's', t('watch'))), h('hr'),
-      L.done.map((d) => rail(d.session, 'done', null, t('review'))), h('hr'),
-      L.working.map((s) => rail(s.sessionId, 'work', null, t('working'))), h('hr'),
-      L.idle.map((s) => rail(s.sessionId, 'done', null, t('idle'))))
-    return
-  }
-  side.className = 'queue'
-  queueGrip.hidden = phone.matches
+  const rail = folded && !phone.matches
+  side.className = rail ? 'queue rail' : 'queue'
+  queueGrip.hidden = phone.matches || rail
   document.documentElement.style.setProperty('--wave', `${-(Date.now() % 1200)}ms`)
   document.documentElement.style.setProperty('--breath', `${-(Date.now() % 2000)}ms`)
   fill(side,
     h('div', { class: 'chips', role: 'group', 'aria-label': t('groups') },
-      phone.matches ? null : btn('icon sm', t('fold'), 'fold', () => fold(true)),
+      phone.matches ? null : btn('icon sm', t(rail ? 'unfold' : 'fold'), rail ? 'unfold' : 'fold', () => fold(!rail)),
       btn('sm', t('group.new'), 'plus', () => openGroups(true), { text: t('group.new') }),
       btn('icon sm flat', t('groups.manage'), 'sliders', () => openGroups())),
     [...fleet().groups, { id: '', name: t('group.none') }].map((g) => groupBlock(g, L)),
     h('p', { class: 'keys', 'aria-label': t('keys') },
       [['j k', 'updown', 'keys.updown'], ['a', 'check', 'keys.a'], ['d', 'x', 'keys.d'], ['1 2 3', 'question', 'keys.num'], ['e', 'done', 'keys.e'], ['r', 'send', 'keys.r'], ['n', 'plus', 'keys.n'], ['t', 'terminal', 'keys.t'], ['i', 'panel', 'keys.i'], ['[', 'fold', 'keys.fold'], ['Ctrl K', 'search', 'keys.k']]
         .filter(([k]) => keysOn || k === 'Ctrl K').map(([k, i, label]) => h('span', { title: t(label), class: 'inline g4' }, h('kbd', {}, k), icon(i, 16), h('span', { class: 'sr' }, t(label))))))
+  renderWaits()
+}
+
+// ---- what waits for you: every request, watch and reading; answered from here when one click is enough ----
+// An infrastructure write, a plan and a question open their card: they need reading, or a second press.
+function renderWaits() {
+  const L = lists(), box = $('#waits')
+  const open = (id) => btn('sm', t('wait.open'), 'next', () => select(id), { text: t('wait.open'), size: 16 })
+  const item = (id, state, label, what, actions, hot, at, env) => h('article', { class: `witem${hot ? ' hot' : ''}`, 'aria-current': sel === id ? 'true' : null, 'data-focus': `wait:${id}:${state}` },
+    h('button', { type: 'button', 'data-focus': 'open', onclick: () => select(id) }, h('span', {},
+      h('span', { class: `wkind ${state}` }, h('i'), label, env ? h('span', { class: `env ${env.cls}`, title: env.why }, env.text) : null, at ? h('span', { class: 'meta' }, ago(at)) : null),
+      h('b', {}, named(id)))),
+    what ? h('code', { title: String(what) }, short(String(what), cwdOf(id) ?? sessionOf(id)?.cwd)) : null,
+    actions.length ? h('div', { class: 'actions' }, actions) : null)
+  const quick = (r) => {
+    if (pendingOf(r.session)) return []
+    if (snap.claude && !snap.claude.validated) return [open(r.session)]
+    if (r.kind === 'permission' && r.risk !== 'infra') return [btn('sm primary', t('allow'), 'check', () => queueDecision(r, { action: 'allow' }, 'allow'), { text: t('allow'), size: 16 }),
+      btn('sm danger', t('deny'), 'x', () => { denying = r.id; select(r.session); $('#deny-reason')?.focus() }, { text: t('deny'), size: 16 })]
+    if (r.kind === 'denied') return [btn('sm primary', t('retry'), 'check', () => queueDecision(r, { action: 'retry' }, 'retry'), { text: t('retry'), size: 16 }),
+      btn('sm', t('keep.denied'), 'x', () => queueDecision(r, { action: 'dismiss' }, 'dismiss'), { text: t('keep.denied'), size: 16 })]
+    return [open(r.session)]
+  }
+  const asks = [...L.waiting.map((r) => item(r.session, r.risk === 'infra' ? 'infra' : AVATAR[r.kind], kindLabel(r), cmdOf(r.input), quick(r), isHot(r), r.at, r.risk === 'infra' ? envLabel(r) : null)),
+    ...L.terminalWaits.map((s) => item(s.sessionId, 'wait', t('waits.terminal'), s.waitingFor, termOf(s.sessionId) ? [btn('sm', t('see.terminal'), 'terminal', () => { select(s.sessionId); tab = 'terminal'; renderPane() }, { text: t('see.terminal'), size: 16 })] : []))]
+  const watch = L.watch.map((s) => {
+    const w = watchOf(s)
+    return item(s.sessionId, 'dizzy', w?.short ?? t('watch'), w?.detail, w?.kind !== 'context' && stoppable(s) ? [btn('sm', t('interrupt'), 'pause', () => interrupt(s.sessionId), { text: t('interrupt'), size: 16 })] : [open(s.sessionId)])
+  })
+  const reads = L.done.map((d) => item(d.session, 'read', t('review'), (d.message || '').split('\n')[0], [btn('sm primary', t('validate'), 'check', () => queueRead(d), { text: t('validate'), size: 16 }), open(d.session)], false, d.at))
+  box.hidden = !(asks.length + watch.length + reads.length)
+  box.setAttribute('aria-label', t('waiting'))
+  fill(box, asks.length ? [h('h2', {}, icon('bell', 14), t('waiting'), ` · ${asks.length}`), asks] : null,
+    watch.length ? [h('h2', {}, icon('clock', 14), t('watch'), ` · ${watch.length}`), watch] : null,
+    reads.length ? [h('h2', {}, icon('eye', 14), t('review'), ` · ${reads.length}`), reads] : null)
 }
 
 // A session's line: its state in a colour and an icon, the word only in its title.
@@ -1735,7 +1384,7 @@ $('#side').after(queueGrip)
 // A session opens on what it needs from you; one with nothing to do opens on its thread.
 const hasAction = (id) => !!(requestOf(id) || answered.has(id) || (snap.settled ?? []).some((x) => x.session === id) || (snap.done ?? []).some((d) => d.session === id) || watchOf(sessionOf(id)) || sessionOf(id)?.status === 'waiting')
 function select(id) {
-  if (sel !== id) { sel = id; tab = hasAction(id) ? 'action' : termOf(id) ? 'terminal' : 'thread'; detail = null; detailOf = null; detailError = null }
+  if (sel !== id) { sel = id; tab = termOf(id) ? 'terminal' : 'thread'; cardOpen = false; detail = null; detailOf = null; detailError = null }
   if (id && collapsed.delete(groupIdOf(sessionOr(id)))) store.set('collapsed', [...collapsed])
   if (id) show('pane')
   renderQueue(); renderPane(); loadDetail()
@@ -1758,7 +1407,7 @@ async function loadDetail() {
   if (!err) detail = d
   detailError = err; detailOf = id
   // A field being typed in keeps its focus; the next update redraws the view once it is left.
-  if (changed) { if (!typingIn($('#view'))) renderView(); renderInspector() }
+  if (changed) { if (!typingInView()) renderView(); renderInspector() }
   detailTimer = setTimeout(loadDetail, 3000)
 }
 
@@ -1766,11 +1415,13 @@ const requestOf = (sessionId) => lists().waiting.find((r) => r.session === sessi
 // The pane's head: who the session is and where it works, the context it has left, what pauses, hides or stops it.
 function paneHead(view, r) {
   const l = contextLeft(view), mode = view.permissionMode || modeOf(view.sessionId)
+  const state = r ? (r.risk === 'infra' ? 'infra' : AVATAR[r.kind]) : view.status === 'busy' ? 'work' : view.status === 'waiting' ? 'wait' : 'done'
+  const word = r ? kindLabel(r) : t(view.status === 'busy' ? 'working' : view.status === 'waiting' ? 'waits.terminal' : 'idle')
   return h('div', { class: 'head' },
     btn('icon back', t('back'), 'fold', () => show('queue')),
-    avatar(r ? AVATAR[r.kind] : view.status === 'busy' ? 'work' : view.status === 'waiting' ? 'wait' : 'done', view, phone.matches ? 40 : 56),
+    tile(state, 'lg'),
     h('div', { class: 'who' },
-      h('div', { class: 'title' }, h('h1', {}, nameOf(view)),
+      h('div', { class: 'title' }, h('h1', {}, nameOf(view)), h('span', { class: `stword ${state}` }, word),
         h('button', { type: 'button', class: 'chip', 'data-focus': 'group', title: t('group.change'), onclick: () => openPlace(view) }, groupDot(hueKey(view)), groupNamed(groupIdOf(view)) || t('group.none'), ' ▾'),
         view.model ? h('span', { class: 'badge', title: t('model') }, view.model.replace(/^claude-/, '')) : null,
         mode ? h('span', { class: 'badge', title: t('mode') }, icon('mode', 14), mode) : null),
@@ -1787,7 +1438,7 @@ function paneHead(view, r) {
 // The pane's tabs, Details among them when the panel has no column of its own, and the button that hides
 // the panel. The arrow keys, Home and End go from tab to tab, as in any tab list.
 function paneTabs() {
-  const tabs = [['action', 'bell'], ['thread', 'chat'], ['terminal', 'terminal'], narrow.matches ? ['details', 'flag'] : null, ['settings', 'sliders']].filter(Boolean)
+  const tabs = [['thread', 'chat'], ['terminal', 'terminal'], ['settings', 'sliders'], narrow.matches ? ['details', 'flag'] : null].filter(Boolean)
   const onkeydown = (e) => {
     const at = tabs.findIndex(([k]) => k === tab), last = tabs.length - 1
     const to = { ArrowRight: at + 1, ArrowLeft: at - 1, Home: 0, End: last }[e.key]
@@ -1797,10 +1448,10 @@ function paneTabs() {
     renderPane()
     $(`#tab-${tab}`)?.focus()
   }
-  return h('div', { class: 'tabs', role: 'tablist', onkeydown },
-    tabs.map(([k, i]) => h('button', { type: 'button', class: 'tab', role: 'tab', id: `tab-${k}`, 'aria-controls': 'view', tabindex: tab === k ? '0' : '-1', 'aria-selected': String(tab === k), title: t(`tab.${k}`), onclick: () => { tab = k; renderPane() } },
-      icon(i), h('span', { class: 'label' }, t(`tab.${k}`)), k === 'action' && hasAction(sel) ? h('span', { class: 'n w', 'aria-hidden': 'true' }) : null)),
-    narrow.matches ? null : [h('span', { class: 'spacer' }), btn('icon sm flat', t(inspOpen ? 'panel.hide' : 'panel.show'), 'panel', () => showInsp(!inspOpen), { 'aria-pressed': String(inspOpen), 'data-focus': 'panel' })])
+  return h('div', { class: 'tabs' }, h('div', { class: 'segtabs', role: 'tablist', onkeydown },
+    tabs.map(([k, i]) => h('button', { type: 'button', class: 'tab', role: 'tab', id: `tab-${k}`, 'aria-controls': 'view', tabindex: tab === k ? '0' : '-1', 'aria-selected': String(tab === k), title: k === 'terminal' ? keyed(t(`tab.${k}`), 't') : t(`tab.${k}`), onclick: () => { tab = k; renderPane() } },
+      icon(i, 16), h('span', { class: 'label' }, t(`tab.${k}`)), k === 'terminal' ? kbd('t') : null))),
+    narrow.matches ? null : [h('span', { class: 'spacer' }), btn('sm', t(inspOpen ? 'panel.hide' : 'panel.show'), 'panel', () => showInsp(!inspOpen), { 'aria-pressed': String(inspOpen), 'data-focus': 'panel', text: t('tab.details'), size: 15 })])
 }
 function renderPane() {
   if (held(renderPane)) return
@@ -1814,16 +1465,17 @@ function renderPane() {
   }
   if (starting) tab = 'terminal'
   const view = starting ? { sessionId: sel, name: starting.name, cwd: starting.cwd } : sessionOr(sel)
-  if (tab === 'details' && !narrow.matches) tab = 'action'
+  if (tab === 'details' && !narrow.matches) tab = 'thread'
   fill(pane,
     paneHead(view, requestOf(sel)),
     h('div', { class: 'split' },
       h('div', { class: 'center' },
         paneTabs(),
+        tab === 'thread' || tab === 'terminal' ? h('div', { id: 'card', class: 'cardzone' }) : null,
         h('div', { id: 'view', role: 'tabpanel', 'aria-labelledby': `tab-${tab}`, class: tab === 'terminal' ? 'term' : tab === 'details' ? 'thread insp' : 'thread' }),
         // On a phone the card needs the room: the message field lives in the thread.
         // A terminal of Dakor takes keys and files itself: no message field under it.
-        tab === 'settings' || tab === 'details' || (phone.matches && tab === 'action') || (tab === 'terminal' && termOf(sel)) ? null : composer(view)),
+        tab === 'settings' || tab === 'details' || (phone.matches && requestOf(sel)) || (tab === 'terminal' && termOf(sel)) ? null : composer(view)),
       narrow.matches || !inspOpen ? null : inspGrip,
       narrow.matches ? null : h('aside', { class: `inspector insp${inspOpen ? '' : ' shut'}`, id: 'inspector', 'aria-label': t('task') })))
   // Files pasted or dropped anywhere on the session wait above its message field; the terminal
@@ -1862,9 +1514,9 @@ function renderView() {
   if (!view) return
   const items = detailOf === sel ? (detail?.thread ?? []) : []
   if (tab !== 'terminal' || !termOf(sel)) dropTerm()
+  if ($('#card')) cardZone($('#card'))
   if (tab === 'details') return renderInspector(view)
   if (tab === 'settings') return settingsView(view, sessionOr(sel))
-  if (tab === 'action') return actionView(view)
   if (tab === 'terminal') return termOf(sel) ? showTerm(view, termOf(sel)) : transcriptAsTerminal(view, items)
   threadView(view, items)
 }
@@ -1959,6 +1611,13 @@ function threadView(view, items) {
   view.scrollTop = stick && !mineOnly ? view.scrollHeight : top
 }
 
+// The card over the terminal: down to its first line and its answers, which the keys still reach, until opened.
+function cardZone(zone) {
+  actionView(zone)
+  const card = zone.querySelector('.card')
+  zone.classList.toggle('compact', tab === 'terminal' && !cardOpen && !!card)
+  if (tab === 'terminal' && card) zone.append(btn('sm flat', t(cardOpen ? 'card.less' : 'card.more'), 'updown', () => { cardOpen = !cardOpen; cardZone(zone) }, { text: t(cardOpen ? 'card.less' : 'card.more'), size: 16, 'data-focus': 'cardmore' }))
+}
 // Only what the session needs from you: the card to answer, the alert to look at, or nothing.
 function actionView(view) {
   const s = sessionOf(sel)
@@ -1967,7 +1626,7 @@ function actionView(view) {
   const waits = !card && s?.status === 'waiting'
   // The answer just given stays in view with its undo; the next request is one click or j away.
   const leaving = pendingOf(sel)
-  const next = !requestOf(sel) && nextWaiting(sel)
+  const next = !requestOf(sel) && (leaving || answered.has(sel)) && nextWaiting(sel)
   fill(view,
     leaving ? h('div', { class: 'trace' }, icon(leaving.label === 'deny' ? 'x' : 'check', 16), t('from.dakor', { what: t(`decided.${leaving.label}`), time: clock(leaving.at) }),
       h('button', { type: 'button', class: 'btn sm', 'data-focus': 'undo', onclick: () => undo(sel) }, icon('loop', 16), t('undo'))) : null,
@@ -1981,8 +1640,7 @@ function actionView(view) {
     waits ? h('article', { class: 'card' }, h('strong', {}, icon('terminal', 18), ' ', t('waits.terminal'), s.waitingFor ? ` (${s.waitingFor})` : ''),
       h('p', { class: 'meta m0' }, t(s.connected ? 'waits.lost' : 'not.connected')),
       s.connected ? null : resumeRow(s.sessionId),
-      termOf(s.sessionId) ? h('div', { class: 'actions' }, btn('primary', t('see.terminal'), 'terminal', () => { tab = 'terminal'; renderPane() }, { text: t('see.terminal') })) : null) : null,
-    !w && !card && !waits && !leaving && !answered.has(sel) ? h('p', { class: 'empty' }, s?.status === 'busy' ? [h('span', { class: 'working' }, h('i'), s.title || t('working'))] : t('nothing.todo')) : null)
+      termOf(s.sessionId) ? h('div', { class: 'actions' }, btn('primary', t('see.terminal'), 'terminal', () => { tab = 'terminal'; renderPane() }, { text: t('see.terminal') })) : null) : null)
 }
 
 // The mode a session is in: what its terminal's footer shows, else what its last hook carried, else what its
@@ -2516,7 +2174,7 @@ function renderInspector(box = $('#inspector')) {
     steps.length ? section('plan', t('plan'), steps.map((x) => h('div', { class: `step ${x.state}` }, icon(x.state === 'done' ? 'check' : x.state === 'now' ? 'now' : 'todo', 16), h('span', {}, x.text)))) : null,
     section('diff', `${t('files', { n: files.length })}`, files.length ? files.slice(-20).map((x) => h('div', { class: 'file', title: x.file }, h('code', {}, rel(x.file, s.cwd)), h('span', { class: 'plus' }, `+${x.plus}`), h('span', { class: 'minus' }, `-${x.minus}`))) : h('span', { class: 'meta' }, '·')),
     section('flask', t('tests'), h('span', { class: `pill self-start ${testsOf(f.tests)}` }, t(`tests.${testsOf(f.tests)}`), f.tests?.summary ? ` · ${f.tests.summary}` : '')),
-    agents.length ? section('agents', `${t('agents')} · ${agents.length}`, agents.map((a) => h('div', { class: 'agent' }, avatar(a.errors >= 3 ? 'dizzy' : 'work', { ...s, model: a.model }, 28), h('b', {}, a.label), h('span', { class: a.errors >= 3 ? 'loop' : 'meta' }, a.running ? '…' : a.errors ? `✗ ${a.errors}` : '')))) : null,
+    agents.length ? section('agents', `${t('agents')} · ${agents.length}`, agents.map((a) => h('div', { class: 'agent' }, tile(a.errors >= 3 ? 'dizzy' : 'work', 'sm'), h('b', {}, a.label), h('span', { class: a.errors >= 3 ? 'loop' : 'meta' }, a.running ? '…' : a.errors ? `✗ ${a.errors}` : '')))) : null,
     section('coin', t('cost'), h('span', {}, h('strong', {}, usd != null ? `${usd.toFixed(2)} $` : '·'), ' ', h('span', { class: 'meta' }, s.usage?.rate ? t('cost.rate', { usd: `${s.usage.rate.toFixed(2)} $` }) : t('at.rest')))))
 }
 
@@ -2536,8 +2194,7 @@ function overlay(...content) {
   box.showModal()
   return box
 }
-// A look tried by hovering one in the settings goes back to the chosen one when they close.
-const close = () => { overlayDraw = null; $('#layer dialog')?.close(); $('#layer').replaceChildren(); document.documentElement.dataset.skin = skin }
+const close = () => { overlayDraw = null; $('#layer dialog')?.close(); $('#layer').replaceChildren() }
 const dialogHead = (iconName, title) => h('div', { class: 'row' }, h('h2', { id: 'dialog-title' }, icon(iconName, 22), title), btn('icon sm', t('close'), 'x', close))
 
 // The new task form. What is typed in it is kept until it is launched: a dialog closed by mistake loses nothing.
@@ -2626,7 +2283,7 @@ function openSearch() {
     const sessions = snap.sessions.filter((s) => matches(q, `${nameOf(s)} ${s.cwd} ${s.title ?? ''} ${groupOf(s)}`)).map((s) => [nameOf(s), null, () => { close(); select(s.sessionId) }, s])
     found = [...sessions, ...commands.filter(([l]) => matches(q, l))]
     at = Math.min(at, Math.max(0, found.length - 1))
-    hits.replaceChildren(...found.map(([label, i, run, s], k) => h('button', { type: 'button', class: 'hit', role: 'option', id: `hit-${k}`, tabindex: '-1', 'aria-selected': String(k === at), onclick: run }, s ? avatar('done', s, 28) : icon(i), h('b', {}, label), s ? h('span', { class: 'meta' }, s.cwd) : null)))
+    hits.replaceChildren(...found.map(([label, i, run, s], k) => h('button', { type: 'button', class: 'hit', role: 'option', id: `hit-${k}`, tabindex: '-1', 'aria-selected': String(k === at), onclick: run }, s ? tile(s.status === 'busy' ? 'work' : s.status === 'waiting' ? 'wait' : 'idle', 'sm') : icon(i), h('b', {}, label), s ? h('span', { class: 'meta' }, s.cwd) : null)))
     if (found.length) input.setAttribute('aria-activedescendant', `hit-${at}`)
     else input.removeAttribute('aria-activedescendant')
     hits.children[at]?.scrollIntoView({ block: 'nearest' })
@@ -2732,7 +2389,7 @@ function openStop(sessions, exit) {
   const asked = reach.some((s) => snap.requests.some((r) => r.session === s.sessionId))
   // Quitting gives back the memory of the sessions it reaches.
   const freed = exit ? reach.reduce((a, s) => a + memOf(s.sessionId), 0) : 0
-  const who = (s) => h('div', { class: 'row' }, avatar(s.status === 'busy' ? 'work' : 'wait', s, 28), h('b', {}, nameOf(s)), h('span', { class: 'meta' }, s.title || s.waitingFor || ''))
+  const who = (s) => h('div', { class: 'row' }, tile(s.status === 'busy' ? 'work' : 'wait', 'sm'), h('b', {}, nameOf(s)), h('span', { class: 'meta' }, s.title || s.waitingFor || ''))
   const go = h('button', { type: 'button', class: 'btn stop', disabled: !reach.length, onclick: async () => {
     const err = await stopSessions(reach.map((s) => s.sessionId), st.exit)
     if (err) return toast(err, 'alert')
@@ -2752,36 +2409,11 @@ function openStop(sessions, exit) {
 
 function openSettings() {
   const pick = (label, value, options, onchange) => h('label', {}, label, h('select', { class: 'field', onchange: (e) => onchange(e.target.value) }, Object.entries(options).map(([v, l]) => h('option', { value: v, selected: v === value ? true : null }, l))))
-  const press = (grid, v) => grid.querySelectorAll('.look').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === v)))
-  // The looks as small pages, sober first; hovering one tries it on the whole page, a click keeps it.
-  const tryOn = (v) => { document.documentElement.dataset.skin = skinOf(v) }
-  const untry = () => { document.documentElement.dataset.skin = skin }
-  const lookBtn = (v, label, title) => h('button', { type: 'button', class: 'look', 'data-v': v, 'aria-pressed': String(look === v), title: title ?? label,
-    onpointerenter: () => tryOn(v), onpointerleave: untry, onfocus: () => tryOn(v), onblur: untry,
-    onclick: (e) => { look = v; skin = skinOf(v); store.set('skin', v); untry(); press(e.currentTarget.closest('.skins'), v); render() } },
-  h('span', { class: 'look-pv', 'data-skin': skinOf(v) }, h('span', { class: 'look-top' }, h('b', {}, 'Aa'), h('i', { class: 'r' }), h('i', { class: 'o' }), h('i', { class: 'g' })),
-    h('span', { class: 'look-card' }, h('code', {}, 'git push'), h('span', { class: 'look-btn' }))),
-  label)
-  const autos = (light) => Object.keys(PAIRS).filter((k) => SOBER_SKINS.includes(k) === light).map((k) => lookBtn(`auto:${k}`, t('look.auto', { name: t(`skin.${k}`) }), t('look.auto.hint')))
-  const skinsOf = (sober) => SKINS.filter((k) => SOBER_SKINS.includes(k) === sober).map((k) => lookBtn(k, t(`skin.${k}`)))
-  // Two packs carry a proper name; the others are named in the dictionary (`pack.<id>`).
-  const packName = (k) => ({ identicon: 'Identicon', manga: 'Manga' })[k] ?? t(`pack.${k}`)
-  const picked = store.get('pack', null)
-  const packBtn = (k) => h('button', { type: 'button', class: 'look', 'data-v': k ?? '', 'aria-pressed': String((PACKS[picked] ? picked : null) === k),
-    onclick: (e) => { store.set('pack', k); press(e.currentTarget.closest('.packs').parentNode, k ?? ''); render() } },
-  k ? h('span', { class: 'avatar' }) : icon('loop', 40), k ? packName(k) : t('pack.auto'))
-  const packBtns = (keys) => keys.map((k) => { const b = packBtn(k); if (k) b.firstChild.innerHTML = PACKS[k]('done', PALETTE[k === 'formes' ? 2 : 0], 48, 'claude-sonnet', 'Board v2'); return b })
-  const seasons = h('label', { class: 'row' }, h('input', { type: 'checkbox', checked: store.get('seasons', false) ? true : null, onchange: (e) => { store.set('seasons', e.target.checked); render() } }), t('pack.seasons'))
   // The keys that act alone (j, a, d, i...) can be turned off: a letter typed by mistake, or spoken to a
   // voice control, then does nothing. Ctrl K and the Ctrl+Shift shortcuts stay.
   const singleKeys = h('label', { class: 'row' }, h('input', { type: 'checkbox', checked: keysOn ? true : null, onchange: (e) => { keysOn = e.target.checked; store.set('keys', keysOn); render() } }), t('keys.single'))
   overlay(dialogHead('sliders', t('settings')), h('div', { class: 'menu' },
-    h('div', { class: 'menu skins' },
-      h('h3', {}, t('skin'), ' · ', t('look.sober')), h('div', { class: 'looks' }, autos(true), skinsOf(true)),
-      h('h3', {}, t('skin'), ' · ', t('look.fun')), h('div', { class: 'looks' }, autos(false), skinsOf(false))),
-    h('div', { class: 'menu' }, h('h3', {}, t('pack')),
-      h('div', { class: 'packs' }, packBtns([null, ...SOBER_PACKS])),
-      h('div', { class: 'packs' }, packBtns(Object.keys(PACKS).filter((k) => !SOBER_PACKS.includes(k)))), seasons),
+    h('h3', {}, t('skin')), seg(t('skin'), [['auto', t('look.auto')], ...SKINS.map((k) => [k, t(`skin.${k}`)])], look, setLook),
     pick(t('lang'), lang, { en: 'English', fr: 'Français' }, (v) => { lang = v; store.set('lang', v); document.documentElement.lang = v; send('/api/prefs', { lang: v }); close(); render() }),
     'Notification' in window ? h('button', { type: 'button', class: 'btn', disabled: Notification.permission !== 'default', onclick: () => Notification.requestPermission().then(close) }, icon('bell'), Notification.permission === 'granted' ? t('notify.on') : t('notify')) : null,
     singleKeys),
@@ -2870,9 +2502,9 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') { close(); return }
   const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName ?? '')
   if (!keysOn || typing || e.ctrlKey || e.metaKey || e.altKey || $('#layer').childElementCount) return
-  // An answer key reaches the card even from another tab.
+  // An answer key reaches the card from Settings and Details too.
   const click = (key) => {
-    if (tab !== 'action' && hasAction(sel)) { tab = 'action'; renderPane() }
+    if (!$('#card') && hasAction(sel)) { tab = 'thread'; renderPane() }
     return $(`#pane [data-key="${key}"]`)
   }
   // The next or previous request around the groups; with none waiting, the next or previous line.
@@ -2907,6 +2539,7 @@ function notify(fresh) {
   }
 }
 const typingIn = (el) => !!el?.contains(document.activeElement) && document.activeElement.matches('input, textarea, select')
+const typingInView = () => typingIn($('#view')) || typingIn($('#card'))
 function render() { drawing(); renderTop(); renderQueue(); if (!typingIn($('#pane'))) renderPane() }
 
 const events = new EventSource('/events')
@@ -2924,12 +2557,12 @@ events.onmessage = (e) => {
   // The requests on the board now: one that left never comes back under its id. "start" marks the first
   // snapshot, whose requests are not news.
   seen = new Set(snap.requests.map((r) => r.id).concat(['start']))
-  if (!sel) { sel = order(lists())[0] ?? null; tab = sel && hasAction(sel) ? 'action' : 'thread' }
+  if (!sel) { sel = order(lists())[0] ?? null; tab = sel && termOf(sel) ? 'terminal' : 'thread' }
   renderTop(); renderQueue()
   // The pane is redrawn when what it shows changed, not under the user's typing. The message field sits
   // below the view: while it is typed in, the view still follows (a turn that ends shows its card).
   if (!typingIn($('#pane')) && (head() !== before || !$('#view'))) renderPane()
-  else if (!typingIn($('#view'))) { if (viewKey() !== shownKey) renderView(); renderInspector() }
+  else if (!typingInView()) { if (viewKey() !== shownKey) renderView(); renderInspector() }
   // A session started from the page opens on its terminal at once; once tied to its session, it moves there.
   const started = opening && (snap.terms ?? []).find((x) => x.name === opening)
   if (started) { opening = null; select(started.session ?? `term:${started.id}`); tab = 'terminal'; renderPane() }
