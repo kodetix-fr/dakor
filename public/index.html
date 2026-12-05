@@ -20,10 +20,11 @@
   --accent: #4F55D6; --onAccent: #FFFFFF; --red: #C2262D; --onRed: #FFFFFF; --blue: #1D4ED8; --onBlue: #FFFFFF; --orange: #A35400; --onOrange: #FFFFFF;
   --primary: #4F55D6; --onPrimary: #FFFFFF; --tape-bg: transparent; --tape-ink: #566076; --stop: #B4232A; --onStop: #FFFFFF;
   --bw: 1px; --bw2: 1px; --r: 14px; --rs: 9px; --pill: 999px;
-  --shadow: 0 1px 0 rgba(255, 255, 255, .8) inset, 0 10px 30px rgba(31, 41, 75, .10); --shadow-m: 0 0 0 2px #4F55D6; --shadow-s: 0 1px 2px rgba(31, 41, 75, .08);
+  --shadow: inset 0 1px 0 rgba(255, 255, 255, .9), 0 10px 32px rgba(30, 41, 82, .10); --shadow-m: 0 0 0 2px #4F55D6; --shadow-s: 0 1px 2px rgba(31, 41, 75, .08);
   /* Glass: what shows through a panel, its blur, and the light behind the page. */
-  --glass: rgba(255, 255, 255, .64); --glass2: rgba(255, 255, 255, .86); --glass-edge: rgba(255, 255, 255, .75); --blur: blur(22px) saturate(150%);
-  --bg-image: radial-gradient(40vw 40vw at 8% 0%, rgba(99, 102, 241, .20), transparent 70%), radial-gradient(36vw 36vw at 100% 20%, rgba(20, 184, 166, .16), transparent 70%), radial-gradient(40vw 40vw at 60% 110%, rgba(236, 72, 153, .14), transparent 70%);
+  --glass: rgba(255, 255, 255, .64); --glass2: rgba(255, 255, 255, .88); --glass-edge: rgba(255, 255, 255, .9); --blur: blur(22px) saturate(150%);
+  --sunk: rgba(20, 30, 60, .045); --chip: rgba(255, 255, 255, .72); --hover: rgba(20, 30, 60, .06); --code: rgba(20, 30, 60, .06); --sel-bg: rgba(79, 85, 214, .10);
+  --bg-image: radial-gradient(1100px 700px at 6% -12%, rgba(99, 102, 241, .20), transparent 60%), radial-gradient(900px 600px at 100% 0%, rgba(20, 184, 166, .14), transparent 55%), radial-gradient(1000px 700px at 55% 125%, rgba(236, 72, 153, .10), transparent 60%);
   /* A session's state, on its tile and its line. */
   --st-wait: #A35400; --st-watch: #B0186A; --st-read: #1D4ED8; --st-work: #047857; --st-asleep: #6D28D9; --st-idle: #566076; --st-infra: #B4232A;
   /* The groups' colours, the same in both themes. */
@@ -36,9 +37,10 @@
   --green: #5EE0A0; --okBg: #123224; --okInk: #6EE7B0; --badBg: #3A1A20; --danger: #FF8A8A; --ctxBg: #33240F; --ctxInk: #FBBF77;
   --accent: #9AA8FF; --onAccent: #0A0C13; --red: #C7333A; --onRed: #FFFFFF; --blue: #3B63E0; --onBlue: #FFFFFF; --orange: #FFB547; --onOrange: #0A0C13;
   --primary: #9AA8FF; --onPrimary: #0A0C13; --tape-bg: transparent; --tape-ink: #A9B0C4; --stop: #C7333A; --onStop: #FFFFFF;
-  --shadow: 0 1px 0 rgba(255, 255, 255, .06) inset, 0 12px 34px rgba(0, 0, 0, .40); --shadow-m: 0 0 0 2px #9AA8FF; --shadow-s: 0 1px 2px rgba(0, 0, 0, .4);
-  --glass: rgba(255, 255, 255, .055); --glass2: rgba(22, 25, 34, .92); --glass-edge: rgba(255, 255, 255, .10);
-  --bg-image: radial-gradient(40vw 40vw at 8% 0%, rgba(99, 102, 241, .28), transparent 70%), radial-gradient(36vw 36vw at 100% 20%, rgba(20, 184, 166, .18), transparent 70%), radial-gradient(40vw 40vw at 60% 110%, rgba(236, 72, 153, .16), transparent 70%);
+  --shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 10px 40px rgba(0, 0, 0, .35); --shadow-m: 0 0 0 2px #9AA8FF; --shadow-s: 0 1px 2px rgba(0, 0, 0, .4);
+  --glass: rgba(255, 255, 255, .055); --glass2: rgba(20, 23, 34, .86); --glass-edge: rgba(255, 255, 255, .09);
+  --sunk: rgba(0, 0, 0, .22); --chip: rgba(255, 255, 255, .04); --hover: rgba(255, 255, 255, .07); --code: rgba(0, 0, 0, .34); --sel-bg: rgba(154, 168, 255, .12);
+  --bg-image: radial-gradient(1100px 700px at 6% -12%, rgba(99, 102, 241, .30), transparent 60%), radial-gradient(900px 600px at 100% 0%, rgba(20, 184, 166, .18), transparent 55%), radial-gradient(1000px 700px at 55% 125%, rgba(236, 72, 153, .14), transparent 60%);
   --st-wait: #FFB547; --st-watch: #F9A8D4; --st-read: #7DB4FF; --st-work: #5EE0A0; --st-asleep: #C4B5FD; --st-idle: #A9B0C4; --st-infra: #FF8A8A;
 }
 /* ---- end of skins ---- */
@@ -68,16 +70,21 @@ code, pre, kbd { font-family: var(--mono) }
 
 .app { height: 100vh; display: flex; flex-direction: column; gap: 12px; padding: 12px; overflow: hidden }
 .top { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 8px 14px }
-.logo { display: inline-flex; flex: none; padding: 0; border: 0; border-radius: 14px; background: none; cursor: pointer }
+.logo { display: inline-flex; flex: none; padding: 0; border: 0; border-radius: 10px; background: none; color: var(--ink); cursor: pointer }
+.logo .lockup { display: inline-flex; align-items: center; gap: 9px; font-size: 17px; font-weight: 700; letter-spacing: -.01em }
+.logo .tilebg { fill: var(--sunk) } .logo .ring { stroke: var(--accent) } .logo .tick { stroke: var(--ink) }
 .counts { display: flex; gap: 8px }
-.count { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 12px; font-weight: 700; background: var(--glass); border: var(--bw) solid var(--edge); border-radius: var(--pill) }
+.count { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 12px; font-weight: 700; background: var(--chip); border: var(--bw) solid var(--edge); border-radius: var(--pill) }
 .count svg { color: var(--st-work) }
+.count .clabel { font-weight: 500 }
 .count.wait { color: var(--st-wait); background: color-mix(in srgb, var(--st-wait) 12%, transparent); border-color: color-mix(in srgb, var(--st-wait) 40%, transparent); font: inherit; font-weight: 800; cursor: pointer }
 .count.wait svg { color: inherit }
-.count.watch svg { color: var(--st-watch) }
-.count.done svg { color: var(--st-read) }
+.count.watch { color: var(--st-watch); background: color-mix(in srgb, var(--st-watch) 10%, transparent); border-color: transparent }
+.count.done { color: var(--st-read); background: color-mix(in srgb, var(--st-read) 10%, transparent); border-color: transparent }
+.count.work { color: var(--st-work); background: color-mix(in srgb, var(--st-work) 10%, transparent); border-color: transparent }
+.count svg { color: inherit }
 .spacer { flex: 1 1 8px }
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 36px; padding: 0 14px; font-weight: 600; color: var(--ink); background: var(--glass); border: var(--bw) solid var(--edge); border-radius: var(--pill); cursor: pointer; text-decoration: none; white-space: nowrap }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 36px; padding: 0 14px; font-weight: 600; color: var(--ink); background: var(--chip); border: var(--bw) solid var(--edge); border-radius: var(--rs); cursor: pointer; text-decoration: none; white-space: nowrap }
 .btn.icon { width: 36px; padding: 0 }
 .btn.sm { min-height: 30px; padding: 0 10px; font-size: 13px }
 .btn.icon.sm { width: 30px; padding: 0 }
@@ -88,12 +95,17 @@ code, pre, kbd { font-family: var(--mono) }
 .btn.quiet { background: transparent; border-style: dashed }
 .btn.flat { background: transparent; border-color: transparent }
 .btn:disabled { opacity: .4; cursor: not-allowed }
-.search { flex: 1 1 220px; max-width: 380px; justify-content: flex-start; color: var(--muted); font-weight: 400 }
-.gauge { display: inline-flex; align-items: center; gap: 8px; min-height: 34px; padding: 3px 10px; background: var(--glass); border: var(--bw) solid var(--edge); border-radius: var(--r); box-shadow: var(--shadow-s) }
-.gauge b { font-family: var(--display); font-size: 15px; line-height: 1 }
+.search { flex: 0 1 auto; justify-content: flex-start; color: var(--muted); font-weight: 500 }
+.search kbd { margin-left: 6px }
+.gauge { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; min-width: 130px; padding: 2px 4px; font-size: 12px }
+.gauge b { font-size: 12px; font-weight: 600; color: var(--text2); line-height: 1.2 }
+.gauge > .cells { order: 9; flex: 1 0 100%; gap: 1px }
+.gauge > .cells i { flex: 1 1 0; width: auto; height: 5px; border-radius: 0 }
+.gauge > .cells i:first-child { border-radius: 9px 0 0 9px } .gauge > .cells i:last-child { border-radius: 0 9px 9px 0 }
+.gauge strong { font: 600 12px var(--mono) } .gauge .meta { margin-left: auto; font: 12px var(--mono) }
 .cells { display: flex; gap: 2px }
 .cells i { width: 6px; height: 16px; border-radius: 2px; background: var(--line) }
-.cells.small i { width: 5px; height: 14px }
+.cells.small { gap: 1px } .cells.small i { width: 8px; height: 4px; border-radius: 0 }
 .cells i.on.g { background: var(--lvl-g) } .cells i.on.y { background: var(--lvl-y) } .cells i.on.o { background: var(--lvl-o) } .cells i.on.r { background: var(--lvl-r) }
 .pill { display: inline-flex; align-items: center; gap: 4px; padding: 1px 8px; font-size: 13px; font-weight: 800; border-radius: var(--pill) }
 .pill.dry { color: var(--onOrange); background: var(--orange) }
@@ -103,11 +115,11 @@ code, pre, kbd { font-family: var(--mono) }
 .queue { flex: 0 1 var(--queue-w, 420px); min-width: 300px; max-width: 640px; overflow: auto; padding: 12px; display: flex; flex-direction: column; gap: 12px }
 /* Folded, the board keeps its groups and the whole names of their sessions, and no more. */
 .queue.rail { flex: 0 0 216px; min-width: 0; padding: 10px 8px; gap: 10px }
-.queue.rail .srow .what, .queue.rail .srow .when, .queue.rail .srow .small-meter, .queue.rail .srow .busy, .queue.rail .gact, .queue.rail .group .mem, .queue.rail .keys, .queue.rail .chips > :not(:first-child) { display: none }
+.queue.rail .srow .what, .queue.rail .srow .when, .queue.rail .srow .small-meter, .queue.rail .gact, .queue.rail .group .mem, .queue.rail .keys, .queue.rail .chips > :not(:first-child) { display: none }
 .queue.rail .srow > b { flex: 1 1 auto; min-width: 0; max-width: none }
 .queue.rail .foldrow { flex-wrap: wrap; padding: 4px }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center }
-.chip { display: inline-flex; align-items: center; gap: 6px; min-height: 30px; padding: 0 8px 0 12px; font-size: 13px; font-weight: 600; color: var(--ink); background: var(--glass); border: var(--bw) solid var(--edge); border-radius: var(--pill); cursor: pointer }
+.chip { display: inline-flex; align-items: center; gap: 6px; min-height: 30px; padding: 0 8px 0 12px; font-size: 13px; font-weight: 600; color: var(--ink); background: var(--chip); border: var(--bw) solid var(--edge); border-radius: var(--pill); cursor: pointer }
 .chip[aria-pressed=true] { color: var(--onPrimary); background: var(--primary); border-color: var(--primary) }
 .dot { width: 10px; height: 10px; border-radius: 50%; flex: none }
 .n { min-width: 20px; height: 20px; padding: 0 5px; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; border-radius: var(--pill) }
@@ -116,7 +128,7 @@ code, pre, kbd { font-family: var(--mono) }
 .env.prod { color: var(--onRed); background: var(--red) }
 .env.unknown { color: var(--danger); background: var(--badBg); border-color: var(--danger) }
 .env.staging { color: var(--onAccent); background: var(--accent) }
-.env.local { color: var(--ink); background: var(--soft) }
+.env.local { color: var(--ink); background: var(--sunk) }
 .kind { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%; border: var(--bw) solid var(--edge) }
 .kind.question { color: var(--onBlue); background: var(--blue) }
 .kind.plan { color: var(--onAccent); background: var(--accent) }
@@ -138,32 +150,26 @@ details.fold[open] summary { color: var(--onPrimary); background: var(--primary)
 .group .gact .btn.icon.sm { width: 28px; height: 28px; min-height: 28px }
 /* The queue: one line per session, at its place in its group for good; its colour, its icon and a small
    animation say its state, the word is in the icon's title. */
-.srow { position: relative; display: flex; align-items: center; gap: 8px; width: 100%; min-height: 34px; margin: 0; padding: 0 8px 0 14px; text-align: left; font: inherit; color: var(--ink); background: none; border: var(--bw) solid transparent; border-radius: var(--rs); cursor: pointer; overflow: hidden }
-.srow::before { content: ''; position: absolute; left: 3px; top: 7px; bottom: 7px; width: 3px; border-radius: 2px; background: var(--line) }
-.srow:hover { background: var(--soft) }
-.srow[aria-current=true] { border-color: var(--sel-edge); box-shadow: var(--shadow-s) }
-.srow > .st { flex: none; display: inline-flex; color: var(--st-idle) }
+.srow { position: relative; display: flex; align-items: center; gap: 10px; width: 100%; min-height: 40px; margin: 0; padding: 4px 8px; text-align: left; font: inherit; color: var(--ink); background: none; border: var(--bw) solid transparent; border-radius: var(--rs); cursor: pointer; overflow: hidden }
+.srow:hover { background: var(--hover) }
+.srow[aria-current=true] { background: var(--sel-bg); border-color: var(--sel-edge) }
+.srow > .st { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 8px; color: var(--st-idle); background: color-mix(in srgb, currentColor 13%, transparent) }
+.queue.rail .srow > .st { width: 22px; height: 22px; border-radius: 6px }
+.queue.rail .srow > .st svg { width: 14px; height: 14px }
 .srow > b { flex: none; max-width: 45%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700 }
 .srow .what { flex: 1 1 auto; min-width: 0; font-size: 14px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
 .srow .what.mono { font-family: var(--mono); font-size: 13px; color: var(--text2) }
 .srow .when { flex: none; display: inline-flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 700; color: var(--muted); white-space: nowrap }
 .srow.infra { background: var(--badBg); animation: ring-red 1.3s ease-out infinite; animation-delay: var(--breath, 0s) }
-.srow.infra::before { background: var(--red) }
 .srow.infra > .st { color: var(--danger); animation: wiggle 1.3s ease-in-out infinite; animation-delay: var(--breath, 0s); transform-origin: 50% 10% }
 .srow.wait { background: color-mix(in srgb, var(--st-wait) 10%, transparent); animation: ring-orange 2.4s ease-out infinite; animation-delay: var(--breath, 0s) }
-.srow.wait::before { background: var(--st-wait) }
 .srow.wait > .st { color: var(--st-wait) }
 .srow.watch > .st { color: var(--st-watch) }
-.srow.watch::before { background: var(--st-watch) }
 .srow.read > .st { color: var(--st-read) }
-.srow.read::before { background: var(--st-read) }
 .srow.work > .st { color: var(--st-work) }
 .srow.decided { background: var(--okBg); animation: settle .5s ease-out }
-.srow.decided::before { background: var(--green) }
 .srow.decided > .st, .srow.decided .what { color: var(--okInk) }
-.srow.failed::before { background: var(--danger) }
 .srow.failed > .st { color: var(--danger) }
-.srow.work::before { background: repeating-linear-gradient(180deg, var(--st-work) 0 6px, transparent 6px 12px); background-size: 100% 24px; animation: flow 1s linear infinite }
 .srow > .drain { position: absolute; left: 0; bottom: 0; height: 3px; background: var(--green); animation: drain 5s linear forwards }
 .gwait { flex: none; display: inline-flex; align-items: center; gap: 3px; min-height: 22px; padding: 0 8px; font-size: 13px; font-weight: 800; border: var(--bw) solid var(--edge); border-radius: var(--pill) }
 .gwait.infra { color: var(--onRed); background: var(--red); animation: ring-red 1.3s ease-out infinite; animation-delay: var(--breath, 0s) }
@@ -199,13 +205,14 @@ kbd { font-size: 12px; font-weight: 600; padding: 0 6px; color: var(--muted); ba
 .head h1 { margin: 0; font-size: 20px; font-weight: 700; line-height: 1.2 }
 .head .who { display: flex; flex-direction: column; gap: 4px; min-width: 0 }
 .head .title { display: flex; align-items: center; gap: 10px; flex-wrap: wrap }
-.badge { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 800; padding: 3px 10px; border-radius: var(--pill); background: var(--soft) }
+.stword { font-size: 13px; font-weight: 600; color: var(--st-idle) } .stword.wait, .stword.question, .stword.go, .stword.denied { color: var(--st-wait) } .stword.work { color: var(--st-work) } .stword.infra { color: var(--st-infra) }
+.badge { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 800; padding: 3px 10px; border-radius: var(--pill); background: var(--sunk) }
 .metas { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; font-size: 13px; color: var(--muted) }
 .metas span { display: inline-flex; align-items: center; gap: 5px }
 .split { flex: 1 1 auto; min-height: 0; display: flex }
 .center { position: relative; flex: 1 1 auto; min-width: 0; min-height: 0; display: flex; flex-direction: column }
 /* Files dragged over a session: the whole of it takes them. */
-.center.dropping::after { content: attr(data-drop); position: absolute; inset: 8px; z-index: 3; display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 800; color: var(--ink); background: var(--sel); border: 3px dashed var(--accent); border-radius: var(--r); pointer-events: none }
+.center.dropping::after { content: attr(data-drop); position: absolute; inset: 8px; z-index: 3; display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 800; color: var(--ink); background: var(--sel-bg); border: 3px dashed var(--accent); border-radius: var(--r); pointer-events: none }
 /* The right panel: hidden down to a column of icons, or dragged between 240 and 520 px. */
 .inspector.shut { flex: 0 0 48px; padding: 10px 4px; align-items: center; gap: 6px }
 .inspector.shut .btn { position: relative }
@@ -214,15 +221,15 @@ kbd { font-size: 12px; font-weight: 600; padding: 0 6px; color: var(--muted); ba
 .grip.left::after { left: 0; right: auto; border: var(--bw) solid var(--edge); border-left: 0; border-radius: 0 var(--rs) var(--rs) 0 }
 .clamp { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden }
 .textlink { align-self: flex-start; padding: 0; font: inherit; font-size: 13px; font-weight: 700; color: var(--blue); background: none; border: 0; cursor: pointer }
-.art { display: flex; align-items: center; gap: 10px; padding: 8px 10px; color: var(--ink); text-decoration: none; background: var(--paper); border: var(--bw) solid var(--edge); border-radius: var(--r) }
-.art.before { color: var(--text2); background: var(--panel); border-style: dashed; border-color: var(--line2) }
+.art { display: flex; align-items: center; gap: 10px; padding: 8px 10px; color: var(--ink); text-decoration: none; background: var(--sunk); border: var(--bw) solid var(--edge); border-radius: var(--r) }
+.art.before { color: var(--text2); background: var(--sunk); border-style: dashed; border-color: var(--line2) }
 .art > span { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; line-height: 1.25 }
 /* The thread, one turn per message: what you asked, what it did, what it answered. */
 .turn { display: flex; flex-direction: column; gap: 8px }
-.turn .bilan { display: flex; flex-direction: column; gap: 8px; padding: 10px 12px; border: var(--bw) solid var(--line); border-radius: var(--r); background: var(--panel) }
+.turn .bilan { display: flex; flex-direction: column; gap: 8px; padding: 10px 12px; border: var(--bw) solid var(--line); border-radius: var(--r); background: var(--sunk) }
 .turn .bilan.live { border-color: var(--blue) }
 .bilan > .row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap }
-.tchip { display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 9px; font-size: 13px; font-weight: 800; white-space: nowrap; color: var(--text2); background: var(--soft); border-radius: var(--pill) }
+.tchip { display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 9px; font-size: 13px; font-weight: 800; white-space: nowrap; color: var(--text2); background: var(--sunk); border-radius: var(--pill) }
 .tchip.ok { color: var(--okInk); background: var(--okBg) }
 .tchip.bad { color: var(--danger); background: var(--badBg) }
 .acts { display: flex; flex-direction: column; gap: 5px }
@@ -230,39 +237,40 @@ kbd { font-size: 12px; font-weight: 600; padding: 0 6px; color: var(--muted); ba
 .act > svg { margin-top: 3px }
 .act.bad { color: var(--danger) }
 .act.say { color: var(--muted); font-style: italic }
-.act code { font-family: var(--mono); font-size: 13px; padding: 0 4px; background: var(--soft); border-radius: 3px; overflow-wrap: anywhere }
+.act code { font-family: var(--mono); font-size: 13px; padding: 0 4px; background: var(--sunk); border-radius: 3px; overflow-wrap: anywhere }
 .act .asked { font-weight: 700; color: var(--okInk) }
 .act .asked.no { color: var(--danger) }
 .resumed { align-self: center; font-size: 13px; color: var(--muted) }
 .seg2 { align-self: flex-end; display: flex; border: var(--bw) solid var(--edge); border-radius: var(--pill); overflow: hidden }
-.seg2 button { height: 30px; padding: 0 14px; font: inherit; font-size: 13px; font-weight: 800; color: var(--ink); background: var(--paper); border: 0; cursor: pointer }
+.seg2 button { height: 30px; padding: 0 14px; font: inherit; font-size: 13px; font-weight: 800; color: var(--ink); background: var(--chip); border: 0; cursor: pointer }
 .seg2 button + button { border-left: var(--bw) solid var(--edge) }
 .seg2 button[aria-pressed=true] { color: var(--onPrimary); background: var(--primary) }
-.att { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 2px 0 4px; background: var(--paper); border: var(--bw) solid var(--edge); border-radius: var(--r) }
-.att .thumb { width: 36px; height: 34px; display: flex; align-items: center; justify-content: center; object-fit: cover; border-radius: 5px; background: var(--soft) }
+.att { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 2px 0 4px; background: var(--sunk); border: var(--bw) solid var(--edge); border-radius: var(--r) }
+.att .thumb { width: 36px; height: 34px; display: flex; align-items: center; justify-content: center; object-fit: cover; border-radius: 5px; background: var(--sunk) }
 .att > span { display: flex; flex-direction: column; line-height: 1.15; font-size: 13px }
 .inspector .file > :not(code) { flex: none; white-space: nowrap; overflow-wrap: normal }
 /* Thread and Terminal first, as a segmented control: what the user lives in. */
 .tabs { flex: none; display: flex; align-items: center; gap: 8px; padding: 8px 20px }
-.segtabs { display: flex; gap: 2px; padding: 3px; background: var(--soft); border-radius: 12px }
-.tab { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; padding: 0 14px; font-weight: 600; color: var(--muted); background: transparent; border: 0; border-radius: 9px; cursor: pointer }
-.tab[aria-selected=true] { color: var(--ink); background: var(--paper); box-shadow: var(--shadow-s) }
+.segtabs { display: flex; gap: 2px; padding: 3px; background: var(--sunk); border: 1px solid var(--line); border-radius: 11px }
+.tab { display: inline-flex; align-items: center; gap: 7px; min-height: 32px; padding: 0 12px; font-weight: 600; color: var(--text2); background: transparent; border: 0; border-radius: 8px; cursor: pointer }
+.tab kbd { color: inherit; background: none; border-color: currentColor; opacity: .6 }
+.tab[aria-selected=true] { color: var(--onAccent); background: var(--accent) }
 .thread { flex: 1 1 auto; min-height: 0; overflow: auto; overflow-anchor: none; padding: 20px 24px; display: flex; flex-direction: column; gap: 14px }
 .bubble { align-self: flex-end; max-width: 70%; display: flex; flex-direction: column; align-items: flex-end; gap: 4px }
-.bubble > div { padding: 10px 14px; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--sel); border: var(--bw) solid var(--edge); border-radius: var(--r) var(--r) var(--rs) var(--r) }
+.bubble > div { padding: 10px 14px; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--sel-bg); border: var(--bw) solid var(--edge); border-radius: var(--r) var(--r) var(--rs) var(--r) }
 .said { margin: 0; max-width: 900px; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.6 }
-.said code { font-size: 14px; padding: 0 4px; background: var(--soft); border-radius: 3px }
+.said code { font-size: 14px; padding: 0 4px; background: var(--sunk); border-radius: 3px }
 .said .heading { font-size: 17px }
 .saidrow { display: flex; align-items: flex-start; gap: 6px; max-width: 900px }
 .saidrow .said { flex: 1 1 auto; min-width: 0 }
 .trace { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; font-size: 14px; font-weight: 700; background: var(--okBg); color: var(--okInk); border: var(--bw) solid var(--edge); border-radius: var(--pill) }
-.alert { position: sticky; top: 0; z-index: 1; background: var(--paper); display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 12px 14px; border: var(--bw2) solid var(--edge); border-radius: var(--r); box-shadow: var(--shadow-m) }
+.alert { position: sticky; top: 0; z-index: 1; background: var(--glass2); backdrop-filter: var(--blur); display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 12px 14px; border: var(--bw2) solid var(--edge); border-radius: var(--r); box-shadow: var(--shadow-m) }
 .alert.loop { background: var(--badBg) } .alert.stall, .alert.context { background: var(--ctxBg) }
 .alert div { flex: 1 1 300px; min-width: 0 }
-.card { max-width: 980px; display: flex; flex-direction: column; gap: 12px; padding: 14px 16px; background: var(--glass2); border: var(--bw2) solid var(--edge); border-radius: var(--r); box-shadow: var(--shadow) }
+.card { max-width: 980px; display: flex; flex-direction: column; gap: 12px; padding: 14px 16px; background: var(--sunk); border: var(--bw2) solid var(--line2); border-radius: var(--r); box-shadow: var(--shadow) }
 .card.hot { border-color: var(--red) }
 .card.review { border-color: var(--green) }
-.card.settledcard { background: var(--settled); border-style: dashed; color: var(--muted); box-shadow: none }
+.card.settledcard { background: var(--sunk); border-style: dashed; color: var(--muted); box-shadow: none }
 .card .top-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px }
 .bigenv { white-space: nowrap; font-size: 15px; font-weight: 800; letter-spacing: .08em; padding: 4px 12px; border-radius: var(--rs); border: var(--bw) solid var(--edge) }
 .classbadge { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; padding: 3px 10px; color: var(--onPrimary); background: var(--primary); border-radius: var(--pill) }
@@ -273,10 +281,10 @@ pre.cmd { margin: 0; padding: 12px 14px; color: var(--screenInk); background: va
 .card h3 span { font-weight: 400; letter-spacing: 0; text-transform: none }
 .claim p { margin: 0; font-size: 20px; font-weight: 800; line-height: 1.3 }
 .steps { display: flex; flex-direction: column; gap: 6px }
-.steplist { background: var(--paper); border: var(--bw) solid var(--edge); border-radius: var(--rs); overflow: hidden }
+.steplist { background: var(--sunk); border: var(--bw) solid var(--edge); border-radius: var(--rs); overflow: hidden }
 .step { display: flex; align-items: flex-start; gap: 10px; padding: 8px 10px }
 .step + .step { border-top: 1px solid var(--line) }
-.step .ico { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; color: var(--muted); background: var(--soft) }
+.step .ico { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; color: var(--muted); background: var(--sunk) }
 .step.write { background: var(--ctxBg) }
 .step.write .ico { color: var(--onOrange); background: var(--orange) }
 .step.infra { background: var(--badBg) }
@@ -284,7 +292,7 @@ pre.cmd { margin: 0; padding: 12px 14px; color: var(--screenInk); background: va
 .step .what { min-width: 0; display: flex; flex-direction: column; gap: 2px }
 .step .what code { font: 13px var(--mono); color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
 .rawtoggle { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; padding: 2px 4px; font: inherit; font-size: 14px; font-weight: 700; color: var(--blue); background: none; border: 0; cursor: pointer }
-pre.rawcmd { margin: 0; padding: 10px 12px; font: 14px/1.5 var(--mono); color: var(--text2); background: var(--settled); border: var(--bw) solid var(--line); border-radius: var(--rs); white-space: pre-wrap; overflow-wrap: anywhere; max-height: 240px; overflow: auto }
+pre.rawcmd { margin: 0; padding: 10px 12px; font: 14px/1.5 var(--mono); color: var(--text2); background: var(--sunk); border: var(--bw) solid var(--line); border-radius: var(--rs); white-space: pre-wrap; overflow-wrap: anywhere; max-height: 240px; overflow: auto }
 /* A link in what the session or the user wrote: the text's own colour, underlined, cut anywhere. */
 .thread a[target=_blank] { color: inherit; text-decoration: underline; text-decoration-color: var(--blue); text-underline-offset: 2px; overflow-wrap: anywhere }
 .card .context { margin: 0; font-size: 14px; color: var(--text2) }
@@ -293,19 +301,19 @@ pre.rawcmd { margin: 0; padding: 10px 12px; font: 14px/1.5 var(--mono); color: v
 .denyform .field { flex: none }
 /* The answer stays in view at the bottom while a long card scrolls. */
 .card > .answer { position: sticky; bottom: 0; z-index: 1 }
-.card > .actions.answer { padding: 10px 0 2px; background: var(--paper); border-top: 1px solid var(--line) }
+.card > .actions.answer { margin: 0 -16px -14px; padding: 10px 16px 12px; background: var(--glass2); backdrop-filter: var(--blur); border-top: 1px solid var(--line); border-radius: 0 0 var(--r) var(--r) }
 .btn.big { min-height: 48px; padding: 0 22px; font-size: 17px }
-.btn kbd { font: 12px var(--mono); padding: 0 5px; border: 1px solid currentColor; border-radius: 4px; opacity: .8 }
+.btn kbd { font: 12px var(--mono); padding: 0 5px; border: 1px solid currentColor; border-radius: 4px; opacity: .8; color: inherit; background: none }
 .classbadge.write { color: var(--ctxInk); background: var(--ctxBg) }
 .classbadge.infra { color: var(--onRed); background: var(--red) }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px }
-.field { min-height: 44px; padding: 8px 12px; color: var(--ink); background: var(--paper); border: var(--bw) solid var(--edge); border-radius: var(--rs) }
+.field { min-height: 44px; padding: 8px 12px; color: var(--ink); background: var(--sunk); border: var(--bw) solid var(--edge); border-radius: var(--rs) }
 .field.grow { flex: 1 1 220px; min-width: 0 }
 textarea.field { width: 100%; resize: vertical }
 fieldset { margin: 0; padding: 0; border: 0; display: grid; gap: 8px }
 legend { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 18px; font-weight: 800 }
 .option { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border: var(--bw) solid var(--edge); border-radius: var(--rs); cursor: pointer }
-.option:has(input:checked) { background: var(--sel) }
+.option:has(input:checked) { background: var(--sel-bg) }
 .option small { display: block; font-size: 14px; color: var(--muted) }
 .working { margin: 0; display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--muted) }
 .working i { width: 10px; height: 10px; border-radius: 50%; background: var(--green); animation: blink 1.4s ease-in-out infinite }
@@ -321,11 +329,11 @@ legend { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; font
 .step { display: flex; align-items: flex-start; gap: 8px; font-size: 14px; line-height: 1.4; color: var(--muted) }
 .step.now { color: var(--ink); font-weight: 800 }
 .step.done svg { color: var(--green) }
-.file { display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 8px; font-size: 13px; background: var(--paper); border: 1.5px solid var(--line); border-radius: var(--rs) }
+.file { display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 8px; font-size: 13px; background: var(--sunk); border: 1.5px solid var(--line); border-radius: var(--rs) }
 a.file { color: var(--ink); text-decoration: none }
 .file code { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
 .plus { font-weight: 800; color: var(--green) } .minus { font-weight: 800; color: var(--danger) }
-.ok { color: var(--okInk); background: var(--okBg) } .ko { color: var(--danger); background: var(--badBg) } .none { color: var(--muted); background: var(--soft) }
+.ok { color: var(--okInk); background: var(--okBg) } .ko { color: var(--danger); background: var(--badBg) } .none { color: var(--muted); background: var(--sunk) }
 .agent { display: flex; align-items: center; gap: 8px; font-size: 14px }
 .agent b { flex: 1 1 auto }
 .agent .loop { color: var(--danger); font-weight: 800 }
@@ -341,29 +349,29 @@ a.file { color: var(--ink); text-decoration: none }
 .dialog h3 { margin: 4px 0 0; font-size: 14px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase }
 .dialog .row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px }
 .seg { display: flex }
-.seg button { min-height: 38px; padding: 0 12px; margin-left: calc(-1 * var(--bw)); font-size: 14px; font-weight: 700; color: var(--ink); background: var(--paper); border: var(--bw) solid var(--edge); cursor: pointer }
+.seg button { min-height: 38px; padding: 0 12px; margin-left: calc(-1 * var(--bw)); font-size: 14px; font-weight: 700; color: var(--ink); background: var(--chip); border: var(--bw) solid var(--edge); cursor: pointer }
 .seg button[aria-pressed=true] { color: var(--onPrimary); background: var(--primary) }
 .seg button:disabled { opacity: .5; cursor: not-allowed }
 /* The folder of a new task: the five used last, one per line, then a picker for any other. */
 .picks { display: flex; flex-direction: column; gap: 4px }
-.pick { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 40px; padding: 0 12px; font: inherit; text-align: left; color: var(--ink); background: var(--paper); border: var(--bw) solid var(--line); border-radius: var(--rs); cursor: pointer }
-.pick:hover { background: var(--soft) }
-.pick[aria-pressed=true] { background: var(--sel); border-color: var(--sel-edge); box-shadow: var(--shadow-s) }
+.pick { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 40px; padding: 0 12px; font: inherit; text-align: left; color: var(--ink); background: var(--chip); border: var(--bw) solid var(--line); border-radius: var(--rs); cursor: pointer }
+.pick:hover { background: var(--hover) }
+.pick[aria-pressed=true] { background: var(--sel-bg); border-color: var(--sel-edge); box-shadow: var(--shadow-s) }
 .pick > .meta { margin-left: auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--mono) }
 .pick.other { color: var(--muted); border-style: dashed }
-.picker:not(:empty) { display: flex; flex-direction: column; gap: 8px; padding: 12px; background: var(--panel); border: var(--bw) solid var(--edge); border-radius: var(--r) }
+.picker:not(:empty) { display: flex; flex-direction: column; gap: 8px; padding: 12px; background: var(--sunk); border: var(--bw) solid var(--edge); border-radius: var(--r) }
 .crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 2px }
 .crumbs button { padding: 2px 6px; font: 700 14px var(--mono); color: var(--ink); background: none; border: 0; border-radius: var(--rs); cursor: pointer }
-.crumbs button:hover { background: var(--soft) }
+.crumbs button:hover { background: var(--hover) }
 .crumbs button[aria-current=true] { color: var(--onPrimary); background: var(--primary) }
-.flist { display: flex; flex-direction: column; max-height: 240px; overflow: auto; background: var(--paper); border: var(--bw) solid var(--line); border-radius: var(--rs) }
+.flist { display: flex; flex-direction: column; max-height: 240px; overflow: auto; background: var(--sunk); border: var(--bw) solid var(--line); border-radius: var(--rs) }
 .flist .pick { min-height: 36px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0 }
 .hits { display: flex; flex-direction: column; gap: 6px }
-.hit { display: flex; align-items: center; gap: 10px; padding: 8px 10px; text-align: left; color: var(--ink); background: var(--paper); border: var(--bw) solid var(--line); border-radius: var(--rs); cursor: pointer }
-.hit[aria-selected=true] { background: var(--sel); border-color: var(--sel-edge) }
+.hit { display: flex; align-items: center; gap: 10px; padding: 8px 10px; text-align: left; color: var(--ink); background: var(--chip); border: var(--bw) solid var(--line); border-radius: var(--rs); cursor: pointer }
+.hit[aria-selected=true] { background: var(--sel-bg); border-color: var(--sel-edge) }
 table { width: 100%; border-collapse: collapse; font-size: 14px }
 th, td { padding: 6px 8px; text-align: left; border-bottom: 1px solid var(--line) }
-.toast { position: fixed; left: 50%; bottom: 24px; z-index: 50; transform: translateX(-50%); display: flex; align-items: center; gap: 14px; min-width: 380px; padding: 10px 10px 14px 16px; color: var(--onPrimary); background: var(--primary); border-radius: var(--r); box-shadow: var(--shadow); overflow: hidden; animation: rise .2s ease-out both }
+.toast { position: fixed; left: 50%; bottom: 24px; z-index: 50; transform: translateX(-50%); display: flex; align-items: center; gap: 14px; min-width: 380px; padding: 10px 10px 14px 16px; color: var(--ink); background: var(--glass2); border: 1px solid var(--line2); backdrop-filter: var(--blur); border-radius: var(--r); box-shadow: var(--shadow); overflow: hidden; animation: rise .2s ease-out both }
 .toast span { flex: 1 1 auto; font-weight: 700 }
 .toast i { position: absolute; left: 0; bottom: 0; height: 4px; background: var(--accent); animation: drain 5s linear forwards }
 .menu { display: grid; gap: 14px }
@@ -388,13 +396,18 @@ th, td { padding: 6px 8px; text-align: left; border-bottom: 1px solid var(--line
 .waits { flex: 0 0 300px; min-width: 0; overflow: auto; padding: 12px; display: flex; flex-direction: column; gap: 8px }
 .waits[hidden] { display: none }
 .waits h2 { margin: 6px 4px 0; display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted) }
-.witem { display: flex; flex-direction: column; gap: 6px; padding: 8px; background: var(--glass); border: var(--bw) solid var(--edge); border-radius: var(--r) }
-.witem[aria-current=true] { border-color: var(--sel-edge) }
+.witem { display: flex; flex-direction: column; gap: 6px; padding: 8px; background: var(--chip); border: var(--bw) solid var(--edge); border-radius: var(--r) }
+.witem[aria-current=true] { background: var(--sel-bg); border-color: var(--sel-edge) }
 .witem.hot { border-color: var(--st-infra) }
-.witem > button { display: flex; align-items: center; gap: 8px; padding: 0; font: inherit; text-align: left; color: var(--ink); background: none; border: 0; cursor: pointer }
+.witem > button { width: 100%; display: flex; align-items: center; gap: 8px; padding: 0; font: inherit; text-align: left; color: var(--ink); background: none; border: 0; cursor: pointer }
+.witem .wkind { display: flex; align-items: center; gap: 7px; white-space: nowrap; font-size: 12px; font-weight: 600; color: var(--st-wait) }
+.witem .wkind > i { width: 8px; height: 8px; border-radius: 50%; background: currentColor; animation: blink 1.6s ease-in-out infinite }
+.witem .wkind .meta { margin-left: auto; font: 12px var(--mono) }
+.witem .wkind.infra { color: var(--st-infra) } .witem .wkind.dizzy { color: var(--st-watch) } .witem .wkind.read { color: var(--st-read) }
+.witem .actions > .btn { flex: 1 1 0 }
 .witem > button > span:not(.tile) { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; line-height: 1.25 }
 .witem b, .witem code { overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
-.witem code { font-size: 12px; color: var(--text2) }
+.witem code { font-size: 12px; color: var(--text2); white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical }
 .witem .actions { gap: 6px }
 /* What the session needs from you, above its thread and its terminal; over the terminal, its first line
    and its answers until opened. */
@@ -405,6 +418,7 @@ th, td { padding: 6px 8px; text-align: left; border-bottom: 1px solid var(--line
 .cardzone.compact .card { padding: 8px 12px; gap: 8px }
 /* A tablet: the inspector becomes the Details tab. */
 @media (max-width: 1280px) { .waits { display: none } }
+@media (max-width: 1500px) { .count .clabel, .search span { display: none } }
 @media (max-width: 1100px) {
   .queue { flex: 0 0 320px; min-width: 0 }
   .search { flex: 0 0 44px; padding: 0; justify-content: center }
@@ -599,7 +613,7 @@ const I18N = {
     'waits.terminal': 'waits for you in its terminal', 
     'err.gone': 'Already answered, or the session moved on.', 'err.answer': 'Pick an answer for each question.', 'err.start': 'The session did not start: {error}',
     offline: 'Dakor is not answering', 
-    'card.more': 'Show the card', 'card.less': 'Fold the card', 'wait.open': 'Open', 'tab.thread': 'Thread', 'tab.terminal': 'Terminal', 'tab.details': 'Details', 'tab.settings': 'Settings',
+    'search.label': 'Search', 'close.asleep.short': 'Close {n} asleep', 'card.more': 'Show the card', 'card.less': 'Fold the card', 'wait.open': 'Open', 'tab.thread': 'Thread', 'tab.terminal': 'Terminal', 'tab.details': 'Details', 'tab.settings': 'Settings',
     'nothing.todo': 'Nothing to do for this session.', back: 'Back to the queue', copy: 'Copy', copied: 'Copied',
     'set.name': 'Name', 'set.rename': 'Rename', 'set.rename.note': 'Sent as /rename. Its terminal tab keeps its title; Dakor still finds it.',
     'set.compact': 'Compact the context', 'set.compact.note': 'Sent as /compact, run once the session is idle.', 'set.group': 'Group',
@@ -686,7 +700,7 @@ const I18N = {
     'waits.terminal': "t'attend dans son terminal", 
     'err.gone': 'Déjà répondue, ou la session est passée à autre chose.', 'err.answer': 'Choisis une réponse pour chaque question.', 'err.start': "La session n'a pas démarré : {error}",
     offline: 'Dakor ne répond pas', 
-    'card.more': 'Voir la carte', 'card.less': 'Réduire la carte', 'wait.open': 'Ouvrir', 'tab.thread': 'Fil', 'tab.terminal': 'Terminal', 'tab.details': 'Détails', 'tab.settings': 'Réglages',
+    'search.label': 'Rechercher', 'close.asleep.short': 'Fermer {n} endormies', 'card.more': 'Voir la carte', 'card.less': 'Réduire la carte', 'wait.open': 'Ouvrir', 'tab.thread': 'Fil', 'tab.terminal': 'Terminal', 'tab.details': 'Détails', 'tab.settings': 'Réglages',
     'nothing.todo': 'Rien à faire pour cette session.', back: 'Retour à la file', copy: 'Copier', copied: 'Copié',
     'set.name': 'Nom', 'set.rename': 'Renommer', 'set.rename.note': 'Envoyé en /rename. Son onglet de terminal garde son titre ; Dakor le retrouve quand même.',
     'set.compact': 'Compacter le contexte', 'set.compact.note': 'Envoyé en /compact, lancé dès que la session est au repos.', 'set.group': 'Groupe',
@@ -1126,7 +1140,7 @@ function renderTop() {
   const L = lists()
   const total = Object.values(snap.memory ?? {}).reduce((a, b) => a + b, 0)
   document.title = L.waiting.length + L.terminalWaits.length ? `(${L.waiting.length + L.terminalWaits.length}) Dakor` : 'Dakor'
-  const count = (cls, iconName, n, label) => h('span', { class: `count ${cls}`, title: label }, icon(iconName), String(n), h('span', { class: 'sr' }, label))
+  const count = (cls, iconName, n, label) => h('span', { class: `count ${cls}`, title: label }, icon(iconName, 15), String(n), h('span', { class: 'clabel' }, label))
   const quota = (snap.quota ?? []).filter((q) => t(`q.label.${q.kind}`) !== `q.label.${q.kind}`).map((q) => {
     // A window past its reset is empty until the next response opens a new one.
     const at = q.resetsAt ? Date.parse(q.resetsAt) : null
@@ -1150,32 +1164,30 @@ function renderTop() {
     h('div', { class: 'counts' },
       // The next request, around the groups, its group unfolded.
       h('button', { type: 'button', class: 'count wait', 'data-focus': 'next', title: keyed(t('waiting'), 'j'), onclick: () => select(nextWaiting(sel, L) ?? sel) },
-        icon('bell'), String(L.waiting.length + L.terminalWaits.length), h('span', { class: 'sr' }, t('waiting'))),
+        icon('bell', 15), String(L.waiting.length + L.terminalWaits.length), h('span', { class: 'clabel' }, t('waiting'))),
       count('watch', 'clock', L.watch.length, t('watch')),
       count('done', 'done', L.done.length, t('review')),
-      count('', 'work', L.working.length, t('working'))),
-    h('button', { type: 'button', class: 'btn search', 'data-focus': 'search', onclick: openSearch, 'aria-label': t('search') }, icon('search'), h('span', {}, 'Ctrl K')),
+      count('work', 'work', L.working.length, t('working'))),
+    h('button', { type: 'button', class: 'btn search', 'data-focus': 'search', onclick: openSearch, 'aria-label': t('search') }, icon('search', 16), h('span', {}, t('search.label')), h('kbd', {}, 'Ctrl K')),
     h('span', { class: 'spacer' }),
     restarting,
     stale,
     quota,
     total ? h('span', { class: 'meta mem', title: t('mem.total') }, icon('chip', 16), ' ', bytes(total)) : null,
-    L.asleep.length ? btn('sm', t('close.asleep', { n: L.asleep.length }), 'moon', () => openStop(L.asleep, true), { 'data-focus': 'asleep', text: String(L.asleep.length), size: 16 }) : null,
+    L.asleep.length ? btn('sm', t('close.asleep', { n: L.asleep.length }), 'moon', () => openStop(L.asleep, true), { 'data-focus': 'asleep', text: t('close.asleep.short', { n: L.asleep.length }), size: 15 }) : null,
     btn('icon opt', t('theme.switch'), skin === 'glass' ? 'moon' : 'sun', () => setLook(skin === 'glass' ? 'glass-dark' : 'glass')),
     btn('icon opt', t('settings'), 'sliders', openSettings),
     btn('icon opt', t('journal'), 'journal', openJournal),
     btn('icon danger', t('stop.all'), 'stop', () => openStop(running(), true)),
-    btn('icon primary', t('new.task'), 'plus', () => openPalette()))
+    btn('primary', t('new.task'), 'plus', () => openPalette(), { text: [t('new.task'), kbd('n')], size: 16 }))
 }
 
-// The logo, a radar echo and the check of a cleared flight: fixed colours on its own tile, the same in every
-// skin. Two forms, of which the stylesheet shows one: the lockup with the name, and the mark alone on a
-// phone. The favicon is the mark, without the sweep.
+// The logo, a radar echo and the check of a cleared flight, in the theme's colours. Two forms, of which the
+// stylesheet shows one: the mark with the name, and the mark alone on a phone.
 function logo() {
-  const el = h('span', { class: 'lockup', 'aria-hidden': 'true' })
-  const mark = h('span', { class: 'mark', 'aria-hidden': 'true' })
-  mark.innerHTML = '<svg width="44" height="44" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#141414"/><circle cx="32" cy="32" r="21" fill="none" stroke="#FFC21A" stroke-width="6"/><path d="M22 33 L29 40 L43 24" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>'
-  el.innerHTML = '<svg width="136" height="44" viewBox="0 0 136 44"><rect width="136" height="44" rx="12" fill="#141414"/><g transform="translate(4 4) scale(.5625)"><path d="M32 32 L32 11 A21 21 0 0 1 50.2 21.5 Z" fill="#FFC21A" opacity=".4"/><circle cx="32" cy="32" r="21" fill="none" stroke="#FFC21A" stroke-width="5"/><path d="M22 33 L29 40 L43 24" fill="none" stroke="#FFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g><text x="48" y="29" font-family="\'Dela Gothic One\', sans-serif" font-size="20" fill="#FFFFFF">dakor</text></svg>'
+  const svg = '<svg width="28" height="28" viewBox="0 0 32 32"><rect class="tilebg" width="32" height="32" rx="9"/><circle class="ring" cx="16" cy="16" r="9.5" fill="none" stroke-width="2.6"/><path class="tick" d="M11.5 16.5l3 3 6-7" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+  const el = h('span', { class: 'lockup', 'aria-hidden': 'true' }), mark = h('span', { class: 'mark', 'aria-hidden': 'true' })
+  el.innerHTML = svg; el.append('Dakor'); mark.innerHTML = svg
   return [el, mark]
 }
 
@@ -1229,8 +1241,10 @@ function renderQueue() {
 function renderWaits() {
   const L = lists(), box = $('#waits')
   const open = (id) => btn('sm', t('wait.open'), 'next', () => select(id), { text: t('wait.open'), size: 16 })
-  const item = (id, state, label, what, actions, hot) => h('article', { class: `witem${hot ? ' hot' : ''}`, 'aria-current': sel === id ? 'true' : null, 'data-focus': `wait:${id}:${state}` },
-    h('button', { type: 'button', 'data-focus': 'open', onclick: () => select(id) }, tile(state, 'sm'), h('span', {}, h('b', {}, named(id)), h('span', { class: 'meta' }, label))),
+  const item = (id, state, label, what, actions, hot, at, env) => h('article', { class: `witem${hot ? ' hot' : ''}`, 'aria-current': sel === id ? 'true' : null, 'data-focus': `wait:${id}:${state}` },
+    h('button', { type: 'button', 'data-focus': 'open', onclick: () => select(id) }, h('span', {},
+      h('span', { class: `wkind ${state}` }, h('i'), label, env ? h('span', { class: `env ${env.cls}`, title: env.why }, env.text) : null, at ? h('span', { class: 'meta' }, ago(at)) : null),
+      h('b', {}, named(id)))),
     what ? h('code', { title: String(what) }, short(String(what), cwdOf(id) ?? sessionOf(id)?.cwd)) : null,
     actions.length ? h('div', { class: 'actions' }, actions) : null)
   const quick = (r) => {
@@ -1242,13 +1256,13 @@ function renderWaits() {
       btn('sm', t('keep.denied'), 'x', () => queueDecision(r, { action: 'dismiss' }, 'dismiss'), { text: t('keep.denied'), size: 16 })]
     return [open(r.session)]
   }
-  const asks = [...L.waiting.map((r) => item(r.session, r.risk === 'infra' ? 'infra' : AVATAR[r.kind], kindLabel(r), cmdOf(r.input), quick(r), isHot(r))),
+  const asks = [...L.waiting.map((r) => item(r.session, r.risk === 'infra' ? 'infra' : AVATAR[r.kind], kindLabel(r), cmdOf(r.input), quick(r), isHot(r), r.at, r.risk === 'infra' ? envLabel(r) : null)),
     ...L.terminalWaits.map((s) => item(s.sessionId, 'wait', t('waits.terminal'), s.waitingFor, termOf(s.sessionId) ? [btn('sm', t('see.terminal'), 'terminal', () => { select(s.sessionId); tab = 'terminal'; renderPane() }, { text: t('see.terminal'), size: 16 })] : []))]
   const watch = L.watch.map((s) => {
     const w = watchOf(s)
     return item(s.sessionId, 'dizzy', w?.short ?? t('watch'), w?.detail, w?.kind !== 'context' && stoppable(s) ? [btn('sm', t('interrupt'), 'pause', () => interrupt(s.sessionId), { text: t('interrupt'), size: 16 })] : [open(s.sessionId)])
   })
-  const reads = L.done.map((d) => item(d.session, 'read', t('review'), (d.message || '').split('\n')[0], [btn('sm primary', t('validate'), 'check', () => queueRead(d), { text: t('validate'), size: 16 }), open(d.session)]))
+  const reads = L.done.map((d) => item(d.session, 'read', t('review'), (d.message || '').split('\n')[0], [btn('sm primary', t('validate'), 'check', () => queueRead(d), { text: t('validate'), size: 16 }), open(d.session)], false, d.at))
   box.hidden = !(asks.length + watch.length + reads.length)
   box.setAttribute('aria-label', t('waiting'))
   fill(box, asks.length ? [h('h2', {}, icon('bell', 14), t('waiting'), ` · ${asks.length}`), asks] : null,
@@ -1401,11 +1415,13 @@ const requestOf = (sessionId) => lists().waiting.find((r) => r.session === sessi
 // The pane's head: who the session is and where it works, the context it has left, what pauses, hides or stops it.
 function paneHead(view, r) {
   const l = contextLeft(view), mode = view.permissionMode || modeOf(view.sessionId)
+  const state = r ? (r.risk === 'infra' ? 'infra' : AVATAR[r.kind]) : view.status === 'busy' ? 'work' : view.status === 'waiting' ? 'wait' : 'done'
+  const word = r ? kindLabel(r) : t(view.status === 'busy' ? 'working' : view.status === 'waiting' ? 'waits.terminal' : 'idle')
   return h('div', { class: 'head' },
     btn('icon back', t('back'), 'fold', () => show('queue')),
-    tile(r ? AVATAR[r.kind] : view.status === 'busy' ? 'work' : view.status === 'waiting' ? 'wait' : 'done', 'lg'),
+    tile(state, 'lg'),
     h('div', { class: 'who' },
-      h('div', { class: 'title' }, h('h1', {}, nameOf(view)),
+      h('div', { class: 'title' }, h('h1', {}, nameOf(view)), h('span', { class: `stword ${state}` }, word),
         h('button', { type: 'button', class: 'chip', 'data-focus': 'group', title: t('group.change'), onclick: () => openPlace(view) }, groupDot(hueKey(view)), groupNamed(groupIdOf(view)) || t('group.none'), ' ▾'),
         view.model ? h('span', { class: 'badge', title: t('model') }, view.model.replace(/^claude-/, '')) : null,
         mode ? h('span', { class: 'badge', title: t('mode') }, icon('mode', 14), mode) : null),
@@ -1435,7 +1451,7 @@ function paneTabs() {
   return h('div', { class: 'tabs' }, h('div', { class: 'segtabs', role: 'tablist', onkeydown },
     tabs.map(([k, i]) => h('button', { type: 'button', class: 'tab', role: 'tab', id: `tab-${k}`, 'aria-controls': 'view', tabindex: tab === k ? '0' : '-1', 'aria-selected': String(tab === k), title: k === 'terminal' ? keyed(t(`tab.${k}`), 't') : t(`tab.${k}`), onclick: () => { tab = k; renderPane() } },
       icon(i, 16), h('span', { class: 'label' }, t(`tab.${k}`)), k === 'terminal' ? kbd('t') : null))),
-    narrow.matches ? null : [h('span', { class: 'spacer' }), btn('icon sm flat', t(inspOpen ? 'panel.hide' : 'panel.show'), 'panel', () => showInsp(!inspOpen), { 'aria-pressed': String(inspOpen), 'data-focus': 'panel' })])
+    narrow.matches ? null : [h('span', { class: 'spacer' }), btn('sm', t(inspOpen ? 'panel.hide' : 'panel.show'), 'panel', () => showInsp(!inspOpen), { 'aria-pressed': String(inspOpen), 'data-focus': 'panel', text: t('tab.details'), size: 15 })])
 }
 function renderPane() {
   if (held(renderPane)) return
