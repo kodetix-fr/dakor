@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- **The page never scrolls**: it is exactly the height of the window, and the terminal takes what is left
+  of it, so its last line is no longer cut at the bottom.
+
 ## 0.1.0
 
 First public release.

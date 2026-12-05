@@ -246,7 +246,7 @@
 .packs .look { justify-items: center; text-align: center }
 
 * { box-sizing: border-box }
-html, body { margin: 0; height: 100% }
+html, body { margin: 0; height: 100%; overflow: hidden }
 body { font-family: var(--font); font-size: var(--fs); line-height: 1.5; color: var(--ink); background-color: var(--page); background-image: var(--pattern); background-size: var(--pattern-size) }
 button, input, select, textarea { font: inherit; color: inherit }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px }
@@ -254,7 +254,7 @@ button, input, select, textarea { font: inherit; color: inherit }
 svg.i { flex: none; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round }
 code, pre, kbd { font-family: var(--mono) }
 
-.app { height: 100vh; display: flex; flex-direction: column }
+.app { height: 100vh; display: flex; flex-direction: column; overflow: hidden }
 .top { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 10px 20px; border-bottom: var(--bw2) solid var(--edge); background: var(--paper) }
 .logo { display: inline-flex; flex: none; padding: 0; border: 0; border-radius: 14px; background: none; cursor: pointer }
 .counts { display: flex; gap: 8px }
@@ -366,14 +366,14 @@ details.fold[open] summary { color: var(--onPrimary); background: var(--primary)
 .mem { flex: none; white-space: nowrap }
 /* The padding is on xterm's own element: its fit reads the height of the host whole, and takes off only
    the padding of that element. On the host, it would count a line too many and cut the last one. */
-.xterm-host { flex: 1 1 auto; min-height: 320px; height: 100%; background: var(--screen); border-radius: var(--r) }
+.xterm-host { flex: 1 1 0; min-height: 0; overflow: hidden; background: var(--screen); border-radius: var(--r) }
 .xterm-host .xterm { padding: 6px }
 .dropping { outline: 3px dashed var(--accent); outline-offset: 2px }
 .keys { margin: auto 0 0; padding-top: 8px; display: flex; flex-wrap: wrap; gap: 8px 14px; font-size: 13px; color: var(--muted) }
 kbd { font-size: 12px; font-weight: 700; padding: 1px 6px; color: var(--ink); background: var(--paper); border: 1.5px solid var(--edge); border-radius: 4px }
 .empty { margin: 0; color: var(--muted) }
 
-.pane { flex: 1 1 640px; min-width: 0; display: flex; flex-direction: column; background: var(--paper) }
+.pane { flex: 1 1 640px; min-width: 0; min-height: 0; display: flex; flex-direction: column; background: var(--paper) }
 .head { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; padding: 14px 24px; border-bottom: var(--bw) solid var(--edge) }
 .head h1 { margin: 0; font-size: 24px; font-weight: 800; line-height: 1.2 }
 .head .who { display: flex; flex-direction: column; gap: 4px; min-width: 0 }
@@ -382,7 +382,7 @@ kbd { font-size: 12px; font-weight: 700; padding: 1px 6px; color: var(--ink); ba
 .metas { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; font-size: 13px; color: var(--muted) }
 .metas span { display: inline-flex; align-items: center; gap: 5px }
 .split { flex: 1 1 auto; min-height: 0; display: flex }
-.center { position: relative; flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column }
+.center { position: relative; flex: 1 1 auto; min-width: 0; min-height: 0; display: flex; flex-direction: column }
 /* Files dragged over a session: the whole of it takes them. */
 .center.dropping::after { content: attr(data-drop); position: absolute; inset: 8px; z-index: 3; display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 800; color: var(--ink); background: var(--sel); border: 3px dashed var(--accent); border-radius: var(--r); pointer-events: none }
 /* The right panel: hidden down to a column of icons, or dragged between 240 and 520 px. */
