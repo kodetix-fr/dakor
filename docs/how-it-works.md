@@ -236,41 +236,30 @@ Dakor at start rather than being drawn again (an empty token would open the hook
 
 ## The look
 
-Manga style, chibi avatars drawn for the project, where there is room for them (the session's header, the
-folded queue, the search). The compact queue has none: there the state is said in words, a gauge and one
-small animation per state, nothing moving at rest. Every trait carries information:
+Glass panels over a soft light, in a light theme and a dark one, or the one the system is in. The page is
+laid out for the work, not for the show:
 
-| Trait | Meaning |
-|---|---|
-| Hair colour | the group (the folder for a session in no group) |
-| Glasses / headphones / cowlick | Opus / Sonnet / Haiku |
-| Speed lines | working |
-| Sweat drop | waiting for a permission |
-| "!" | waiting for a GO |
-| "?" | asking a question |
-| Anger vein | blocked by auto mode |
-| Sparkles | done |
-| Zzz | asleep |
-| Spiral eyes | context almost full |
-| Smaller clones | subagents |
-
-- An avatar pack changes the costume, a skin changes the look; neither changes the meaning. Five sober
-  packs (initials, badge, shapes, identicon, outlined initials) keep the group's colour and show the state
-  as a badge or a symbol; eleven playful ones dress the manga drawing or swap it for a robot. Seasonal
-  costumes, when asked for, take over in Easter week (its date computed for each year), in spring and
-  summer, from 20 October to 2 November, in December and until 3 January.
-- Twenty skins, sober and playful, styled only through CSS variables; tests check that no colour is
-  written elsewhere and that every text and background pair reaches a contrast of 4.5:1 in every skin. A
-  light skin with a dark twin can be taken as a pair that follows the system; the default is Studio pro
-  that way, with the initials.
-- Body text in Atkinson Hyperlegible Next, commands in Atkinson Hyperlegible Mono.
-- The logo, a radar echo and the check mark of a cleared flight, is the same in every skin.
+- **What waits for you**, in a column of its own: every request, every session to watch, every turn to
+  read, with the answer that takes one click (allow or deny a read or a write, retry or keep a denial,
+  validate a turn). An infrastructure write, a plan and a question open their card instead: they need
+  reading, or the second press of `a`. The column goes away when nothing waits, and below 1280 px.
+- **The board**, the sessions in their groups, folds into a narrow rail that keeps the group names and the
+  whole name of every session, with their asleep, stopped and ignored drawers.
+- **One session**, with the most width: Thread and Terminal first, as a segmented control (`t` goes from
+  one to the other), Settings after them. What the session needs from you sits above both; over the
+  terminal it shrinks to its first lines and its answers, which the keys still reach, until opened.
+- A session's state is a tile: its icon in the state's colour (waiting, infrastructure, to watch, to read,
+  working, asleep, idle). The colour never says it alone: the icon and its title do too.
+- Two themes, styled only through CSS variables; tests check that no colour is written elsewhere and that
+  every text and background pair, the state colours included, reaches a contrast of 4.5:1 in both. The
+  translucent panels live in variables of their own, outside those pairs, which stay plain colours.
+- Text in Geist, commands in Geist Mono.
+- The logo, a radar echo and the check mark of a cleared flight, is the same in both themes.
 - Every text comes from a dictionary, English and French; the server answers each error with its
   English sentence and a key the page translates. Both come from one type (`src/error.rs`) that every
   function whose error reaches the page returns, so none gets there without a key, and a test checks
   that every key is in the dictionary in both languages.
-- Original drawings or CC0 only, fonts under the SIL Open Font License, no decorative tilt;
-  `prefers-reduced-motion` turns every animation off.
+- Fonts under the SIL Open Font License; `prefers-reduced-motion` turns every animation off.
 
 ## Open questions
 
