@@ -239,10 +239,10 @@ Dakor at start rather than being drawn again (an empty token would open the hook
 Glass panels over a soft light, in a light theme and a dark one, or the one the system is in. The page is
 laid out for the work, not for the show:
 
-- **What waits for you**, in a column of its own: every request, every session to watch, every turn to
-  read, with the answer that takes one click (allow or deny a read or a write, retry or keep a denial,
+- **What waits for you**, in a column of its own: every request and every turn to read, with the answer that takes one click (allow or deny a read or a write, retry or keep a denial,
   validate a turn). An infrastructure write, a plan and a question open their card instead: they need
-  reading, or the second press of `a`. The column goes away when nothing waits, and below 1280 px.
+  reading, or the second press of `a`. A session to watch is not there: its line, the count in the
+  header and its card say it already. The column goes away when nothing waits, and below 1280 px.
 - **The board**, the sessions in their groups, folds into a narrow rail that keeps the group names and the
   whole name of every session, with their asleep, stopped and ignored drawers.
 - **One session**, with the most width: Thread and Terminal first, as a segmented control (`t` goes from

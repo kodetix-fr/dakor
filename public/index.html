@@ -1140,7 +1140,7 @@ function renderTop() {
   const L = lists()
   const total = Object.values(snap.memory ?? {}).reduce((a, b) => a + b, 0)
   document.title = L.waiting.length + L.terminalWaits.length ? `(${L.waiting.length + L.terminalWaits.length}) Dakor` : 'Dakor'
-  const count = (cls, iconName, n, label) => h('span', { class: `count ${cls}`, title: label }, icon(iconName, 15), String(n), h('span', { class: 'clabel' }, label))
+  const count = (cls, iconName, n, label) => h('span', { class: `count ${cls}`, title: label }, icon(iconName, 15), String(n), n ? h('span', { class: 'clabel' }, label) : h('span', { class: 'sr' }, label))
   const quota = (snap.quota ?? []).filter((q) => t(`q.label.${q.kind}`) !== `q.label.${q.kind}`).map((q) => {
     // A window past its reset is empty until the next response opens a new one.
     const at = q.resetsAt ? Date.parse(q.resetsAt) : null
@@ -1164,7 +1164,7 @@ function renderTop() {
     h('div', { class: 'counts' },
       // The next request, around the groups, its group unfolded.
       h('button', { type: 'button', class: 'count wait', 'data-focus': 'next', title: keyed(t('waiting'), 'j'), onclick: () => select(nextWaiting(sel, L) ?? sel) },
-        icon('bell', 15), String(L.waiting.length + L.terminalWaits.length), h('span', { class: 'clabel' }, t('waiting'))),
+        icon('bell', 15), String(L.waiting.length + L.terminalWaits.length), h('span', { class: L.waiting.length + L.terminalWaits.length ? 'clabel' : 'sr' }, t('waiting'))),
       count('watch', 'clock', L.watch.length, t('watch')),
       count('done', 'done', L.done.length, t('review')),
       count('work', 'work', L.working.length, t('working'))),
@@ -1236,7 +1236,8 @@ function renderQueue() {
   renderWaits()
 }
 
-// ---- what waits for you: every request, watch and reading; answered from here when one click is enough ----
+// ---- what waits for you: every request and turn to read; answered from here when one click is enough ----
+// A session to watch is not there: its line, the count and its card say it already.
 // An infrastructure write, a plan and a question open their card: they need reading, or a second press.
 function renderWaits() {
   const L = lists(), box = $('#waits')
@@ -1258,15 +1259,10 @@ function renderWaits() {
   }
   const asks = [...L.waiting.map((r) => item(r.session, r.risk === 'infra' ? 'infra' : AVATAR[r.kind], kindLabel(r), cmdOf(r.input), quick(r), isHot(r), r.at, r.risk === 'infra' ? envLabel(r) : null)),
     ...L.terminalWaits.map((s) => item(s.sessionId, 'wait', t('waits.terminal'), s.waitingFor, termOf(s.sessionId) ? [btn('sm', t('see.terminal'), 'terminal', () => { select(s.sessionId); tab = 'terminal'; renderPane() }, { text: t('see.terminal'), size: 16 })] : []))]
-  const watch = L.watch.map((s) => {
-    const w = watchOf(s)
-    return item(s.sessionId, 'dizzy', w?.short ?? t('watch'), w?.detail, w?.kind !== 'context' && stoppable(s) ? [btn('sm', t('interrupt'), 'pause', () => interrupt(s.sessionId), { text: t('interrupt'), size: 16 })] : [open(s.sessionId)])
-  })
   const reads = L.done.map((d) => item(d.session, 'read', t('review'), (d.message || '').split('\n')[0], [btn('sm primary', t('validate'), 'check', () => queueRead(d), { text: t('validate'), size: 16 }), open(d.session)], false, d.at))
-  box.hidden = !(asks.length + watch.length + reads.length)
+  box.hidden = !(asks.length + reads.length)
   box.setAttribute('aria-label', t('waiting'))
   fill(box, asks.length ? [h('h2', {}, icon('bell', 14), t('waiting'), ` · ${asks.length}`), asks] : null,
-    watch.length ? [h('h2', {}, icon('clock', 14), t('watch'), ` · ${watch.length}`), watch] : null,
     reads.length ? [h('h2', {}, icon('eye', 14), t('review'), ` · ${reads.length}`), reads] : null)
 }
 

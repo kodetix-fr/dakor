@@ -5,8 +5,9 @@
 - **A new look, made for work**: glass panels in a light theme and a dark one (or as the system is), in
   place of the twenty skins. The avatars, their packs and the seasonal costumes are gone: a session's
   state is a tile, its icon in the state's colour. One font, Geist, and Geist Mono for commands.
-- **What waits for you, in a column**: every request, session to watch and turn to read, answered from
+- **What waits for you, in a column**: every request and turn to read, answered from
   there when one click is enough (allow or deny, retry, validate); the column goes away when nothing waits.
+  The header names a count only when it is not zero.
 - **Thread and Terminal first**: a segmented control at the top of the session, `t` from one to the
   other. The card of what the session needs sits above both, shrunk over the terminal until opened; the
   Action tab is gone.
