@@ -33,7 +33,7 @@ fn the_page_runs_only_its_own_script_and_styles() {
         assert!(!PAGE.contains(far), "loaded from another site: {far}");
     }
     let fonts: Vec<&str> = PAGE.match_indices("url(/fonts/").map(|(i, _)| &PAGE[i + 11..i + PAGE[i..].find(')').unwrap()]).collect();
-    assert_eq!(fonts.len(), 16);
+    assert_eq!(fonts.len(), 2);
     for f in fonts {
         assert!(std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("public/fonts").join(f).is_file(), "missing font {f}");
     }
@@ -47,7 +47,7 @@ fn skins() -> Vec<(String, HashMap<String, String>)> {
         let Some((head, body)) = block.split_once('{') else { continue };
         let Some(name) = head.rsplit("[data-skin=").next().filter(|_| head.contains("[data-skin=")).map(|n| n.trim().trim_end_matches(']').to_string()) else { continue };
         let mut vars = out.first().map(|(_, v)| v.clone()).unwrap_or_default();
-        for decl in body.split(';') {
+        for decl in body.split(';').map(|d| d.rsplit("*/").next().unwrap_or(d)) {
             if let Some((k, v)) = decl.trim().split_once(':').filter(|(k, _)| k.trim().starts_with("--")) {
                 vars.insert(k.trim().to_string(), v.trim().to_string());
             }
@@ -112,9 +112,16 @@ fn every_skin_keeps_text_readable() {
         ("--onPrimary", "--primary"),
         ("--onStop", "--stop"),
         ("--tape-ink", "--tape-bg"),
+        ("--st-wait", "--paper"),
+        ("--st-watch", "--paper"),
+        ("--st-read", "--paper"),
+        ("--st-work", "--paper"),
+        ("--st-asleep", "--paper"),
+        ("--st-idle", "--paper"),
+        ("--st-infra", "--paper"),
     ];
     let all = skins();
-    assert_eq!(all.len(), 20, "{:?}", all.iter().map(|s| &s.0).collect::<Vec<_>>());
+    assert_eq!(all.len(), 2, "{:?}", all.iter().map(|s| &s.0).collect::<Vec<_>>());
     let mut failures = Vec::new();
     for (skin, vars) in &all {
         for (fg, bg) in pairs {
@@ -274,13 +281,6 @@ assert(verbOf({ tool: 'mcp__tracker__create_issue' }) === 'tool' && verbOf({ too
 const links = linksOf('See https://example.com/a?b=1. Or [the MR](https://git.example/x/-/merge_requests/8), mailto:me@example.com and javascript:alert(1) or (http://x.example/y).');
 assert(JSON.stringify(links.filter((p) => p.url).map((p) => [p.label, p.url])) === JSON.stringify([['https://example.com/a?b=1', 'https://example.com/a?b=1'], ['the MR', 'https://git.example/x/-/merge_requests/8'], ['mailto:me@example.com', 'mailto:me@example.com'], ['http://x.example/y', 'http://x.example/y']]), 'links: ' + JSON.stringify(links));
 assert(links.join === undefined || links.filter((p) => typeof p === 'string').join('').includes('javascript:alert(1)'), 'a javascript: link stays text');
-assert(seasonOf(2026, 10, 19) === null && seasonOf(2026, 10, 31) === 'halloween' && seasonOf(2026, 11, 2) === 'halloween' && seasonOf(2026, 11, 3) === null, 'Halloween from 20 October to 2 November');
-assert(seasonOf(2026, 12, 1) === 'noel' && seasonOf(2026, 12, 26) === 'noel' && seasonOf(2026, 12, 27) === 'fete' && seasonOf(2027, 1, 3) === 'fete' && seasonOf(2027, 1, 4) === null, 'Christmas, then New Year');
-assert(JSON.stringify([easterOf(2026), easterOf(2027), easterOf(2030)]) === '[[4,5],[3,28],[4,21]]', 'Easter: ' + JSON.stringify(easterOf(2026)));
-assert(seasonOf(2027, 3, 21) === 'printemps' && seasonOf(2027, 3, 22) === 'paques' && seasonOf(2027, 3, 29) === 'paques' && seasonOf(2027, 3, 30) === 'printemps', 'Easter week, inside spring');
-assert(seasonOf(2026, 3, 19) === null && seasonOf(2026, 6, 20) === 'printemps' && seasonOf(2026, 6, 21) === 'ete' && seasonOf(2026, 8, 31) === 'ete' && seasonOf(2026, 9, 1) === null, 'spring and summer');
-assert(initialsOf('Board v2') === 'BV' && initialsOf('') === '?' && initialsOf('été 2026') === 'É2', 'initials');
-assert(/^[\p{L}\p{N}?]+$/u.test(initialsOf('<img src=x onerror=alert(1)>')), 'initials carry no markup, the avatar is drawn with them');
 assert(rel('/w/shop/src/cart.rs', '/w/shop') === 'src/cart.rs' && rel('C:\\w\\shop\\src\\cart.rs', 'C:\\w\\shop') === 'src/cart.rs' && rel('/elsewhere/x.rs', '/w/shop') === '/elsewhere/x.rs', 'files named from the folder: ' + rel('C:\\w\\shop\\src\\cart.rs', 'C:\\w\\shop'));
 assert(short('cat /etc/nginx/sites/default', '/w/shop') === 'cat …/sites/default' && short('ls /w/shop/src', '/w/shop') === 'ls ./src', 'paths made short: ' + short('ls /w/shop/src', '/w/shop'));
 const plan = { question: 'Ship?', options: [{ label: 'Go' }, { label: 'Not yet' }] };

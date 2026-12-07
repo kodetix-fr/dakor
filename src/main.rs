@@ -58,38 +58,11 @@ const REPO: &str = env!("CARGO_MANIFEST_DIR");
 const NONCE: &str = "__NONCE__";
 
 // The page's fonts and their licences, in the binary for a copy run without the repository.
-const FONTS: [(&str, &[u8]); 31] = [
-    ("archivo-800.woff2", include_bytes!("../public/fonts/archivo-800.woff2")),
-    ("archivo-OFL.txt", include_bytes!("../public/fonts/archivo-OFL.txt")),
-    ("archivoblack-400.woff2", include_bytes!("../public/fonts/archivoblack-400.woff2")),
-    ("archivoblack-OFL.txt", include_bytes!("../public/fonts/archivoblack-OFL.txt")),
-    ("atkinsonhyperlegiblemono-400-800.woff2", include_bytes!("../public/fonts/atkinsonhyperlegiblemono-400-800.woff2")),
-    ("atkinsonhyperlegiblemono-OFL.txt", include_bytes!("../public/fonts/atkinsonhyperlegiblemono-OFL.txt")),
-    ("atkinsonhyperlegiblenext-400-800.woff2", include_bytes!("../public/fonts/atkinsonhyperlegiblenext-400-800.woff2")),
-    ("atkinsonhyperlegiblenext-OFL.txt", include_bytes!("../public/fonts/atkinsonhyperlegiblenext-OFL.txt")),
-    ("delagothicone-400.woff2", include_bytes!("../public/fonts/delagothicone-400.woff2")),
-    ("delagothicone-OFL.txt", include_bytes!("../public/fonts/delagothicone-OFL.txt")),
-    ("dmserifdisplay-400.woff2", include_bytes!("../public/fonts/dmserifdisplay-400.woff2")),
-    ("dmserifdisplay-OFL.txt", include_bytes!("../public/fonts/dmserifdisplay-OFL.txt")),
-    ("fraunces-600-800.woff2", include_bytes!("../public/fonts/fraunces-600-800.woff2")),
-    ("fraunces-OFL.txt", include_bytes!("../public/fonts/fraunces-OFL.txt")),
-    ("fredoka-600.woff2", include_bytes!("../public/fonts/fredoka-600.woff2")),
-    ("fredoka-OFL.txt", include_bytes!("../public/fonts/fredoka-OFL.txt")),
+const FONTS: [(&str, &[u8]); 4] = [
     ("geist-400-700.woff2", include_bytes!("../public/fonts/geist-400-700.woff2")),
     ("geist-OFL.txt", include_bytes!("../public/fonts/geist-OFL.txt")),
     ("geistmono-400-700.woff2", include_bytes!("../public/fonts/geistmono-400-700.woff2")),
     ("geistmono-OFL.txt", include_bytes!("../public/fonts/geistmono-OFL.txt")),
-    ("ibmplexmono-400.woff2", include_bytes!("../public/fonts/ibmplexmono-400.woff2")),
-    ("ibmplexmono-700.woff2", include_bytes!("../public/fonts/ibmplexmono-700.woff2")),
-    ("ibmplexmono-OFL.txt", include_bytes!("../public/fonts/ibmplexmono-OFL.txt")),
-    ("ibmplexsans-400-700.woff2", include_bytes!("../public/fonts/ibmplexsans-400-700.woff2")),
-    ("ibmplexsans-OFL.txt", include_bytes!("../public/fonts/ibmplexsans-OFL.txt")),
-    ("silkscreen-400.woff2", include_bytes!("../public/fonts/silkscreen-400.woff2")),
-    ("silkscreen-OFL.txt", include_bytes!("../public/fonts/silkscreen-OFL.txt")),
-    ("spacegrotesk-700.woff2", include_bytes!("../public/fonts/spacegrotesk-700.woff2")),
-    ("spacegrotesk-OFL.txt", include_bytes!("../public/fonts/spacegrotesk-OFL.txt")),
-    ("vt323-400.woff2", include_bytes!("../public/fonts/vt323-400.woff2")),
-    ("vt323-OFL.txt", include_bytes!("../public/fonts/vt323-OFL.txt")),
 ];
 
 fn csp(nonce: &str) -> String {

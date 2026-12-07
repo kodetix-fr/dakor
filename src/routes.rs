@@ -793,7 +793,7 @@ mod tests {
     #[test]
     fn fonts_are_served_by_name_only() {
         let app = test_app();
-        let font = call(&app, "GET", "/fonts/vt323-400.woff2", &[]);
+        let font = call(&app, "GET", "/fonts/geist-400-700.woff2", &[]);
         assert!(font.starts_with("HTTP/1.1 200") && font.contains("content-type: font/woff2"));
         assert!(call(&app, "GET", "/fonts/..%2Fmain.rs", &[]).starts_with("HTTP/1.1 404"));
         let _ = fs::remove_dir_all(&app.home);

@@ -7,8 +7,8 @@ in the same commit. A detail too long for them goes in another page under `docs/
 ## Where we are
 
 - Built: the board, the session detail, the companion mod, sessions in a terminal of the page, groups and
-  memory, two secrets, a strict CSP, trust signals, the compact queue, the thread in turns, the right
-  panel, attachments as chips. The Rust binary serves the live page.
+  memory, two secrets, a strict CSP, trust signals, the glass layout (what waits, the board and its
+  rail, Thread | Terminal), the thread in turns, the right panel, attachments as chips. The Rust binary serves the live page.
 - Not validated yet: a full day of work without a terminal application.
 - Open: the shape of a real `PermissionDenied` (`DAKOR_LOG=1` records it); channels.
 
@@ -28,8 +28,7 @@ in the same commit. A detail too long for them goes in another page under `docs/
 - The page: CSS variables only, every text from the dictionary, no colour written in place.
 - Public repository: no real project names, hostnames, paths, session data or anything from the
   maintainer's work environment, in code, fixtures, docs or commit messages. Fixtures use invented names.
-- Avatars: original drawings or CC0 only, OFL fonts. A pack or a skin changes the costume, never the
-  meaning.
+- Two themes, light and dark: a theme changes the colours, never the meaning. OFL fonts only.
 - ASCII hyphen `-` everywhere, never an em dash or en dash.
 - Commits in English, imperative, short; a `Co-Authored-By` line for Claude is allowed.
 - `main` is protected: changes go there through a branch and a pull request.
@@ -56,6 +55,6 @@ in the same commit. A detail too long for them goes in another page under `docs/
 | `src/terminal.rs`, `src/pty.rs`, `src/terms.rs` | starting `claude`, pseudo-terminals, what each one draws |
 | `src/install.rs` | adds or removes Dakor's hooks in the user's settings |
 | `src/tray.rs` | the icon in the notification area on Windows, and its menu |
-| `public/index.html`, `src/page.rs` | the page, avatars included; its checks: colours, contrast, policy, pure helpers |
+| `public/index.html`, `src/page.rs` | the page; its checks: colours, contrast, policy, pure helpers |
 | `public/vendor/xterm/` | xterm.js, frozen with its licence and hashes |
 | `mod/`, `.claude-plugin/marketplace.json` | the companion mod, and the repository as its marketplace |
