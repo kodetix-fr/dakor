@@ -11,7 +11,7 @@
 @font-face { font-family: 'Geist Mono'; font-weight: 400 700; font-display: swap; src: url(/fonts/geistmono-400-700.woff2) format('woff2') }
 /* ---- skins: the only place colours, fonts, lines and shadows are written ---- */
 :root, [data-skin=glass] {
-  --font: 'Geist', system-ui, sans-serif; --mono: 'Geist Mono', ui-monospace, monospace; --fs: 15px; --focus: #4F55D6;
+  color-scheme: light; --font: 'Geist', system-ui, sans-serif; --mono: 'Geist Mono', ui-monospace, monospace; --fs: 15px; --focus: #4F55D6;
   --display: var(--font); --tape-font: var(--font);
   --lvl-g: #059669; --lvl-y: #D9A400; --lvl-o: #E07B00; --lvl-r: #DC2626; --scrim: rgba(20, 24, 38, .35);
   --ink: #141826; --edge: rgba(20, 24, 38, .10); --sel-edge: #4F55D6; --paper: #F8F9FC; --page: #EEF1F7; --muted: #566076; --text2: #2A3042; --line: rgba(20, 24, 38, .09); --line2: rgba(20, 24, 38, .28);
@@ -31,7 +31,7 @@
   --hue0: #3D7BE0; --hue1: #8B5CF6; --hue2: #13A3A3; --hue3: #F06292; --hue4: #3BAA5C; --hue5: #F08A24; --hue6: #8A94A6;
 }
 [data-skin=glass-dark] {
-  --lvl-g: #5EE0A0; --lvl-y: #FFD23F; --lvl-o: #FFB547; --lvl-r: #FF8A8A; --scrim: rgba(0, 0, 0, .55); --focus: #9AA8FF;
+  color-scheme: dark; --lvl-g: #5EE0A0; --lvl-y: #FFD23F; --lvl-o: #FFB547; --lvl-r: #FF8A8A; --scrim: rgba(0, 0, 0, .55); --focus: #9AA8FF;
   --ink: #E7EAF3; --edge: rgba(255, 255, 255, .09); --sel-edge: #9AA8FF; --paper: #161922; --page: #0A0C13; --muted: #A9B0C4; --text2: #CDD2E0; --line: rgba(255, 255, 255, .08); --line2: rgba(255, 255, 255, .26);
   --soft: #1E2130; --sel: #23264A; --panel: #12141C; --verified: #182038; --settled: #1A1D27; --blueBg: #182038; --screen: #0B0E16; --screenHead: #151A26; --screenInk: #E6E9F2;
   --green: #5EE0A0; --okBg: #123224; --okInk: #6EE7B0; --badBg: #3A1A20; --danger: #FF8A8A; --ctxBg: #33240F; --ctxInk: #FBBF77;
