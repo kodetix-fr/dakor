@@ -193,6 +193,15 @@ An "Allow" button is a right to run code on the machine, so its credential must 
 agents it supervises.
 
 - **Local only**: `127.0.0.1`, `Host` checked, `Origin` checked on every request that writes.
+- **The local network, when asked**: the Settings of a page opened on this computer can open Dakor to
+  a phone on the same network, at home. Dakor then also listens on the address this computer reaches
+  the network with (the interface of the default route), only when it is a private one, and answers
+  there under that address only, and only machines on the same /24. Neither the hook secret's routes nor
+  the switch itself answer there. The phone signs in like any browser, through a single-use link the
+  page shows. It is never kept: a restart closes it, and closing it ends the pages and terminals that
+  came through it. The traffic is not encrypted (TLS would take a crate): anyone who can read the
+  network can take the phone's cookie, hence at home only, and a full-tunnel VPN would put the listener
+  on the VPN's network instead.
 - **Two secrets**. The hook secret (`~/.dakor/token`) opens `/hook/*`, `/mod/sync` and `/open` only;
   every connected session can read it, and it lets them report events, nothing more. A browser signs in
   through a single-use link (5 minutes, kept in memory only) and gets a session of its own, an

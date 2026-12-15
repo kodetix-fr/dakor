@@ -39,7 +39,7 @@ use persist::{JOURNAL_MAX, append, rotate, save, token};
 use routes::{StopAsked, prompts, route};
 use std::collections::{HashMap, HashSet};
 use std::io::{self, Write};
-use std::net::{TcpListener, TcpStream};
+use std::net::{SocketAddr, TcpListener, TcpStream};
 use std::path::PathBuf;
 use std::sync::{Arc, Condvar, Mutex, MutexGuard, mpsc};
 
@@ -132,6 +132,10 @@ struct State {
     first_groups: HashMap<String, FirstGroup>,
     /// When `environments.json` was last read.
     environments_at: Option<std::time::SystemTime>,
+    /// Where Dakor also listens for the local network, when the page turned it on; never kept across a restart.
+    lan: Option<SocketAddr>,
+    /// The browsers that came in through it: their pages and terminals end when it is turned off.
+    lan_browsers: HashSet<String>,
 }
 
 /// When `claude agents` last answered and when it last failed, in ms; whether it is to run now.
@@ -172,6 +176,7 @@ impl State {
         // snapshot new and every page redraw.
         let Poll { good, failed, .. } = self.poll;
         snap.set("poll", if failed > good { obj([("at", good.into()), ("failedAt", failed.into())]) } else { Json::empty() });
+        snap.set("lan", self.lan.map(|a| a.to_string()).into());
         snap.set("version", obj([("version", env!("CARGO_PKG_VERSION").into()), ("commit", env!("DAKOR_COMMIT").into()), ("started", self.started.into())]));
         snap
     }
@@ -464,7 +469,21 @@ fn serve(app: Arc<App>) {
         thread::sleep(Duration::from_secs(3));
         claude::approvals(&warm.projects);
     });
+    answer(&app, &listener, None);
+}
+
+/// Each connection of `listener` in its own thread. With `lan`, the local network's listener: it stops
+/// once the page turned it off, and takes nobody from outside the network.
+fn answer(app: &Arc<App>, listener: &TcpListener, lan: Option<SocketAddr>) {
     for stream in listener.incoming().flatten() {
+        if let Some(at) = lan {
+            if app.lock().lan != Some(at) {
+                return;
+            }
+            if !stream.peer_addr().is_ok_and(|p| sys::neighbour(at.ip(), p.ip())) {
+                continue;
+            }
+        }
         let app = app.clone();
         thread::spawn(move || {
             let _ = stream.set_read_timeout(Some(Duration::from_secs(30)));
@@ -476,6 +495,42 @@ fn serve(app: Arc<App>) {
                 }
             }
         });
+    }
+}
+
+impl App {
+    /// Listens on the local network too, at the address this computer has there; again, the same address.
+    fn lan_on(self: &Arc<Self>) -> Result<SocketAddr, PageError> {
+        if let Some(at) = self.lock().lan {
+            return Ok(at);
+        }
+        let ip = sys::local_ip().ok_or(PageError::NoLan)?;
+        let listener = TcpListener::bind((ip, self.port))?;
+        let at = listener.local_addr()?;
+        self.update(|st| st.lan = Some(at));
+        let app = self.clone();
+        thread::spawn(move || answer(&app, &listener, Some(at)));
+        Ok(at)
+    }
+
+    /// Back to this computer alone: the listener ends, and so do the pages and terminals it served.
+    fn lan_off(&self) {
+        let (at, gone) = self.update(|st| {
+            let gone = std::mem::take(&mut st.lan_browsers);
+            st.clients.retain(|(who, c)| {
+                let keep = !gone.contains(who);
+                if !keep {
+                    c.close();
+                }
+                keep
+            });
+            (st.lan.take(), gone)
+        });
+        self.terms.forget_pages(|b| gone.contains(b));
+        // The listener waits in accept: a connection wakes it, and it sees it is off.
+        if let Some(at) = at {
+            let _ = TcpStream::connect_timeout(&at, Duration::from_secs(1));
+        }
     }
 }
 
