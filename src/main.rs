@@ -37,11 +37,11 @@ use json::{Json, obj};
 use launch::{RESTARTED, launch, reopen_terms, restart_when_idle};
 use persist::{JOURNAL_MAX, append, rotate, save, token};
 use routes::{StopAsked, prompts, route};
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 use std::io::{self, Write};
 use std::net::{TcpListener, TcpStream};
 use std::path::PathBuf;
-use std::sync::{Arc, Mutex, MutexGuard, mpsc};
+use std::sync::{Arc, Condvar, Mutex, MutexGuard, mpsc};
 
 // The page's checks read the error keys from the crate's root.
 #[cfg(test)]
@@ -78,6 +78,8 @@ struct App {
     /// Claude Code's transcripts, one folder per project (`~/.claude/projects`).
     projects: PathBuf,
     state: Mutex<State>,
+    /// Wakes the `claude agents` loop before its time: a hook came, a page shows again.
+    woken: Condvar,
     /// The sessions running in Dakor's own terminals.
     terms: Arc<terms::Terms>,
 }
@@ -93,6 +95,10 @@ struct State {
     held: HashMap<String, mpsc::Sender<Json>>,
     /// The open pages (server-sent events), each with its browser.
     clients: Vec<(String, http::Feed)>,
+    /// The browsers whose page says its tab is hidden: they still get every snapshot, but the poll
+    /// slows down as if no page were open.
+    /// ponytail: by browser, not by tab; two tabs of one browser count as the last one that spoke.
+    hidden: HashSet<String>,
     /// The snapshot as last sent to the pages: the same one is not sent twice.
     last: String,
     /// Session -> the stop the page asked of it.
@@ -128,11 +134,12 @@ struct State {
     environments_at: Option<std::time::SystemTime>,
 }
 
-/// When `claude agents` last answered and when it last failed, in ms.
+/// When `claude agents` last answered and when it last failed, in ms; whether it is to run now.
 #[derive(Clone, Copy, Default)]
 struct Poll {
     good: u64,
     failed: u64,
+    wake: bool,
 }
 
 /// A restart asked from the page: since when, and whether it waits for Dakor's sessions to be idle.
@@ -163,7 +170,7 @@ impl State {
         snap.set("claude", claude.unwrap_or(Json::Null));
         // The last good reading only matters once readings fail: sent every time, it would make every
         // snapshot new and every page redraw.
-        let Poll { good, failed } = self.poll;
+        let Poll { good, failed, .. } = self.poll;
         snap.set("poll", if failed > good { obj([("at", good.into()), ("failedAt", failed.into())]) } else { Json::empty() });
         snap.set("version", obj([("version", env!("CARGO_PKG_VERSION").into()), ("commit", env!("DAKOR_COMMIT").into()), ("started", self.started.into())]));
         snap
@@ -187,6 +194,11 @@ impl State {
         }
         self.pinged = now;
         self.clients.retain(|(_, c)| c.send(b": ping\n\n"));
+    }
+
+    /// Whether a page shows: open, and its tab not hidden.
+    fn shown(&self) -> bool {
+        self.clients.iter().any(|(me, _)| !self.hidden.contains(me))
     }
 
     /// Whether Claude Code's version, when known, is outside the validated range: nothing is allowed then.
@@ -224,6 +236,12 @@ fn held_line(lang: &str, held: usize) -> String {
 impl App {
     fn lock(&self) -> MutexGuard<'_, State> {
         sys::lock(&self.state)
+    }
+
+    /// `claude agents` read now rather than at its next turn. Not under the lock.
+    fn wake(&self) {
+        self.lock().poll.wake = true;
+        self.woken.notify_all();
     }
 
     /// Changes the state under its lock, then tells the pages.
@@ -337,7 +355,7 @@ fn main() {
     let port = std::env::var("DAKOR_PORT").ok().and_then(|p| p.parse().ok()).unwrap_or(47800);
     let home = std::env::var_os("DAKOR_HOME").map_or_else(|| sys::home().join(".dakor"), PathBuf::from);
     let token = token(&home).unwrap_or_else(|e| fail(&e));
-    let app = App { port, token, home, projects: claude::projects(), state: Mutex::default(), terms: Arc::default() };
+    let app = App { port, token, home, projects: claude::projects(), state: Mutex::default(), woken: Condvar::new(), terms: Arc::default() };
     match args.first().map(String::as_str) {
         // In place: what the windowless Dakor runs, and a way to watch it while working on it.
         Some("--foreground") => serve(Arc::new(app)),

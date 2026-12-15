@@ -43,7 +43,8 @@ Claude Code's own files lives in `src/claude.rs`.
 
 | Need | Source | Status |
 |---|---|---|
-| Sessions and their state | `claude agents --json`: `sessionId`, `name`, `cwd`, `pid`, `status` (busy, idle, waiting), `waitingFor`; every 2 s while a page is open, every 10 s otherwise | documented |
+| Sessions and their state | `claude agents --json`: `sessionId`, `name`, `cwd`, `pid`, `status` (busy, idle, waiting), `waitingFor`; run when something moved, at least every 30 s (below) | documented |
+| When to ask `claude agents` | `~/.claude/sessions/<pid>.json`, rewritten when a session's status changes (not every session has one), and the transcript of each session without one; their dates looked at every 2 s while a page's tab shows, every 10 s otherwise; any hook, and a tab shown again, ask at once | observed |
 | Approve a permission | `PermissionRequest` hook, answer `decision.behavior` allow or deny | tested |
 | Answer a question, approve a plan | `PermissionRequest` on `AskUserQuestion`, `decision.updatedInput.answers` | tested |
 | Change the mode | `updatedPermissions` with `setMode`, destination `session`, sent with an answer | tested |
@@ -52,7 +53,7 @@ Claude Code's own files lives in `src/claude.rs`.
 | End of a turn, read | `claude agents`: busy or waiting then idle is done, idle then busy is read; the last message from the transcript | observed |
 | Thread, title, model | the transcript: prompts, text, `tool_use`, `tool_result.is_error`, `ai-title` records, `message.model` | observed |
 | Who sent a message | a user entry's `origin.kind` (human, plugin, task notification, continuation); what the companion mod delivers carries `origin.name` `dakor` and is the user's own; a message sent mid-turn is an `attachment` of type `queued_command` (`prompt`, `origin`) | observed |
-| Files changed | `git diff --numstat --relative HEAD` and untracked files in the session's folder, every 3 s while it is shown; outside a repository, the transcript's edit calls | tested |
+| Files changed | `git diff --numstat --relative HEAD` and untracked files in the session's folder, asked of git at most every 15 s per folder, while the session is shown and the page's tab is visible; outside a repository, the transcript's edit calls | tested |
 | How a permission was settled | `permissionDecision` on tool results (`source: "user_temporary"` is a "yes, this once") | observed |
 | Plan and current step | the last `TodoWrite` call of the transcript | observed |
 | Tests, commits, merge request of a turn | the turn's `Bash` calls and their results | heuristic |
@@ -220,7 +221,14 @@ Dakor at start rather than being drawn again (an empty token would open the hook
 ## Knowing when it does not know
 
 - The page says its data is stale, and since when, once `claude agents` has failed for 15 s.
-- A heartbeat every 15 s drops dead page streams, so the poll slows down once no page is open.
+- A heartbeat every 15 s drops dead page streams, so the poll slows down once no page shows; a page
+  says when its tab is hidden or shown again.
+- `claude agents` costs about half a second of processor time a run: it is not run every 2 s but when a
+  status file or a transcript says something moved, and at least every 30 s, so a failure to read it
+  shows within that.
+- Transcripts are read from where the last reading stopped, into the parser that read the earlier lines,
+  for the session's detail and for the suggested rules alike: a long transcript is never read again
+  whole while it grows.
 - Each page and terminal stream is written by a thread of its own through a bounded queue: nothing that
   holds the board's lock ever waits on a page, and a page that stops reading is let go.
 - A snapshot goes out when something changed, not at every poll; a tool's input of more than 100 000

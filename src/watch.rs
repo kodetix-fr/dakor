@@ -9,47 +9,69 @@ use std::path::Path;
 use std::thread;
 use std::time::Duration;
 
-/// `claude agents` every 2 s while a page is open, every 10 s otherwise.
+/// `claude agents` costs about half a second of processor time a run. What it would see move is looked
+/// at every 2 s while a page shows, every 10 s otherwise (`claude::stamp`, a few file dates); it runs
+/// when that moved, when a hook came or a page shows again, and at least every `AT_LEAST_MS`.
 pub fn poll(app: &App) {
+    let (mut seen, mut ran) = (None, 0);
     loop {
-        let list = claude::agents().map(|l| l.into_iter().map(|s| with_transcript(&app.projects, s.into())).collect::<Vec<_>>());
-        let open = {
-            let mut st = app.lock();
-            let now = sys::now_ms();
-            if list.is_some() {
-                st.poll.good = now;
-            } else {
-                st.poll.failed = now;
-            }
-            st.ping(now);
-            if let Some(list) = list {
-                let known = st.board.connected.len();
-                let before = st.board.sessions.clone();
-                for id in st.board.sync(list, sys::now_ms()) {
-                    st.finish(&id, Json::empty());
-                }
-                let now_list = st.board.sessions.clone();
-                let mut changed = st.fleet.observe(&before, &now_list, sys::now_ms());
-                // A session started from the page goes in the group picked for it once it shows up.
-                for s in &now_list {
-                    let Some(name) = s.name.as_deref() else { continue };
-                    if let Some(first) = st.first_groups.remove(name) {
-                        changed |= st.fleet.place(&s.id, Some(&first.group)).is_ok();
-                    }
-                }
-                refresh_terms(app, &mut st);
-                if changed {
-                    app.keep_fleet(&st);
-                }
-                if st.board.connected.len() != known {
-                    app.keep_connected(&st);
-                }
-            }
-            st.publish();
-            !st.clients.is_empty()
-        };
-        thread::sleep(Duration::from_secs(if open { 2 } else { 10 }));
+        let sessions: Vec<(String, String, Option<u32>)> = app.lock().board.sessions.iter().map(|s| (s.id.clone(), s.cwd.clone(), s.pid)).collect();
+        let stamp = claude::stamp(&app.projects, &sessions);
+        let now = sys::now_ms();
+        let woken = std::mem::take(&mut app.lock().poll.wake);
+        if woken || seen != Some(stamp) || now.saturating_sub(ran) >= AT_LEAST_MS {
+            (seen, ran) = (Some(stamp), now);
+            read_agents(app);
+        } else {
+            app.lock().ping(now);
+        }
+        let st = app.lock();
+        let wait = Duration::from_secs(if st.shown() { 2 } else { 10 });
+        if !st.poll.wake {
+            drop(app.woken.wait_timeout(st, wait));
+        }
     }
+}
+
+/// The longest `claude agents` goes unread: what no file says (a session gone without a word, how long
+/// one has been quiet) shows within this.
+const AT_LEAST_MS: u64 = 30_000;
+
+/// One reading of `claude agents`, with the end of each transcript, onto the board.
+fn read_agents(app: &App) {
+    let list = claude::agents().map(|l| l.into_iter().map(|s| with_transcript(&app.projects, s.into())).collect::<Vec<_>>());
+    let mut st = app.lock();
+    let now = sys::now_ms();
+    if list.is_some() {
+        st.poll.good = now;
+    } else {
+        st.poll.failed = now;
+    }
+    st.ping(now);
+    if let Some(list) = list {
+        let known = st.board.connected.len();
+        let before = st.board.sessions.clone();
+        for id in st.board.sync(list, sys::now_ms()) {
+            st.finish(&id, Json::empty());
+        }
+        let now_list = st.board.sessions.clone();
+        let mut changed = st.fleet.observe(&before, &now_list, sys::now_ms());
+        // A session started from the page goes in the group picked for it once it shows up.
+        for s in &now_list {
+            let Some(name) = s.name.as_deref() else { continue };
+            if let Some(first) = st.first_groups.remove(name) {
+                changed |= st.fleet.place(&s.id, Some(&first.group)).is_ok();
+            }
+        }
+        refresh_terms(app, &mut st);
+        if changed {
+            app.keep_fleet(&st);
+        }
+        if st.board.connected.len() != known {
+            app.keep_connected(&st);
+        }
+    }
+    st.publish();
 }
 
 /// The memory of each session's processes, every 10 s: apart from the 2 s poll, a process

@@ -4,7 +4,7 @@
 use crate::json::{Json, obj, opt};
 use crate::risk::Approval;
 use crate::sys;
-use std::collections::HashMap;
+use std::collections::{HashMap, VecDeque};
 use std::fs;
 use std::io::{Read, Seek, SeekFrom};
 use std::path::{Path, PathBuf};
@@ -44,6 +44,29 @@ pub fn footer(text: &str) -> (Option<&'static str>, Option<String>) {
 pub fn agents() -> Option<Vec<Json>> {
     let out = sys::output(Command::new(sys::which("claude")).args(["agents", "--json"]), Duration::from_secs(15))?;
     Some(Json::parse(&out).ok()?.items().to_vec())
+}
+
+/// What `claude agents` would see move, as one number, for much less than running it: every file of
+/// `<config>/sessions/` (Claude Code rewrites a session's file when its status changes), and the
+/// transcript of each session that has no file there (some versions write none). A working session's
+/// transcript moves all the time, its status file only when its status does. `sessions`: id, folder, pid.
+pub fn stamp(projects: &Path, sessions: &[(String, String, Option<u32>)]) -> u64 {
+    use std::hash::{Hash, Hasher};
+    let mut h = std::collections::hash_map::DefaultHasher::new();
+    let dir = projects.parent().unwrap_or(projects).join("sessions");
+    let mut files: Vec<(String, u64, Option<std::time::SystemTime>)> = fs::read_dir(dir)
+        .map(|d| d.filter_map(|e| e.ok()).filter_map(|e| Some((e.file_name().into_string().ok()?, e.metadata().ok()?))).map(|(n, m)| (n, m.len(), m.modified().ok())).collect())
+        .unwrap_or_default();
+    files.sort();
+    files.hash(&mut h);
+    for (id, cwd, pid) in sessions {
+        if pid.is_some_and(|p| files.iter().any(|(n, ..)| *n == format!("{p}.json"))) {
+            continue;
+        }
+        let meta = transcript_of(projects, id, Some(cwd.as_str()).filter(|c| !c.is_empty())).and_then(|f| fs::metadata(f).ok());
+        (id, meta.as_ref().map(fs::Metadata::len), meta.and_then(|m| m.modified().ok())).hash(&mut h);
+    }
+    h.finish()
 }
 
 /// The Claude Code versions Dakor was checked against: this major and minor, this patch
@@ -215,7 +238,7 @@ impl Item {
     }
 }
 
-#[derive(Debug, Default)]
+#[derive(Clone, Debug, Default)]
 pub struct Transcript {
     pub title: Option<String>,
     pub branch: Option<String>,
@@ -411,44 +434,45 @@ fn line_count(v: &Json) -> usize {
 
 pub fn read_transcript(file: &Path) -> Arc<Transcript> {
     static CACHE: Cache<Transcript> = OnceLock::new();
-    cached(&CACHE, file, |size, _| parse(&records(file, size))).unwrap_or_default()
+    cached(&CACHE, file, |size, _| parsed(file, size)).unwrap_or_default()
 }
 
-/// A transcript's records, read from where the last reading stopped: it only grows, and the detail of a
-/// busy session is asked for every few seconds. A transcript that shrank is read again whole. The list
-/// is shared, not copied: a reading that adds to it copies it only while an earlier one is still held.
+/// What a transcript says, read from where the last reading stopped: it only grows, and the detail of a
+/// busy session is asked for every few seconds. Only the new lines are parsed, into the parser that read
+/// the earlier ones; the records themselves are not kept. A transcript that shrank is read again whole.
 /// ponytail: one reading at a time for all transcripts; the first reading of a long one makes the
 /// others wait for its parse. Upgrade path: a lock per file.
-fn records(file: &Path, size: u64) -> Arc<Vec<Json>> {
-    // A transcript, how far it was read, its records so far.
-    type Reading = (PathBuf, u64, Arc<Vec<Json>>);
-    static READ: Mutex<Vec<Reading>> = Mutex::new(Vec::new());
+/// ponytail: what was found is copied out at each reading that grows it; upgrade path: an `Arc` inside
+/// the parser, copied only while a reader still holds the last one.
+fn parsed(file: &Path, size: u64) -> Transcript {
+    // A transcript, how far it was read, the parser that read it.
+    static READ: Mutex<Vec<(PathBuf, u64, Parser)>> = Mutex::new(Vec::new());
     let mut read = sys::lock(&READ);
     let i = match read.iter().position(|(f, ..)| f == file) {
         Some(i) => i,
         None => {
-            // ponytail: the details of a few sessions at a time; the oldest goes past eight.
-            if read.len() >= 8 {
+            // ponytail: the transcripts of a few sessions and their subagents; the oldest goes past 64.
+            if read.len() >= 64 {
                 read.remove(0);
             }
-            read.push((file.to_path_buf(), 0, Arc::default()));
+            read.push((file.to_path_buf(), 0, Parser::default()));
             read.len() - 1
         }
     };
-    let (_, offset, kept) = &mut read[i];
+    let (_, offset, parser) = &mut read[i];
     if size < *offset {
-        (*offset, *kept) = (0, Arc::default());
+        (*offset, *parser) = (0, Parser::default());
     }
     let mut buf = Vec::new();
     if fs::File::open(file).and_then(|mut f| f.seek(SeekFrom::Start(*offset)).and_then(|_| f.take(size - *offset).read_to_end(&mut buf))).is_ok() {
         // Up to the last full line: a line being written is read next time.
         let end = buf.iter().rposition(|&b| b == b'\n').map_or(0, |i| i + 1);
-        if end > 0 {
-            Arc::make_mut(kept).extend(String::from_utf8_lossy(&buf[..end]).lines().filter(|l| !l.is_empty()).filter_map(|l| Json::parse(l).ok()));
-            *offset += end as u64;
+        for record in String::from_utf8_lossy(&buf[..end]).lines().filter(|l| !l.is_empty()).filter_map(|l| Json::parse(l).ok()) {
+            parser.record(&record);
         }
+        *offset += end as u64;
     }
-    kept.clone()
+    parser.found.clone()
 }
 
 /// The end of a transcript (its last 512 KB), for what the board needs on every reading: the last turn
@@ -985,38 +1009,64 @@ pub fn detail(projects: &Path, id: &str, cwd: Option<&str>) -> Option<Json> {
 
 // ---- approvals given by hand, for suggested rules ----
 
+/// The approvals found in one transcript so far, and how far it was read.
+#[derive(Default)]
+struct Approvals {
+    read: u64,
+    // ponytail: the last 256 tool calls, the ones a result can still answer; a call answered later than
+    // 256 calls after it is missed.
+    calls: VecDeque<(String, String, Json)>,
+    found: Vec<Approval>,
+}
+
 // Each tool result records how its call was allowed; `user_temporary` is a "yes, this once" in the
-// terminal dialog. Only those lines and the tool calls are parsed, once per file size.
-fn approvals_in(file: &Path) -> Arc<Vec<Approval>> {
-    static CACHE: Cache<Vec<Approval>> = OnceLock::new();
-    cached(&CACHE, file, |_, _| {
-        let session = file.file_stem().and_then(|s| s.to_str()).unwrap_or("").to_string();
-        let mut calls: HashMap<String, (String, Json)> = HashMap::new();
-        let mut found = Vec::new();
-        for line in fs::read_to_string(file).unwrap_or_default().lines() {
-            if !line.contains("\"tool_use\"") && !line.contains("user_temporary") {
-                continue;
-            }
-            let Ok(e) = Json::parse(line) else { continue };
-            if e.get("type").str() == Some("assistant") {
-                for c in e.get("message").get("content").items().iter().filter(|c| c.get("type").str() == Some("tool_use")) {
-                    let input = obj([("command", c.get("input").get("command").clone()), ("url", c.get("input").get("url").clone())]);
-                    calls.insert(c.text("id").into(), (c.text("name").into(), input));
+// terminal dialog. Only those lines and the tool calls are parsed, and only the lines added since the
+// last reading: a live transcript only grows, and one that shrank is read again whole.
+fn approvals_in(file: &Path) -> Vec<Approval> {
+    // ponytail: one entry per transcript ever read, a few kilobytes each; never pruned.
+    static READ: OnceLock<Mutex<HashMap<PathBuf, Approvals>>> = OnceLock::new();
+    let Ok(size) = fs::metadata(file).map(|m| m.len()) else { return Vec::new() };
+    let mut read = sys::lock(READ.get_or_init(Default::default));
+    let a = read.entry(file.to_path_buf()).or_default();
+    if size < a.read {
+        *a = Approvals::default();
+    }
+    if size == a.read {
+        return a.found.clone();
+    }
+    let mut buf = Vec::new();
+    if fs::File::open(file).and_then(|mut f| f.seek(SeekFrom::Start(a.read)).and_then(|_| f.take(size - a.read).read_to_end(&mut buf))).is_err() {
+        return a.found.clone();
+    }
+    // Up to the last full line: a line being written is read next time.
+    let end = buf.iter().rposition(|&b| b == b'\n').map_or(0, |i| i + 1);
+    a.read += end as u64;
+    let session = file.file_stem().and_then(|s| s.to_str()).unwrap_or("").to_string();
+    for line in String::from_utf8_lossy(&buf[..end]).lines() {
+        if !line.contains("\"tool_use\"") && !line.contains("user_temporary") {
+            continue;
+        }
+        let Ok(e) = Json::parse(line) else { continue };
+        if e.get("type").str() == Some("assistant") {
+            for c in e.get("message").get("content").items().iter().filter(|c| c.get("type").str() == Some("tool_use")) {
+                let input = obj([("command", c.get("input").get("command").clone()), ("url", c.get("input").get("url").clone())]);
+                if a.calls.len() >= 256 {
+                    a.calls.pop_front();
                 }
-            }
-            let d = e.get("permissionDecision");
-            if e.get("type").str() != Some("user") || d.get("decision").str() != Some("accept") || d.get("source").str() != Some("user_temporary") {
-                continue;
-            }
-            for r in e.get("message").get("content").items().iter().filter(|r| r.get("type").str() == Some("tool_result")) {
-                if let Some((tool, input)) = calls.get(r.text("tool_use_id")) {
-                    found.push(Approval { tool: tool.clone(), input: input.clone(), at: e.text("timestamp").into(), session: session.clone() });
-                }
+                a.calls.push_back((c.text("id").into(), c.text("name").into(), input));
             }
         }
-        found
-    })
-    .unwrap_or_default()
+        let d = e.get("permissionDecision");
+        if e.get("type").str() != Some("user") || d.get("decision").str() != Some("accept") || d.get("source").str() != Some("user_temporary") {
+            continue;
+        }
+        for r in e.get("message").get("content").items().iter().filter(|r| r.get("type").str() == Some("tool_result")) {
+            if let Some((_, tool, input)) = a.calls.iter().find(|(id, ..)| id == r.text("tool_use_id")) {
+                a.found.push(Approval { tool: tool.clone(), input: input.clone(), at: e.text("timestamp").into(), session: session.clone() });
+            }
+        }
+    }
+    a.found.clone()
 }
 
 /// Every main transcript of every project.
@@ -1025,7 +1075,7 @@ pub fn approvals(projects: &Path) -> Vec<Approval> {
     let mut all = Vec::new();
     for dir in list(projects) {
         for f in list(&projects.join(&dir)).iter().filter(|f| f.ends_with(".jsonl")) {
-            all.extend(approvals_in(&projects.join(&dir).join(f)).iter().cloned());
+            all.extend(approvals_in(&projects.join(&dir).join(f)));
         }
     }
     all
@@ -1039,17 +1089,48 @@ mod tests {
     fn a_transcript_is_read_from_where_the_last_reading_stopped() {
         let file = std::env::temp_dir().join(format!("dakor-records-{}.jsonl", sys::random_hex(4).unwrap()));
         let size = |f: &Path| fs::metadata(f).unwrap().len();
-        fs::write(&file, "{\"a\":1}\n{\"a\":2}\n").unwrap();
-        assert_eq!(records(&file, size(&file)).len(), 2);
+        let typed = |text: &str| format!("{{\"type\":\"user\",\"timestamp\":\"t\",\"message\":{{\"content\":\"{text}\"}}}}\n");
+        let prompts = |t: Transcript| t.prompts.into_iter().map(|(_, p)| p).collect::<Vec<_>>();
+        fs::write(&file, typed("one") + &typed("two")).unwrap();
+        assert_eq!(prompts(parsed(&file, size(&file))), ["one", "two"]);
         // A line being written waits for its end.
-        std::io::Write::write_all(&mut fs::OpenOptions::new().append(true).open(&file).unwrap(), b"{\"a\":").unwrap();
-        assert_eq!(records(&file, size(&file)).len(), 2);
-        std::io::Write::write_all(&mut fs::OpenOptions::new().append(true).open(&file).unwrap(), b"3}\n").unwrap();
-        assert_eq!(records(&file, size(&file)).iter().map(|r| r.get("a").num().unwrap()).collect::<Vec<_>>(), [1.0, 2.0, 3.0]);
+        let line = typed("three");
+        let (head, rest) = line.split_at(10);
+        std::io::Write::write_all(&mut fs::OpenOptions::new().append(true).open(&file).unwrap(), head.as_bytes()).unwrap();
+        assert_eq!(prompts(parsed(&file, size(&file))), ["one", "two"]);
+        std::io::Write::write_all(&mut fs::OpenOptions::new().append(true).open(&file).unwrap(), rest.as_bytes()).unwrap();
+        assert_eq!(prompts(parsed(&file, size(&file))), ["one", "two", "three"], "the new line only, added to what was found");
         // Rewritten shorter: read again whole.
-        fs::write(&file, "{\"a\":9}\n").unwrap();
-        assert_eq!(records(&file, size(&file)).len(), 1);
+        fs::write(&file, typed("nine")).unwrap();
+        assert_eq!(prompts(parsed(&file, size(&file))), ["nine"]);
         fs::remove_file(&file).unwrap();
+    }
+
+    #[test]
+    fn what_moves_is_a_status_file_or_the_transcript_of_a_session_without_one() {
+        let home = home();
+        let projects = home.join("projects");
+        let (with, without) = ("0a1b2c3d-0000-4000-8000-00000000000a", "0a1b2c3d-0000-4000-8000-00000000000b");
+        let folder = projects.join("-work-orchard");
+        fs::create_dir_all(&folder).unwrap();
+        fs::create_dir_all(home.join("sessions")).unwrap();
+        for id in [with, without] {
+            fs::write(folder.join(format!("{id}.jsonl")), "{}\n").unwrap();
+        }
+        fs::write(home.join("sessions").join("41.json"), r#"{"status":"busy"}"#).unwrap();
+        let sessions = [(with.to_string(), "/work/orchard".to_string(), Some(41)), (without.to_string(), "/work/orchard".to_string(), Some(42))];
+        let first = stamp(&projects, &sessions);
+        assert_eq!(stamp(&projects, &sessions), first, "nothing moved");
+        // A session with a status file: its transcript growing is not news, its status changing is.
+        fs::write(folder.join(format!("{with}.jsonl")), "{}\n{}\n").unwrap();
+        assert_eq!(stamp(&projects, &sessions), first);
+        fs::write(home.join("sessions").join("41.json"), r#"{"status":"idle!"}"#).unwrap();
+        let second = stamp(&projects, &sessions);
+        assert_ne!(second, first);
+        // A session without one: its transcript is all there is to watch.
+        fs::write(folder.join(format!("{without}.jsonl")), "{}\n{}\n").unwrap();
+        assert_ne!(stamp(&projects, &sessions), second);
+        let _ = fs::remove_dir_all(home);
     }
 
     #[test]
@@ -1279,6 +1360,13 @@ mod tests {
         jsonl(&file, &[use_("u1", "Bash", j(r#"{"command":"npm test"}"#), 39, "claude-sonnet-5-5"), accepted]);
         let found = approvals(&home.join("projects"));
         assert_eq!(found.iter().map(|a| (a.tool.as_str(), a.input.text("command"))).collect::<Vec<_>>(), [("Bash", "npm test")]);
+        // A line added later: read on its own, the first one kept.
+        let mut again = result("u2", 42, false);
+        again.set("permissionDecision", j(r#"{"decision":"accept","source":"user_temporary"}"#));
+        let more = [use_("u2", "Bash", j(r#"{"command":"cargo test"}"#), 41, "claude-sonnet-5-5"), again].iter().map(|r| r.to_string() + "\n").collect::<String>();
+        std::io::Write::write_all(&mut fs::OpenOptions::new().append(true).open(&file).unwrap(), more.as_bytes()).unwrap();
+        let found = approvals(&home.join("projects"));
+        assert_eq!(found.iter().map(|a| a.input.text("command")).collect::<Vec<_>>(), ["npm test", "cargo test"]);
         let _ = fs::remove_dir_all(home);
     }
 
