@@ -558,6 +558,7 @@ const I18N = {
     'skin.glass': 'Light', 'skin.glass-dark': 'Dark', 'look.auto': 'As the system', 'theme.switch': 'Light or dark',
     skin: 'Look', lang: 'Language', notify: 'Turn on notifications', 'notify.on': 'Notifications are on',
     browsers: 'Signed-in browsers', 'browser.this': 'this browser', 'browser.seen': 'last used {date}', 'sign.out': 'Sign out', 'sign.out.others': 'Sign out the others', 'signed.out': 'This browser is not signed in to Dakor any more.', 'signed.out.how': 'Run this command in a terminal: the page opens here, signed in.',
+    lan: 'Local network', 'lan.note': 'Opens Dakor to a phone on this network, to follow and answer the sessions away from the desk. At home only: nothing is encrypted, and a signed-in phone controls this computer. Closed at every restart of Dakor.', 'lan.at': 'Open at {at}', 'lan.on': 'Open to the local network', 'lan.phone': 'New link for a phone', 'lan.off': 'Close', 'lan.link': 'Open this link on the phone, once, within 5 minutes:', 'lan.pill': 'Network open',
     'group.none': 'No group', 'group.new': 'New group', 'group.name': 'Group name', 'group.create': 'Create', 'group.delete': 'Delete the group', 'group.move': 'Put in a group', 'group.empty': 'Nothing here yet: put a session in it from its header.', 'groups.none': 'No group yet.', stopped: 'Stopped', 'forget.title': 'Delete from Dakor (its transcript stays)', forgot: 'Deleted from Dakor · {name}', 'mem.total': 'Memory of every session', 'mem.group': 'Memory of the group', 'unit.mb': 'MB', 'unit.kb': 'KB', 'unit.gb': 'GB', 'close.asleep': 'Close the asleep sessions ({n})', 'stop.frees': 'Quitting frees about {mem}.', 'n.waiting': 'Requests waiting: {n}', 'next.go': 'Next: {name}', 'n.stopped': '{n} stopped',
     'attach.failed': 'The file was not added: {error}', 'term.ended': 'The session ended.', 'term.paste.denied': 'The browser did not give the clipboard: allow it for this page, or paste with Ctrl+V.', server: 'dakor', 'restart.go': 'Restart Dakor', 'restart.note': 'A restart waits until the sessions running in Dakor are idle, then reopens them. Stopping Dakor ends them; they reopen at its next start.', 'restart.waiting': 'Restart once {n} session(s) are idle', 'restart.force': 'Now', 'restart.cancel': 'Cancel', 'quit.go': 'Stop Dakor', 'quit.sure': 'Click again: its sessions end', 'queue.width': 'Width of the queue: drag it, or use the arrow keys; double-click for 420 px', failed: 'Stopped on an error', 'turn.done': 'Done in {d} · {n} actions', 'turn.live': 'Working for {d}', 'turn.show': 'What it did', 'turn.hide': 'Hide the detail', 'turn.files': '{n} files changed', 'turn.tests.ok': 'tests pass', 'turn.tests.ko': 'tests fail', 'turn.commits': '{n} commit(s)', 'turn.failed': '{n} failed', resumed: 'Resumed after its context was compacted', you: 'You',
     'do.read': 'Read', 'do.edit': 'Edited', 'do.write': 'Wrote', 'do.run': 'Ran', 'do.search': 'Searched', 'do.web': 'Looked up', 'do.agent': 'Handed to an agent:', 'do.workflow': 'Ran the workflow', 'do.skill': 'Used the skill', 'do.plan': 'Updated the plan', 'do.ask': 'Asked you:', 'do.artifact': 'Published the artifact', 'do.artifact.read': 'Read an artifact', 'do.tool': 'Used', 'do.more': 'and {n} more', 'do.version': 'version {n}',
@@ -633,7 +634,7 @@ const I18N = {
     'link.mod.ok': 'Companion mod: up to date', 'link.mod.old': 'Companion mod: an old version, type /reload-plugins in its terminal', 'link.mod.none': 'Companion mod: absent, type /reload-plugins in its terminal, or resume it',
     'agents.working': '{n} sub-agents at work', 'stop.none': 'No session is running.', 'stop.requests': 'Their requests waiting on this page go with their turn.', interrupted: 'Interrupt sent to {name}',
             'dur.none': '<1 min', 'dur.min': '{n} min', 'dur.h': '{h} h {m}',
-    'err.detail': 'This session could not be read: {error}', 'err.folders': 'The folders could not be listed: {error}', 'err.browsers': 'The signed-in browsers could not be listed: {error}',
+    'err.detail': 'This session could not be read: {error}', 'err.folders': 'The folders could not be listed: {error}', 'err.browsers': 'The signed-in browsers could not be listed: {error}', 'err.lan': 'This computer is on no private network (home or office): nothing to open.',
     'err.xterm': 'The terminal could not be loaded: leave this tab and come back to try again.', 'err.copy': 'The browser did not give the clipboard: allow it for this page.',
     'keys.single': 'Single-key shortcuts (j, k, a, d, e, r, n, t, i, [, 1 to 9)',
   },
@@ -645,6 +646,7 @@ const I18N = {
     'skin.glass': 'Clair', 'skin.glass-dark': 'Sombre', 'look.auto': 'Comme le système', 'theme.switch': 'Clair ou sombre',
     skin: 'Apparence', lang: 'Langue', notify: 'Activer les notifications', 'notify.on': 'Notifications activées',
     browsers: 'Navigateurs connectés', 'browser.this': 'ce navigateur', 'browser.seen': 'utilisé le {date}', 'sign.out': 'Déconnecter', 'sign.out.others': 'Déconnecter les autres', 'signed.out': "Ce navigateur n'est plus connecté à dakor.", 'signed.out.how': "Lancez cette commande dans un terminal : la page s'ouvre ici, connectée.",
+    lan: 'Réseau local', 'lan.note': "Ouvre Dakor à un téléphone de ce réseau, pour suivre les sessions et leur répondre loin du bureau. Chez toi seulement : rien n'est chiffré, et un téléphone connecté pilote cet ordinateur. Fermé à chaque redémarrage de Dakor.", 'lan.at': 'Ouvert sur {at}', 'lan.on': 'Ouvrir au réseau local', 'lan.phone': 'Nouveau lien pour un téléphone', 'lan.off': 'Fermer', 'lan.link': 'Ouvre ce lien sur le téléphone, une fois, dans les 5 minutes :', 'lan.pill': 'Réseau ouvert',
     'group.none': 'Sans groupe', 'group.new': 'Nouveau groupe', 'group.name': 'Nom du groupe', 'group.create': 'Créer', 'group.delete': 'Supprimer le groupe', 'group.move': 'Ranger dans un groupe', 'group.empty': 'Rien ici pour l\'instant : range une session depuis son en-tête.', 'groups.none': 'Aucun groupe pour l\'instant.', stopped: 'Arrêtées', 'forget.title': 'Supprimer de Dakor (son transcript reste)', forgot: 'Supprimée de Dakor · {name}', 'mem.total': 'Mémoire de toutes les sessions', 'mem.group': 'Mémoire du groupe', 'unit.mb': 'Mo', 'unit.kb': 'Ko', 'unit.gb': 'Go', 'close.asleep': 'Fermer les sessions endormies ({n})', 'stop.frees': 'Quitter libère environ {mem}.', 'n.waiting': 'Demandes en attente : {n}', 'next.go': 'Suivante : {name}', 'n.stopped': '{n} arrêtées',
     'attach.failed': "Le fichier n'a pas été ajouté : {error}", 'term.ended': 'La session est terminée.', 'term.paste.denied': "Le navigateur n'a pas donné le presse-papiers : autorisez-le pour cette page, ou collez avec Ctrl+V.", server: 'dakor', 'restart.go': 'Redémarrer Dakor', 'restart.note': 'Un redémarrage attend que les sessions qui tournent dans Dakor soient au repos, puis les rouvre. Arrêter Dakor les termine ; elles se rouvrent à son prochain démarrage.', 'restart.waiting': 'Redémarrage quand {n} session(s) seront au repos', 'restart.force': 'Maintenant', 'restart.cancel': 'Annuler', 'quit.go': 'Arrêter Dakor', 'quit.sure': 'Clique encore : ses sessions se terminent', 'queue.width': 'Largeur de la file : tire-la, ou utilise les flèches ; double-clic pour 420 px', failed: 'Arrêtée sur une erreur', 'turn.done': 'Terminé en {d} · {n} actions', 'turn.live': 'En cours depuis {d}', 'turn.show': "Ce qu'il a fait", 'turn.hide': 'Masquer le détail', 'turn.files': '{n} fichiers modifiés', 'turn.tests.ok': 'tests verts', 'turn.tests.ko': 'tests en échec', 'turn.commits': '{n} commit(s)', 'turn.failed': '{n} en échec', resumed: 'Reprise après compactage du contexte', you: 'Toi',
     'do.read': 'Lu', 'do.edit': 'Modifié', 'do.write': 'Écrit', 'do.run': 'Lancé', 'do.search': 'Cherché', 'do.web': 'Consulté', 'do.agent': 'Confié à un agent :', 'do.workflow': 'Lancé le workflow', 'do.skill': 'Utilisé la compétence', 'do.plan': 'Mis à jour le plan', 'do.ask': "T'a demandé :", 'do.artifact': "Publié l'artefact", 'do.artifact.read': 'Consulté un artefact', 'do.tool': 'Utilisé', 'do.more': 'et {n} autres', 'do.version': 'version {n}',
@@ -720,7 +722,7 @@ const I18N = {
     'link.mod.ok': 'Mod compagnon : à jour', 'link.mod.old': 'Mod compagnon : ancienne version, tape /reload-plugins dans son terminal', 'link.mod.none': 'Mod compagnon : absent, tape /reload-plugins dans son terminal, ou relance-la',
     'agents.working': '{n} sous-agents au travail', 'stop.none': 'Aucune session en cours.', 'stop.requests': 'Leurs demandes en attente ici partent avec leur tour.', interrupted: 'Interruption envoyée à {name}',
             'dur.none': '<1 min', 'dur.min': '{n} min', 'dur.h': '{h} h {m}',
-    'err.detail': "Cette session n'a pas pu être lue : {error}", 'err.folders': "Les dossiers n'ont pas pu être listés : {error}", 'err.browsers': "Les navigateurs connectés n'ont pas pu être listés : {error}",
+    'err.detail': "Cette session n'a pas pu être lue : {error}", 'err.folders': "Les dossiers n'ont pas pu être listés : {error}", 'err.browsers': "Les navigateurs connectés n'ont pas pu être listés : {error}", 'err.lan': "Cet ordinateur n'est sur aucun réseau privé (maison ou bureau) : rien à ouvrir.",
     'err.xterm': "Le terminal n'a pas pu être chargé : quitte cet onglet et reviens-y pour réessayer.", 'err.copy': "Le navigateur n'a pas donné le presse-papiers : autorise-le pour cette page.",
     'keys.single': 'Raccourcis à une touche (j, k, a, d, e, r, n, t, i, [, 1 à 9)',
   },
@@ -1177,6 +1179,7 @@ function renderTop() {
     h('span', { class: 'spacer' }),
     restarting,
     stale,
+    snap.lan ? h('span', { class: 'pill dry', role: 'status', title: t('lan.at', { at: snap.lan }) }, icon('send', 14), ' ', t('lan.pill')) : null,
     quota,
     total ? h('span', { class: 'meta mem', title: t('mem.total') }, icon('chip', 16), ' ', bytes(total)) : null,
     L.asleep.length ? btn('sm', t('close.asleep', { n: L.asleep.length }), 'moon', () => openStop(L.asleep, true), { 'data-focus': 'asleep', text: t('close.asleep.short', { n: L.asleep.length }), size: 15 }) : null,
@@ -2420,6 +2423,7 @@ function openSettings() {
     'Notification' in window ? h('button', { type: 'button', class: 'btn', disabled: Notification.permission !== 'default', onclick: () => Notification.requestPermission().then(close) }, icon('bell'), Notification.permission === 'granted' ? t('notify.on') : t('notify')) : null,
     singleKeys),
     browsers,
+    lanSection(),
     shortcutsEditor(),
     h('section', { class: 'menu', 'aria-label': t('server') }, h('h3', {}, t('server')),
       snap.version ? h('p', { class: 'meta m0' }, t('version', { version: snap.version.version, commit: snap.version.commit, time: new Date(snap.version.started).toLocaleString(lang) })) : null,
@@ -2467,6 +2471,29 @@ async function drawBrowsers() {
       h('span', { class: 'grow' }, h('b', {}, browserName(b.agent)), ' ', h('span', { class: 'meta' }, b.current ? t('browser.this') : t('browser.seen', { date: new Date(b.seen).toLocaleDateString(lang) }))),
       btn('sm', t('sign.out'), 'x', () => signOut({ id: b.id }), { text: t('sign.out') }))),
     list.length > 1 ? btn('sm', t('sign.out.others'), 'x', () => signOut({}), { text: t('sign.out.others') }) : null)
+}
+
+// The local network: this computer's Dakor opened to a phone on the same network, from this computer only.
+function lanSection() {
+  if (!['127.0.0.1', 'localhost'].includes(location.hostname)) return null
+  const box = h('section', { class: 'menu', 'aria-label': t('lan') })
+  const open = async () => {
+    try {
+      const res = await fetch('/api/lan', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ on: true }) })
+      const out = await res.json().catch(() => ({}))
+      if (!res.ok) return toast(problem(out, res), 'alert')
+      draw(out.at, out.link)
+    } catch (e) { toast(String(e.message || e), 'alert') }
+  }
+  const shut = async () => { if (await send('/api/lan', { on: false })) draw(null) }
+  const draw = (at, link) => fill(box, h('h3', {}, t('lan')), h('p', { class: 'meta m0' }, t('lan.note')),
+    at ? h('p', { class: 'm0' }, h('b', {}, t('lan.at', { at }))) : null,
+    link ? [h('p', { class: 'meta m0' }, t('lan.link')), copyField(link, t('lan.link'))] : null,
+    h('div', { class: 'row' },
+      btn(at ? 'sm' : 'sm primary', at ? t('lan.phone') : t('lan.on'), 'send', open, { text: at ? t('lan.phone') : t('lan.on') }),
+      at ? btn('sm danger', t('lan.off'), 'x', shut, { text: t('lan.off') }) : null))
+  draw(snap.lan)
+  return box
 }
 
 // The page's session ended (signed out here or from another browser): say how to come back, stop retrying.

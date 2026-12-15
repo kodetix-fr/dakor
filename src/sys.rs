@@ -67,6 +67,28 @@ fn civil(z: i64) -> (i64, i64, i64) {
     (yoe + era * 400 + i64::from(m <= 2), m, d)
 }
 
+/// The address this computer reaches the network with, when it is a private one (a home or office
+/// network). A UDP socket "connected" to an outside address sends nothing: the system only picks the
+/// interface it would use.
+/// ponytail: the interface of the default route; with a full-tunnel VPN up, the VPN's. Listing the
+/// interfaces takes a crate or a system call per OS.
+pub fn local_ip() -> Option<std::net::Ipv4Addr> {
+    let probe = std::net::UdpSocket::bind("0.0.0.0:0").ok()?;
+    probe.connect("192.0.2.1:9").ok()?;
+    match probe.local_addr().ok()?.ip() {
+        std::net::IpAddr::V4(ip) if ip.is_private() => Some(ip),
+        _ => None,
+    }
+}
+
+/// Whether `peer` is on the same /24 as `us`: a phone on the same home network, not a machine routed in.
+pub fn neighbour(us: std::net::IpAddr, peer: std::net::IpAddr) -> bool {
+    match (us, peer) {
+        (std::net::IpAddr::V4(a), std::net::IpAddr::V4(b)) => a.octets()[..3] == b.octets()[..3],
+        _ => false,
+    }
+}
+
 /// `n` random bytes from the operating system, in hex.
 pub fn random_hex(n: usize) -> std::io::Result<String> {
     let mut buf = vec![0u8; n];
@@ -410,6 +432,14 @@ mod browser {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_neighbour_shares_the_first_three_numbers() {
+        let ip = |s: &str| s.parse().unwrap();
+        assert!(neighbour(ip("192.168.1.20"), ip("192.168.1.31")));
+        assert!(!neighbour(ip("192.168.1.20"), ip("192.168.2.31")), "another network");
+        assert!(!neighbour(ip("192.168.1.20"), ip("::1")));
+    }
 
     #[test]
     fn a_program_is_found_with_the_extensions_the_system_runs() {

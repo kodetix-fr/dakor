@@ -7,7 +7,7 @@ use crate::launch::{refresh_terms, session_extra, start_term};
 use crate::persist::{append, journal_tail, save};
 use crate::{App, FONTS, HOST, NONCE, PAGE, REPO, Restart, claude, csp, git, http, risk, sys, terminal};
 use std::io;
-use std::net::TcpStream;
+use std::net::{SocketAddr, TcpStream};
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, mpsc};
 use std::time::Duration;
@@ -25,15 +25,16 @@ fn ok(s: &TcpStream) -> io::Result<()> {
 pub fn route(app: &Arc<App>, s: &TcpStream, req: &http::Request) -> io::Result<()> {
     // Only our own host name: a page on another site cannot reach us through DNS rebinding.
     let host = req.header("host").unwrap_or("");
-    if host != format!("{HOST}:{}", app.port) && host != format!("localhost:{}", app.port) {
+    let open = app.lock().lan;
+    let Some(remote) = s.local_addr().ok().and_then(|at| arrival(host, app.port, at, open)) else {
         return http::respond(s, 421, &[], b"");
-    }
+    };
     let path = req.path.as_str();
     let (get, post) = (req.method == "GET", req.method == "POST");
 
-    // The hook secret: hooks, the companion mod, and `dakor open`. Never the page.
+    // The hook secret: hooks, the companion mod, and `dakor open`. Never the page, never from the network.
     if post && (path.starts_with("/hook/") || path == "/mod/sync" || path == "/open") {
-        return with_secret(app, s, req);
+        return if remote { http::respond(s, 403, &[], b"") } else { with_secret(app, s, req) };
     }
     if get && let Some(name) = path.strip_prefix("/fonts/") {
         return embedded(s, &FONTS, "fonts", name);
@@ -46,6 +47,9 @@ pub fn route(app: &Arc<App>, s: &TcpStream, req: &http::Request) -> io::Result<(
     }
 
     let Some(me) = app.browser(req) else { return http::respond(s, 401, &[], b"") };
+    if remote {
+        app.lock().lan_browsers.insert(me.clone());
+    }
     if get {
         return read_for_page(app, s, req, &me);
     }
@@ -70,11 +74,37 @@ pub fn route(app: &Arc<App>, s: &TcpStream, req: &http::Request) -> io::Result<(
         "/api/read" => read(app, s, &body),
         "/api/stop" => stop(app, s, &body),
         "/api/visible" => visible(app, s, &body, &me),
+        // Opened and closed from this computer only.
+        "/api/lan" if !remote => lan(app, s, &body),
         _ => match path.strip_prefix("/api/term/") {
             Some(rest) => term_post(app, s, rest, &body),
             None => http::respond(s, 404, &[], b""),
         },
     }
+}
+
+/// Whether a request is one Dakor answers, and if so whether it came from the local network: on
+/// 127.0.0.1 under its own name, or on the local network's address while it is open, under that address.
+fn arrival(host: &str, port: u16, at: SocketAddr, lan: Option<SocketAddr>) -> Option<bool> {
+    if at.ip().is_loopback() {
+        return (host == format!("{HOST}:{port}") || host == format!("localhost:{port}")).then_some(false);
+    }
+    (lan == Some(at) && host == at.to_string()).then_some(true)
+}
+
+/// The local network, opened or closed from the page. Open, it answers a login link for a phone, good
+/// once and for 5 minutes, at the network's address.
+fn lan(app: &Arc<App>, s: &TcpStream, body: &Json) -> io::Result<()> {
+    if body.get("on").bool() != Some(true) {
+        app.lan_off();
+        return ok(s);
+    }
+    let at = match app.lan_on() {
+        Ok(at) => at,
+        Err(e) => return error(s, 409, &e),
+    };
+    let link = app.lock().auth.link(sys::now_ms())?;
+    http::json(s, 200, &obj([("at", at.to_string().into()), ("link", format!("http://{at}/?login={link}").into())]))
 }
 
 /// What the hook secret opens: a hook event, the companion mod's sync, `dakor open`.
@@ -742,6 +772,26 @@ mod tests {
         app.lock().poll.wake = false;
         call_with(&app, "POST", "/hook/StopFailure", &["Authorization: Bearer hook-secret"], r#"{"session_id":"sess-orchard"}"#);
         assert!(app.lock().poll.wake);
+        let _ = fs::remove_dir_all(&app.home);
+    }
+
+    #[test]
+    fn the_local_network_is_answered_only_while_open_and_under_its_own_address() {
+        let (home, phone): (SocketAddr, SocketAddr) = ("127.0.0.1:1".parse().unwrap(), "192.168.1.20:1".parse().unwrap());
+        assert_eq!(arrival("127.0.0.1:1", 1, home, None), Some(false));
+        assert_eq!(arrival("localhost:1", 1, home, Some(phone)), Some(false));
+        assert_eq!(arrival("192.168.1.20:1", 1, home, Some(phone)), None, "this computer, under another name");
+        assert_eq!(arrival("192.168.1.20:1", 1, phone, Some(phone)), Some(true));
+        assert_eq!(arrival("192.168.1.20:1", 1, phone, None), None, "closed: a connection still open is refused");
+        assert_eq!(arrival("evil.example:1", 1, phone, Some(phone)), None);
+
+        let app = test_app();
+        let (cookie, origin) = (signed_in(&app), "Origin: http://127.0.0.1:1");
+        app.lock().lan = Some(phone);
+        app.lock().lan_browsers.insert("a phone".into());
+        let off = call_with(&app, "POST", "/api/lan", &[&cookie, origin], r#"{"on":false}"#);
+        assert!(off.starts_with("HTTP/1.1 200"), "{off}");
+        assert!(app.lock().lan.is_none() && app.lock().lan_browsers.is_empty(), "closed, and its browsers let go");
         let _ = fs::remove_dir_all(&app.home);
     }
 

@@ -18,7 +18,8 @@ in the same commit. A detail too long for them goes in another page under `docs/
   `docs/how-it-works.md`. `cargo test`, `cargo clippy --all-targets -- -D warnings` and `cargo fmt
   --check` pass before a commit. Code that only builds on macOS is checked with `cargo check --target
   aarch64-apple-darwin`, and Linux with `--target x86_64-unknown-linux-gnu`.
-- The server listens on `127.0.0.1` only; `Host` checked, `Origin` checked on every write.
+- The server listens on `127.0.0.1` only, plus the local network while the user opened it from the page;
+  `Host` checked, `Origin` checked on every write.
 - Claude Code hooks of type `http`, never `command`.
 - Hook tests: an isolated project with its own `.claude/settings.json`. Never touch the user's global
   settings without their explicit consent. A test server runs with `DAKOR_HOME` and `DAKOR_PORT`
