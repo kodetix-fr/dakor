@@ -1136,10 +1136,15 @@ function nextWaiting(from, L = lists()) {
 }
 
 // ---- header ----
+// The tab's title counts what waits: kept up to date even while the tab is hidden.
+function renderTitle() {
+  const L = lists(), n = L.waiting.length + L.terminalWaits.length
+  document.title = n ? `(${n}) Dakor` : 'Dakor'
+}
 function renderTop() {
   const L = lists()
   const total = Object.values(snap.memory ?? {}).reduce((a, b) => a + b, 0)
-  document.title = L.waiting.length + L.terminalWaits.length ? `(${L.waiting.length + L.terminalWaits.length}) Dakor` : 'Dakor'
+  renderTitle()
   const count = (cls, iconName, n, label) => h('span', { class: `count ${cls}`, title: label }, icon(iconName, 15), String(n), n ? h('span', { class: 'clabel' }, label) : h('span', { class: 'sr' }, label))
   const quota = (snap.quota ?? []).filter((q) => t(`q.label.${q.kind}`) !== `q.label.${q.kind}`).map((q) => {
     // A window past its reset is empty until the next response opens a new one.
@@ -1394,7 +1399,8 @@ show('queue')
 // latest asked is kept, and only it asks for the next.
 async function loadDetail() {
   clearTimeout(detailTimer)
-  if (!sel || sel.startsWith('term:') || events.readyState === EventSource.CLOSED) return
+  // A hidden tab reads nothing: it reads again as soon as it shows.
+  if (!sel || sel.startsWith('term:') || events.readyState === EventSource.CLOSED || document.hidden) return
   const id = sel, ask = ++detailAsk
   const [d, err] = await get(`/api/session/${encodeURIComponent(id)}`)
   if (ask !== detailAsk || sel !== id) return
@@ -2554,6 +2560,8 @@ events.onmessage = (e) => {
   // snapshot, whose requests are not news.
   seen = new Set(snap.requests.map((r) => r.id).concat(['start']))
   if (!sel) { sel = order(lists())[0] ?? null; tab = sel && termOf(sel) ? 'terminal' : 'thread' }
+  // A hidden tab keeps its state, its title and its notifications, and draws nothing until it shows.
+  if (document.hidden) { renderTitle(); return }
   renderTop(); renderQueue()
   // The pane is redrawn when what it shows changed, not under the user's typing. The message field sits
   // below the view: while it is typed in, the view still follows (a turn that ends shows its card).
@@ -2573,6 +2581,14 @@ events.onerror = async () => {
   if (status === 401) signedOut()
   else toast(t('offline'), 'alert')
 }
+// The server reads the sessions less often while no page shows; a Dakor that does not know the call
+// answers 404, and the page carries on.
+const sayVisible = () => post('/api/visible', { visible: !document.hidden })
+document.addEventListener('visibilitychange', () => {
+  sayVisible()
+  if (!document.hidden) { render(); loadDetail(); overlayDraw?.() }
+})
+sayVisible()
 render()
 phone.addEventListener('change', render)
 narrow.addEventListener('change', render)

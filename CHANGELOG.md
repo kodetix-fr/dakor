@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- **A hidden tab rests**: while the page's tab is hidden it no longer reads the open session every 3 s
+  nor redraws the board on every change; its title and its notifications still follow what waits, and
+  it catches up as soon as it shows.
+- **Lighter on the machine**: `claude agents` (about half a second of processor time a run) is no longer
+  run every 2 s but when a session's status file or transcript moved, a hook came or a tab shows again,
+  and at least every 30 s; a hidden tab slows it down as if no page were open. Transcripts are parsed
+  only from where the last reading stopped, without keeping their records, for the session's detail and
+  the suggested rules alike. git is asked for a session's files at most every 15 s.
 - **A new look, made for work**: glass panels in a light theme and a dark one (or as the system is), in
   place of the twenty skins. The avatars, their packs and the seasonal costumes are gone: a session's
   state is a tile, its icon in the state's colour. One font, Geist, and Geist Mono for commands.

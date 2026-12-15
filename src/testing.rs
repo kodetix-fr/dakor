@@ -13,7 +13,7 @@ use std::{fs, thread};
 pub fn test_app() -> Arc<App> {
     let home = std::env::temp_dir().join(format!("dakor-test-{}", sys::random_hex(6).unwrap()));
     fs::create_dir_all(&home).unwrap();
-    Arc::new(App { port: 1, token: "hook-secret".into(), home, projects: PathBuf::new(), state: Mutex::default(), terms: Arc::default() })
+    Arc::new(App { port: 1, token: "hook-secret".into(), home, projects: PathBuf::new(), state: Mutex::default(), woken: std::sync::Condvar::new(), terms: Arc::default() })
 }
 
 /// One request through `route`, over a real socket; the raw answer.

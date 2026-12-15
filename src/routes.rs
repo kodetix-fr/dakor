@@ -2,11 +2,10 @@
 
 use crate::board::{self, Kind};
 use crate::error::PageError;
-use crate::git::changes;
 use crate::json::{self, Json, obj};
 use crate::launch::{refresh_terms, session_extra, start_term};
 use crate::persist::{append, journal_tail, save};
-use crate::{App, FONTS, HOST, NONCE, PAGE, REPO, Restart, claude, csp, http, risk, sys, terminal};
+use crate::{App, FONTS, HOST, NONCE, PAGE, REPO, Restart, claude, csp, git, http, risk, sys, terminal};
 use std::io;
 use std::net::TcpStream;
 use std::path::{Path, PathBuf};
@@ -70,6 +69,7 @@ pub fn route(app: &Arc<App>, s: &TcpStream, req: &http::Request) -> io::Result<(
         "/api/quit" => quit(app, s),
         "/api/read" => read(app, s, &body),
         "/api/stop" => stop(app, s, &body),
+        "/api/visible" => visible(app, s, &body, &me),
         _ => match path.strip_prefix("/api/term/") {
             Some(rest) => term_post(app, s, rest, &body),
             None => http::respond(s, 404, &[], b""),
@@ -167,7 +167,7 @@ fn session(app: &App, s: &TcpStream, id: &str) -> io::Result<()> {
     let cwd = app.lock().board.session(id).map(|s| s.cwd.clone()).filter(|c| !c.is_empty());
     // No transcript yet (nothing sent to a session just started): nothing to show, not an error.
     let mut detail = claude::detail(&app.projects, id, cwd.as_deref()).unwrap_or(Json::Null);
-    if let Some(files) = cwd.as_deref().filter(|_| !detail.is_null()).and_then(changes) {
+    if let Some(files) = cwd.as_deref().filter(|_| !detail.is_null()).and_then(|c| git::recent(c, sys::now_ms())) {
         detail.set("files", files);
     }
     http::json(s, 200, &detail)
@@ -177,6 +177,24 @@ fn session(app: &App, s: &TcpStream, id: &str) -> io::Result<()> {
 fn journal(app: &App, s: &TcpStream) -> io::Result<()> {
     let rules: Vec<Json> = risk::suggest(&claude::approvals(&app.projects), 3).iter().map(risk::Suggestion::to_json).collect();
     http::json(s, 200, &obj([("decisions", Json::Arr(journal_tail(&app.home.join("journal.jsonl"), 200))), ("rules", Json::Arr(rules))]))
+}
+
+/// Whether the page's tab shows: a hidden one slows the poll down as if no page were open, and one
+/// shown again has the sessions read at once.
+fn visible(app: &App, s: &TcpStream, body: &Json, me: &str) -> io::Result<()> {
+    let shown = body.get("visible").bool() != Some(false);
+    {
+        let mut st = app.lock();
+        if shown {
+            st.hidden.remove(me);
+        } else {
+            st.hidden.insert(me.to_string());
+        }
+    }
+    if shown {
+        app.wake();
+    }
+    ok(s)
 }
 
 /// An instruction for a session, handed to its companion mod on its next sync.
@@ -483,6 +501,8 @@ fn hook(app: &App, s: &TcpStream, event: &str, body: &Json) -> io::Result<()> {
         st.publish();
         held
     };
+    // A hook says a session moved: its status as `claude agents` tells it is read now.
+    app.wake();
     let Some((id, rx)) = held else { return http::json(s, 200, &Json::empty()) };
     // ponytail: the closed call is noticed once a second, so a request answered in the terminal leaves
     // the board up to a second late.
@@ -705,6 +725,23 @@ mod tests {
         let out = call_with(&app, "POST", "/api/prefs", &[&cookie, origin], r#"{"lang":"fr"}"#);
         assert!(out.starts_with("HTTP/1.1 500") && out.contains("\"error\":"), "{out}");
         assert_eq!(app.lock().lang, "", "the language is not changed for this run only");
+        let _ = fs::remove_dir_all(&app.home);
+    }
+
+    #[test]
+    fn a_hidden_tab_is_noted_and_one_shown_again_has_the_sessions_read_at_once() {
+        let app = test_app();
+        let (cookie, origin) = (signed_in(&app), "Origin: http://127.0.0.1:1");
+        let out = call_with(&app, "POST", "/api/visible", &[&cookie, origin], r#"{"visible":false}"#);
+        assert!(out.starts_with("HTTP/1.1 200"), "{out}");
+        assert_eq!(app.lock().hidden.len(), 1);
+        assert!(!app.lock().poll.wake, "hiding wakes nothing");
+        call_with(&app, "POST", "/api/visible", &[&cookie, origin], r#"{"visible":true}"#);
+        assert!(app.lock().hidden.is_empty() && app.lock().poll.wake);
+        // A hook wakes the reading too.
+        app.lock().poll.wake = false;
+        call_with(&app, "POST", "/hook/StopFailure", &["Authorization: Bearer hook-secret"], r#"{"session_id":"sess-orchard"}"#);
+        assert!(app.lock().poll.wake);
         let _ = fs::remove_dir_all(&app.home);
     }
 
