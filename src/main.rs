@@ -21,6 +21,7 @@ mod launch;
 mod page;
 mod persist;
 mod pty;
+mod qr;
 mod risk;
 mod routes;
 mod sys;

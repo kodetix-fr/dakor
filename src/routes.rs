@@ -103,8 +103,9 @@ fn lan(app: &Arc<App>, s: &TcpStream, body: &Json) -> io::Result<()> {
         Ok(at) => at,
         Err(e) => return error(s, 409, &e),
     };
-    let link = app.lock().auth.link(sys::now_ms())?;
-    http::json(s, 200, &obj([("at", at.to_string().into()), ("link", format!("http://{at}/?login={link}").into())]))
+    let link = format!("http://{at}/?login={}", app.lock().auth.link(sys::now_ms())?);
+    let qr = crate::qr::path(link.as_bytes());
+    http::json(s, 200, &obj([("at", at.to_string().into()), ("link", link.into()), ("qr", qr.into())]))
 }
 
 /// What the hook secret opens: a hook event, the companion mod's sync, `dakor open`.

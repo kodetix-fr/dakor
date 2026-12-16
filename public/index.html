@@ -13,7 +13,7 @@
 :root, [data-skin=glass] {
   color-scheme: light; --font: 'Geist', system-ui, sans-serif; --mono: 'Geist Mono', ui-monospace, monospace; --fs: 15px; --focus: #4F55D6;
   --display: var(--font); --tape-font: var(--font);
-  --lvl-g: #059669; --lvl-y: #D9A400; --lvl-o: #E07B00; --lvl-r: #DC2626; --scrim: rgba(20, 24, 38, .35);
+  --lvl-g: #059669; --lvl-y: #D9A400; --lvl-o: #E07B00; --lvl-r: #DC2626; --scrim: rgba(20, 24, 38, .35); --qr-ink: #000000; --qr-paper: #FFFFFF;
   --ink: #141826; --edge: rgba(20, 24, 38, .10); --sel-edge: #4F55D6; --paper: #F8F9FC; --page: #EEF1F7; --muted: #566076; --text2: #2A3042; --line: rgba(20, 24, 38, .09); --line2: rgba(20, 24, 38, .28);
   --soft: #E6EAF2; --sel: #E8EAFD; --panel: #F3F5FA; --verified: #EAF0FD; --settled: #EDEFF4; --blueBg: #E3EAFC; --screen: #0B0E16; --screenHead: #151A26; --screenInk: #E6E9F2;
   --green: #047857; --okBg: #DDF3EA; --okInk: #035E44; --badBg: #FCE4E5; --danger: #B4232A; --ctxBg: #FCEBD9; --ctxInk: #8A4300;
@@ -416,6 +416,8 @@ th, td { padding: 6px 8px; text-align: left; border-bottom: 1px solid var(--line
 .cardzone.compact .card > :not(.top-row, .claim, .lead, .steps, fieldset, .actions, .answer, .denyform), .cardzone.compact .option, .cardzone.compact .card h3 { display: none }
 .cardzone.compact .claim p, .cardzone.compact .lead, .cardzone.compact legend { margin: 0; font-size: 15px }
 .cardzone.compact .card { padding: 8px 12px; gap: 8px }
+/* The phone's QR code: black on white whatever the theme, the way readers expect it. */
+.qr { display: block; width: 220px; height: 220px; fill: var(--qr-ink); background: var(--qr-paper) }
 /* A tablet: the inspector becomes the Details tab. */
 @media (max-width: 1280px) { .waits { display: none } }
 @media (max-width: 1500px) { .count .clabel, .search span { display: none } }
@@ -558,7 +560,7 @@ const I18N = {
     'skin.glass': 'Light', 'skin.glass-dark': 'Dark', 'look.auto': 'As the system', 'theme.switch': 'Light or dark',
     skin: 'Look', lang: 'Language', notify: 'Turn on notifications', 'notify.on': 'Notifications are on',
     browsers: 'Signed-in browsers', 'browser.this': 'this browser', 'browser.seen': 'last used {date}', 'sign.out': 'Sign out', 'sign.out.others': 'Sign out the others', 'signed.out': 'This browser is not signed in to Dakor any more.', 'signed.out.how': 'Run this command in a terminal: the page opens here, signed in.',
-    lan: 'Local network', 'lan.note': 'Opens Dakor to a phone on this network, to follow and answer the sessions away from the desk. At home only: nothing is encrypted, and a signed-in phone controls this computer. Closed at every restart of Dakor.', 'lan.at': 'Open at {at}', 'lan.on': 'Open to the local network', 'lan.phone': 'New link for a phone', 'lan.off': 'Close', 'lan.link': 'Open this link on the phone, once, within 5 minutes:', 'lan.pill': 'Network open',
+    lan: 'Local network', 'lan.note': 'Opens Dakor to a phone on this network, to follow and answer the sessions away from the desk. At home only: nothing is encrypted, and a signed-in phone controls this computer. Closed at every restart of Dakor.', 'lan.at': 'Open at {at}', 'lan.on': 'Open to the local network', 'lan.phone': 'New link for a phone', 'lan.off': 'Close', 'lan.link': 'Scan this code with the phone, or open the link on it, once, within 5 minutes:', 'lan.qr': 'QR code of the link for the phone', 'lan.pill': 'Network open',
     'group.none': 'No group', 'group.new': 'New group', 'group.name': 'Group name', 'group.create': 'Create', 'group.delete': 'Delete the group', 'group.move': 'Put in a group', 'group.empty': 'Nothing here yet: put a session in it from its header.', 'groups.none': 'No group yet.', stopped: 'Stopped', 'forget.title': 'Delete from Dakor (its transcript stays)', forgot: 'Deleted from Dakor · {name}', 'mem.total': 'Memory of every session', 'mem.group': 'Memory of the group', 'unit.mb': 'MB', 'unit.kb': 'KB', 'unit.gb': 'GB', 'close.asleep': 'Close the asleep sessions ({n})', 'stop.frees': 'Quitting frees about {mem}.', 'n.waiting': 'Requests waiting: {n}', 'next.go': 'Next: {name}', 'n.stopped': '{n} stopped',
     'attach.failed': 'The file was not added: {error}', 'term.ended': 'The session ended.', 'term.paste.denied': 'The browser did not give the clipboard: allow it for this page, or paste with Ctrl+V.', server: 'dakor', 'restart.go': 'Restart Dakor', 'restart.note': 'A restart waits until the sessions running in Dakor are idle, then reopens them. Stopping Dakor ends them; they reopen at its next start.', 'restart.waiting': 'Restart once {n} session(s) are idle', 'restart.force': 'Now', 'restart.cancel': 'Cancel', 'quit.go': 'Stop Dakor', 'quit.sure': 'Click again: its sessions end', 'queue.width': 'Width of the queue: drag it, or use the arrow keys; double-click for 420 px', failed: 'Stopped on an error', 'turn.done': 'Done in {d} · {n} actions', 'turn.live': 'Working for {d}', 'turn.show': 'What it did', 'turn.hide': 'Hide the detail', 'turn.files': '{n} files changed', 'turn.tests.ok': 'tests pass', 'turn.tests.ko': 'tests fail', 'turn.commits': '{n} commit(s)', 'turn.failed': '{n} failed', resumed: 'Resumed after its context was compacted', you: 'You',
     'do.read': 'Read', 'do.edit': 'Edited', 'do.write': 'Wrote', 'do.run': 'Ran', 'do.search': 'Searched', 'do.web': 'Looked up', 'do.agent': 'Handed to an agent:', 'do.workflow': 'Ran the workflow', 'do.skill': 'Used the skill', 'do.plan': 'Updated the plan', 'do.ask': 'Asked you:', 'do.artifact': 'Published the artifact', 'do.artifact.read': 'Read an artifact', 'do.tool': 'Used', 'do.more': 'and {n} more', 'do.version': 'version {n}',
@@ -646,7 +648,7 @@ const I18N = {
     'skin.glass': 'Clair', 'skin.glass-dark': 'Sombre', 'look.auto': 'Comme le système', 'theme.switch': 'Clair ou sombre',
     skin: 'Apparence', lang: 'Langue', notify: 'Activer les notifications', 'notify.on': 'Notifications activées',
     browsers: 'Navigateurs connectés', 'browser.this': 'ce navigateur', 'browser.seen': 'utilisé le {date}', 'sign.out': 'Déconnecter', 'sign.out.others': 'Déconnecter les autres', 'signed.out': "Ce navigateur n'est plus connecté à dakor.", 'signed.out.how': "Lancez cette commande dans un terminal : la page s'ouvre ici, connectée.",
-    lan: 'Réseau local', 'lan.note': "Ouvre Dakor à un téléphone de ce réseau, pour suivre les sessions et leur répondre loin du bureau. Chez toi seulement : rien n'est chiffré, et un téléphone connecté pilote cet ordinateur. Fermé à chaque redémarrage de Dakor.", 'lan.at': 'Ouvert sur {at}', 'lan.on': 'Ouvrir au réseau local', 'lan.phone': 'Nouveau lien pour un téléphone', 'lan.off': 'Fermer', 'lan.link': 'Ouvre ce lien sur le téléphone, une fois, dans les 5 minutes :', 'lan.pill': 'Réseau ouvert',
+    lan: 'Réseau local', 'lan.note': "Ouvre Dakor à un téléphone de ce réseau, pour suivre les sessions et leur répondre loin du bureau. Chez toi seulement : rien n'est chiffré, et un téléphone connecté pilote cet ordinateur. Fermé à chaque redémarrage de Dakor.", 'lan.at': 'Ouvert sur {at}', 'lan.on': 'Ouvrir au réseau local', 'lan.phone': 'Nouveau lien pour un téléphone', 'lan.off': 'Fermer', 'lan.link': 'Scanne ce code avec le téléphone, ou ouvre ce lien dessus, une fois, dans les 5 minutes :', 'lan.qr': 'QR code du lien pour le téléphone', 'lan.pill': 'Réseau ouvert',
     'group.none': 'Sans groupe', 'group.new': 'Nouveau groupe', 'group.name': 'Nom du groupe', 'group.create': 'Créer', 'group.delete': 'Supprimer le groupe', 'group.move': 'Ranger dans un groupe', 'group.empty': 'Rien ici pour l\'instant : range une session depuis son en-tête.', 'groups.none': 'Aucun groupe pour l\'instant.', stopped: 'Arrêtées', 'forget.title': 'Supprimer de Dakor (son transcript reste)', forgot: 'Supprimée de Dakor · {name}', 'mem.total': 'Mémoire de toutes les sessions', 'mem.group': 'Mémoire du groupe', 'unit.mb': 'Mo', 'unit.kb': 'Ko', 'unit.gb': 'Go', 'close.asleep': 'Fermer les sessions endormies ({n})', 'stop.frees': 'Quitter libère environ {mem}.', 'n.waiting': 'Demandes en attente : {n}', 'next.go': 'Suivante : {name}', 'n.stopped': '{n} arrêtées',
     'attach.failed': "Le fichier n'a pas été ajouté : {error}", 'term.ended': 'La session est terminée.', 'term.paste.denied': "Le navigateur n'a pas donné le presse-papiers : autorisez-le pour cette page, ou collez avec Ctrl+V.", server: 'dakor', 'restart.go': 'Redémarrer Dakor', 'restart.note': 'Un redémarrage attend que les sessions qui tournent dans Dakor soient au repos, puis les rouvre. Arrêter Dakor les termine ; elles se rouvrent à son prochain démarrage.', 'restart.waiting': 'Redémarrage quand {n} session(s) seront au repos', 'restart.force': 'Maintenant', 'restart.cancel': 'Annuler', 'quit.go': 'Arrêter Dakor', 'quit.sure': 'Clique encore : ses sessions se terminent', 'queue.width': 'Largeur de la file : tire-la, ou utilise les flèches ; double-clic pour 420 px', failed: 'Arrêtée sur une erreur', 'turn.done': 'Terminé en {d} · {n} actions', 'turn.live': 'En cours depuis {d}', 'turn.show': "Ce qu'il a fait", 'turn.hide': 'Masquer le détail', 'turn.files': '{n} fichiers modifiés', 'turn.tests.ok': 'tests verts', 'turn.tests.ko': 'tests en échec', 'turn.commits': '{n} commit(s)', 'turn.failed': '{n} en échec', resumed: 'Reprise après compactage du contexte', you: 'Toi',
     'do.read': 'Lu', 'do.edit': 'Modifié', 'do.write': 'Écrit', 'do.run': 'Lancé', 'do.search': 'Cherché', 'do.web': 'Consulté', 'do.agent': 'Confié à un agent :', 'do.workflow': 'Lancé le workflow', 'do.skill': 'Utilisé la compétence', 'do.plan': 'Mis à jour le plan', 'do.ask': "T'a demandé :", 'do.artifact': "Publié l'artefact", 'do.artifact.read': 'Consulté un artefact', 'do.tool': 'Utilisé', 'do.more': 'et {n} autres', 'do.version': 'version {n}',
@@ -2482,13 +2484,20 @@ function lanSection() {
       const res = await fetch('/api/lan', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ on: true }) })
       const out = await res.json().catch(() => ({}))
       if (!res.ok) return toast(problem(out, res), 'alert')
-      draw(out.at, out.link)
+      draw(out.at, out.link, out.qr)
     } catch (e) { toast(String(e.message || e), 'alert') }
   }
   const shut = async () => { if (await send('/api/lan', { on: false })) draw(null) }
-  const draw = (at, link) => fill(box, h('h3', {}, t('lan')), h('p', { class: 'meta m0' }, t('lan.note')),
+  // The link as a QR code for the phone's camera: dark on light in both themes, as readers expect.
+  const code = (d) => {
+    const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
+    s.setAttribute('viewBox', '-4 -4 41 41'); s.setAttribute('class', 'qr'); s.setAttribute('role', 'img'); s.setAttribute('aria-label', t('lan.qr')); s.setAttribute('shape-rendering', 'crispEdges')
+    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path'); path.setAttribute('d', d); s.append(path)
+    return s
+  }
+  const draw = (at, link, qr) => fill(box, h('h3', {}, t('lan')), h('p', { class: 'meta m0' }, t('lan.note')),
     at ? h('p', { class: 'm0' }, h('b', {}, t('lan.at', { at }))) : null,
-    link ? [h('p', { class: 'meta m0' }, t('lan.link')), copyField(link, t('lan.link'))] : null,
+    link ? [h('p', { class: 'meta m0' }, t('lan.link')), qr ? code(qr) : null, copyField(link, t('lan.link'))] : null,
     h('div', { class: 'row' },
       btn(at ? 'sm' : 'sm primary', at ? t('lan.phone') : t('lan.on'), 'send', open, { text: at ? t('lan.phone') : t('lan.on') }),
       at ? btn('sm danger', t('lan.off'), 'x', shut, { text: t('lan.off') }) : null))
