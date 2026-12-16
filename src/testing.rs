@@ -43,7 +43,7 @@ pub fn cookie_of(answer: &str) -> String {
 /// The cookie header of a browser signed in through a login link.
 pub fn signed_in(app: &Arc<App>) -> String {
     let link = app.lock().auth.link(sys::now_ms()).unwrap();
-    format!("Cookie: dakor-1={}", cookie_of(&call(app, "GET", &format!("/?login={link}"), &[])))
+    format!("Cookie: dakor-1={}", cookie_of(&call(app, "POST", &format!("/?login={link}"), &["Origin: http://127.0.0.1:1"])))
 }
 
 /// Dakor on a port of its own, as `serve` runs it: each connection in its own thread.

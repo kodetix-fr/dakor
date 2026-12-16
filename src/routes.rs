@@ -45,6 +45,17 @@ pub fn route(app: &Arc<App>, s: &TcpStream, req: &http::Request) -> io::Result<(
     if get && path == "/" {
         return page(app, s, req);
     }
+    // A login link is spent by the button of its page, never by opening it: a phone's QR reader or a
+    // link preview opens it first, and a GET that signed in would leave nothing for the browser.
+    if post
+        && path == "/"
+        && let Some(link) = req.param("login")
+    {
+        if req.header("origin") != Some(format!("http://{host}").as_str()) {
+            return http::respond(s, 403, &[], b"");
+        }
+        return sign_in(app, s, req, link);
+    }
 
     let Some(me) = app.browser(req) else { return http::respond(s, 401, &[], b"") };
     if remote {
@@ -137,7 +148,7 @@ fn signed_out(s: &TcpStream) -> io::Result<()> {
 /// The page, for a browser that is signed in; with a login link, the browser is signed in first.
 fn page(app: &App, s: &TcpStream, req: &http::Request) -> io::Result<()> {
     if let Some(link) = req.param("login") {
-        return sign_in(app, s, req, link);
+        return sign_in_page(s, link);
     }
     if app.browser(req).is_none() {
         return signed_out(s);
@@ -146,6 +157,20 @@ fn page(app: &App, s: &TcpStream, req: &http::Request) -> io::Result<()> {
     let page = fs::read_to_string(Path::new(REPO).join("public").join("index.html")).unwrap_or_else(|_| PAGE.to_string()).replace(NONCE, &nonce);
     let policy = csp(&nonce);
     http::respond(s, 200, &[("content-type", "text/html; charset=utf-8"), ("cache-control", "no-store"), ("content-security-policy", &policy)], page.as_bytes())
+}
+
+/// What a login link opens: one button, which spends it. Only a link's own characters go in the page.
+fn sign_in_page(s: &TcpStream, link: &str) -> io::Result<()> {
+    if link.is_empty() || !link.bytes().all(|b| b.is_ascii_hexdigit()) {
+        return signed_out(s);
+    }
+    let nonce = sys::random_hex(16)?;
+    let page = format!(
+        "<!DOCTYPE html><html><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Dakor</title>\
+         <style nonce=\"{nonce}\">body{{margin:0;min-height:100vh;display:grid;place-items:center;font:18px system-ui,sans-serif}}button{{font:inherit;padding:16px 28px}}</style></head>\
+         <body><form method=\"post\" action=\"/?login={link}\"><button type=\"submit\">Connecter ce navigateur à Dakor<br>Sign this browser in to Dakor</button></form></body></html>"
+    );
+    http::respond(s, 200, &[("content-type", "text/html; charset=utf-8"), ("cache-control", "no-store"), ("content-security-policy", &csp(&nonce))], page.as_bytes())
 }
 
 /// A login link, good once: the browser gets its session cookie and is sent to the page.
@@ -853,10 +878,15 @@ mod tests {
     fn a_login_link_signs_one_browser_in_once() {
         let app = test_app();
         let link = app.lock().auth.link(sys::now_ms()).unwrap();
-        let first = call(&app, "GET", &format!("/?login={link}"), &["User-Agent: Firefox/140"]);
-        assert!(first.starts_with("HTTP/1.1 303"), "{first}");
+        let shown = call(&app, "GET", &format!("/?login={link}"), &[]);
+        assert!(shown.starts_with("HTTP/1.1 200") && shown.contains(&format!("action=\"/?login={link}\"")), "a button: {shown}");
+        assert!(call(&app, "GET", "/?login=\"><script>", &[]).starts_with("HTTP/1.1 401"), "only a link's characters go in the page");
+        let origin = "Origin: http://127.0.0.1:1";
+        assert!(call(&app, "POST", &format!("/?login={link}"), &[]).starts_with("HTTP/1.1 403"), "the button of our page only");
+        let first = call(&app, "POST", &format!("/?login={link}"), &["User-Agent: Firefox/140", origin]);
+        assert!(first.starts_with("HTTP/1.1 303"), "opening the link spent nothing, the button does: {first}");
         assert!(first.contains("HttpOnly; SameSite=Strict"));
-        assert!(call(&app, "GET", &format!("/?login={link}"), &[]).starts_with("HTTP/1.1 401"), "a link works once");
+        assert!(call(&app, "POST", &format!("/?login={link}"), &[origin]).starts_with("HTTP/1.1 401"), "a link works once");
         let cookie = format!("Cookie: dakor-1={}", cookie_of(&first));
         let other_port = format!("Cookie: dakor-2={}", cookie_of(&first));
         assert!(call(&app, "GET", "/", &[&other_port]).starts_with("HTTP/1.1 401"), "another port's cookie is not ours");

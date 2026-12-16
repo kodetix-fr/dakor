@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **A login link waits for its button**: opening it shows one button, which signs the browser in. A phone's
+  QR reader or a link preview that opened it first no longer spends it, which left the phone signed out.
 - **A phone at home**: the Settings can open Dakor to the local network, to follow and answer the
   sessions from a phone on the same network; the phone signs in by scanning the QR code the page
   shows, or through its link. Closed

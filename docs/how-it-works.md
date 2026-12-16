@@ -204,7 +204,8 @@ agents it supervises.
   on the VPN's network instead.
 - **Two secrets**. The hook secret (`~/.dakor/token`) opens `/hook/*`, `/mod/sync` and `/open` only;
   every connected session can read it, and it lets them report events, nothing more. A browser signs in
-  through a single-use link (5 minutes, kept in memory only) and gets a session of its own, an
+  through a single-use link (5 minutes, kept in memory only), spent by the one button of the
+  page it opens and not by opening it (a QR reader or a link preview opens it first) and gets a session of its own, an
   `HttpOnly; SameSite=Strict` cookie stored as a SHA-256 in `browsers.json`, ended after 30 days unused.
   The cookie is named after the port (`dakor-47800`): browsers share cookies between the ports of a
   host, and two instances would otherwise sign each other's browser out.
