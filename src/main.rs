@@ -37,11 +37,11 @@ use json::{Json, obj};
 use launch::{RESTARTED, launch, reopen_terms, restart_when_idle};
 use persist::{JOURNAL_MAX, append, rotate, save, token};
 use routes::{StopAsked, prompts, route};
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 use std::io::{self, Write};
-use std::net::{TcpListener, TcpStream};
+use std::net::{SocketAddr, TcpListener, TcpStream};
 use std::path::PathBuf;
-use std::sync::{Arc, Mutex, MutexGuard, mpsc};
+use std::sync::{Arc, Condvar, Mutex, MutexGuard, mpsc};
 
 // The page's checks read the error keys from the crate's root.
 #[cfg(test)]
@@ -58,38 +58,11 @@ const REPO: &str = env!("CARGO_MANIFEST_DIR");
 const NONCE: &str = "__NONCE__";
 
 // The page's fonts and their licences, in the binary for a copy run without the repository.
-const FONTS: [(&str, &[u8]); 31] = [
-    ("archivo-800.woff2", include_bytes!("../public/fonts/archivo-800.woff2")),
-    ("archivo-OFL.txt", include_bytes!("../public/fonts/archivo-OFL.txt")),
-    ("archivoblack-400.woff2", include_bytes!("../public/fonts/archivoblack-400.woff2")),
-    ("archivoblack-OFL.txt", include_bytes!("../public/fonts/archivoblack-OFL.txt")),
-    ("atkinsonhyperlegiblemono-400-800.woff2", include_bytes!("../public/fonts/atkinsonhyperlegiblemono-400-800.woff2")),
-    ("atkinsonhyperlegiblemono-OFL.txt", include_bytes!("../public/fonts/atkinsonhyperlegiblemono-OFL.txt")),
-    ("atkinsonhyperlegiblenext-400-800.woff2", include_bytes!("../public/fonts/atkinsonhyperlegiblenext-400-800.woff2")),
-    ("atkinsonhyperlegiblenext-OFL.txt", include_bytes!("../public/fonts/atkinsonhyperlegiblenext-OFL.txt")),
-    ("delagothicone-400.woff2", include_bytes!("../public/fonts/delagothicone-400.woff2")),
-    ("delagothicone-OFL.txt", include_bytes!("../public/fonts/delagothicone-OFL.txt")),
-    ("dmserifdisplay-400.woff2", include_bytes!("../public/fonts/dmserifdisplay-400.woff2")),
-    ("dmserifdisplay-OFL.txt", include_bytes!("../public/fonts/dmserifdisplay-OFL.txt")),
-    ("fraunces-600-800.woff2", include_bytes!("../public/fonts/fraunces-600-800.woff2")),
-    ("fraunces-OFL.txt", include_bytes!("../public/fonts/fraunces-OFL.txt")),
-    ("fredoka-600.woff2", include_bytes!("../public/fonts/fredoka-600.woff2")),
-    ("fredoka-OFL.txt", include_bytes!("../public/fonts/fredoka-OFL.txt")),
+const FONTS: [(&str, &[u8]); 4] = [
     ("geist-400-700.woff2", include_bytes!("../public/fonts/geist-400-700.woff2")),
     ("geist-OFL.txt", include_bytes!("../public/fonts/geist-OFL.txt")),
     ("geistmono-400-700.woff2", include_bytes!("../public/fonts/geistmono-400-700.woff2")),
     ("geistmono-OFL.txt", include_bytes!("../public/fonts/geistmono-OFL.txt")),
-    ("ibmplexmono-400.woff2", include_bytes!("../public/fonts/ibmplexmono-400.woff2")),
-    ("ibmplexmono-700.woff2", include_bytes!("../public/fonts/ibmplexmono-700.woff2")),
-    ("ibmplexmono-OFL.txt", include_bytes!("../public/fonts/ibmplexmono-OFL.txt")),
-    ("ibmplexsans-400-700.woff2", include_bytes!("../public/fonts/ibmplexsans-400-700.woff2")),
-    ("ibmplexsans-OFL.txt", include_bytes!("../public/fonts/ibmplexsans-OFL.txt")),
-    ("silkscreen-400.woff2", include_bytes!("../public/fonts/silkscreen-400.woff2")),
-    ("silkscreen-OFL.txt", include_bytes!("../public/fonts/silkscreen-OFL.txt")),
-    ("spacegrotesk-700.woff2", include_bytes!("../public/fonts/spacegrotesk-700.woff2")),
-    ("spacegrotesk-OFL.txt", include_bytes!("../public/fonts/spacegrotesk-OFL.txt")),
-    ("vt323-400.woff2", include_bytes!("../public/fonts/vt323-400.woff2")),
-    ("vt323-OFL.txt", include_bytes!("../public/fonts/vt323-OFL.txt")),
 ];
 
 fn csp(nonce: &str) -> String {
@@ -105,6 +78,8 @@ struct App {
     /// Claude Code's transcripts, one folder per project (`~/.claude/projects`).
     projects: PathBuf,
     state: Mutex<State>,
+    /// Wakes the `claude agents` loop before its time: a hook came, a page shows again.
+    woken: Condvar,
     /// The sessions running in Dakor's own terminals.
     terms: Arc<terms::Terms>,
 }
@@ -120,6 +95,10 @@ struct State {
     held: HashMap<String, mpsc::Sender<Json>>,
     /// The open pages (server-sent events), each with its browser.
     clients: Vec<(String, http::Feed)>,
+    /// The browsers whose page says its tab is hidden: they still get every snapshot, but the poll
+    /// slows down as if no page were open.
+    /// ponytail: by browser, not by tab; two tabs of one browser count as the last one that spoke.
+    hidden: HashSet<String>,
     /// The snapshot as last sent to the pages: the same one is not sent twice.
     last: String,
     /// Session -> the stop the page asked of it.
@@ -153,13 +132,18 @@ struct State {
     first_groups: HashMap<String, FirstGroup>,
     /// When `environments.json` was last read.
     environments_at: Option<std::time::SystemTime>,
+    /// Where Dakor also listens for the local network, when the page turned it on; never kept across a restart.
+    lan: Option<SocketAddr>,
+    /// The browsers that came in through it: their pages and terminals end when it is turned off.
+    lan_browsers: HashSet<String>,
 }
 
-/// When `claude agents` last answered and when it last failed, in ms.
+/// When `claude agents` last answered and when it last failed, in ms; whether it is to run now.
 #[derive(Clone, Copy, Default)]
 struct Poll {
     good: u64,
     failed: u64,
+    wake: bool,
 }
 
 /// A restart asked from the page: since when, and whether it waits for Dakor's sessions to be idle.
@@ -190,8 +174,9 @@ impl State {
         snap.set("claude", claude.unwrap_or(Json::Null));
         // The last good reading only matters once readings fail: sent every time, it would make every
         // snapshot new and every page redraw.
-        let Poll { good, failed } = self.poll;
+        let Poll { good, failed, .. } = self.poll;
         snap.set("poll", if failed > good { obj([("at", good.into()), ("failedAt", failed.into())]) } else { Json::empty() });
+        snap.set("lan", self.lan.map(|a| a.to_string()).into());
         snap.set("version", obj([("version", env!("CARGO_PKG_VERSION").into()), ("commit", env!("DAKOR_COMMIT").into()), ("started", self.started.into())]));
         snap
     }
@@ -214,6 +199,11 @@ impl State {
         }
         self.pinged = now;
         self.clients.retain(|(_, c)| c.send(b": ping\n\n"));
+    }
+
+    /// Whether a page shows: open, and its tab not hidden.
+    fn shown(&self) -> bool {
+        self.clients.iter().any(|(me, _)| !self.hidden.contains(me))
     }
 
     /// Whether Claude Code's version, when known, is outside the validated range: nothing is allowed then.
@@ -251,6 +241,12 @@ fn held_line(lang: &str, held: usize) -> String {
 impl App {
     fn lock(&self) -> MutexGuard<'_, State> {
         sys::lock(&self.state)
+    }
+
+    /// `claude agents` read now rather than at its next turn. Not under the lock.
+    fn wake(&self) {
+        self.lock().poll.wake = true;
+        self.woken.notify_all();
     }
 
     /// Changes the state under its lock, then tells the pages.
@@ -364,7 +360,7 @@ fn main() {
     let port = std::env::var("DAKOR_PORT").ok().and_then(|p| p.parse().ok()).unwrap_or(47800);
     let home = std::env::var_os("DAKOR_HOME").map_or_else(|| sys::home().join(".dakor"), PathBuf::from);
     let token = token(&home).unwrap_or_else(|e| fail(&e));
-    let app = App { port, token, home, projects: claude::projects(), state: Mutex::default(), terms: Arc::default() };
+    let app = App { port, token, home, projects: claude::projects(), state: Mutex::default(), woken: Condvar::new(), terms: Arc::default() };
     match args.first().map(String::as_str) {
         // In place: what the windowless Dakor runs, and a way to watch it while working on it.
         Some("--foreground") => serve(Arc::new(app)),
@@ -473,7 +469,21 @@ fn serve(app: Arc<App>) {
         thread::sleep(Duration::from_secs(3));
         claude::approvals(&warm.projects);
     });
+    answer(&app, &listener, None);
+}
+
+/// Each connection of `listener` in its own thread. With `lan`, the local network's listener: it stops
+/// once the page turned it off, and takes nobody from outside the network.
+fn answer(app: &Arc<App>, listener: &TcpListener, lan: Option<SocketAddr>) {
     for stream in listener.incoming().flatten() {
+        if let Some(at) = lan {
+            if app.lock().lan != Some(at) {
+                return;
+            }
+            if !stream.peer_addr().is_ok_and(|p| sys::neighbour(at.ip(), p.ip())) {
+                continue;
+            }
+        }
         let app = app.clone();
         thread::spawn(move || {
             let _ = stream.set_read_timeout(Some(Duration::from_secs(30)));
@@ -485,6 +495,42 @@ fn serve(app: Arc<App>) {
                 }
             }
         });
+    }
+}
+
+impl App {
+    /// Listens on the local network too, at the address this computer has there; again, the same address.
+    fn lan_on(self: &Arc<Self>) -> Result<SocketAddr, PageError> {
+        if let Some(at) = self.lock().lan {
+            return Ok(at);
+        }
+        let ip = sys::local_ip().ok_or(PageError::NoLan)?;
+        let listener = TcpListener::bind((ip, self.port))?;
+        let at = listener.local_addr()?;
+        self.update(|st| st.lan = Some(at));
+        let app = self.clone();
+        thread::spawn(move || answer(&app, &listener, Some(at)));
+        Ok(at)
+    }
+
+    /// Back to this computer alone: the listener ends, and so do the pages and terminals it served.
+    fn lan_off(&self) {
+        let (at, gone) = self.update(|st| {
+            let gone = std::mem::take(&mut st.lan_browsers);
+            st.clients.retain(|(who, c)| {
+                let keep = !gone.contains(who);
+                if !keep {
+                    c.close();
+                }
+                keep
+            });
+            (st.lan.take(), gone)
+        });
+        self.terms.forget_pages(|b| gone.contains(b));
+        // The listener waits in accept: a connection wakes it, and it sees it is off.
+        if let Some(at) = at {
+            let _ = TcpStream::connect_timeout(&at, Duration::from_secs(1));
+        }
     }
 }
 

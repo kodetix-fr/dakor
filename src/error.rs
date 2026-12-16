@@ -41,6 +41,7 @@ pub enum PageError {
     /// With the question left without a valid answer.
     NoAnswer(String),
     CmdInstruction,
+    NoLan,
     /// With the program looked for.
     NotInPath(String),
     /// What the system refused (a file, a pipe, a process), in the system's words.
@@ -83,6 +84,7 @@ impl PageError {
             NotForDenial(action) => ("err.apply.denial", "{action} does not apply to an auto mode denial", Some(("action", action))),
             NoAnswer(question) => ("err.answer.invalid", "no valid answer for \"{question}\"", Some(("question", question))),
             CmdInstruction => ("err.cmd", "claude is a .cmd here: an instruction cannot hold \" % ! ^ & | < > or a line break.", None),
+            NoLan => ("err.lan", "This computer is on no private network (home or office): nothing to open.", None),
             NotInPath(program) => ("err.path", "{program} is not in PATH", Some(("program", program))),
             System(error) => ("err.system", "{error}", Some(("error", error))),
         }
@@ -157,6 +159,7 @@ fn each() -> Vec<PageError> {
         NotForDenial(with()),
         NoAnswer(with()),
         CmdInstruction,
+        NoLan,
         NotInPath(with()),
         System(with()),
     ];
@@ -164,7 +167,7 @@ fn each() -> Vec<PageError> {
     match all[0] {
         NoTerminal | Instruct | WhichSession | SessionRequired | NotStopped | Lang | StopNone | Gone | GroupName | NoGroup | Folder | Model | Mode | Resume => {}
         FirstInstruction | Action | File | Prompts | PromptsMax | PromptsItem | StartName | NoMode | ModeStuck | ModeAbsent | Unvalidated(_) | NoRule => {}
-        NotForPermission(_) | NotForQuestion(_) | NotForDenial(_) | NoAnswer(_) | CmdInstruction | NotInPath(_) | System(_) => {}
+        NotForPermission(_) | NotForQuestion(_) | NotForDenial(_) | NoAnswer(_) | CmdInstruction | NoLan | NotInPath(_) | System(_) => {}
     }
     all
 }

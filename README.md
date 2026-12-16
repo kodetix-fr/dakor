@@ -25,8 +25,8 @@ lets you answer from there.
 - **Fewer interruptions**: permission rules suggested from what you approved by hand. Dakor shows
   them; it never writes your settings.
 
-Claude Code only, local only, one binary with no dependencies, Linux, macOS and Windows. Twenty skins, English
-and French.
+Claude Code only, local only, one binary with no dependencies, Linux, macOS and Windows. A light theme and a dark
+one, English and French.
 
 ## Try it
 
@@ -91,7 +91,9 @@ A remote write that matches nothing is treated as production.
 
 An "Allow" button is a right to run code on your machine, so:
 
-- Dakor listens on `127.0.0.1` only and checks `Host` and `Origin`;
+- Dakor listens on `127.0.0.1` only and checks `Host` and `Origin`; at home, the Settings can open it to
+  a phone on the same network until you close it or Dakor restarts (not encrypted: never on a network you
+  do not trust);
 - the secret your sessions can read only lets them report events: the page needs a browser session,
   obtained through a single-use link, so a session cannot approve its own request;
 - the page runs only its own script, under a strict content security policy;
