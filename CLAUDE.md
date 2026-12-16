@@ -54,6 +54,7 @@ in the same commit. A detail too long for them goes in another page under `docs/
 | `src/risk.rs` | read / write / infrastructure write classification, environments, suggested rules |
 | `src/claude.rs` | the only reads of Claude Code itself: `claude agents`, transcripts, subagents, workflows |
 | `src/terminal.rs`, `src/pty.rs`, `src/terms.rs` | starting `claude`, pseudo-terminals, what each one draws |
+| `src/qr.rs` | the QR code of the phone's login link |
 | `src/install.rs` | adds or removes Dakor's hooks in the user's settings |
 | `src/tray.rs` | the icon in the notification area on Windows, and its menu |
 | `public/index.html`, `src/page.rs` | the page; its checks: colours, contrast, policy, pure helpers |

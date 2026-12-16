@@ -3,7 +3,8 @@
 ## Unreleased
 
 - **A phone at home**: the Settings can open Dakor to the local network, to follow and answer the
-  sessions from a phone on the same network; the phone signs in through a link the page shows. Closed
+  sessions from a phone on the same network; the phone signs in by scanning the QR code the page
+  shows, or through its link. Closed
   from the same place, or by any restart; a mark in the header says it is open. Not encrypted: at home
   only.
 - **A hidden tab rests**: while the page's tab is hidden it no longer reads the open session every 3 s

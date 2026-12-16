@@ -198,7 +198,7 @@ agents it supervises.
   the network with (the interface of the default route), only when it is a private one, and answers
   there under that address only, and only machines on the same /24. Neither the hook secret's routes nor
   the switch itself answer there. The phone signs in like any browser, through a single-use link the
-  page shows. It is never kept: a restart closes it, and closing it ends the pages and terminals that
+  page shows, also as a QR code (`src/qr.rs`: version 4, level L, drawn by the page from an SVG path). It is never kept: a restart closes it, and closing it ends the pages and terminals that
   came through it. The traffic is not encrypted (TLS would take a crate): anyone who can read the
   network can take the phone's cookie, hence at home only, and a full-tunnel VPN would put the listener
   on the VPN's network instead.
