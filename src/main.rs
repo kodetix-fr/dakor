@@ -499,14 +499,30 @@ fn answer(app: &Arc<App>, listener: &TcpListener, lan: Option<SocketAddr>) {
     }
 }
 
+/// Opening and closing the local network never overlap.
+static LAN_CHANGE: std::sync::Mutex<()> = std::sync::Mutex::new(());
+
 impl App {
     /// Listens on the local network too, at the address this computer has there; again, the same address.
     fn lan_on(self: &Arc<Self>) -> Result<SocketAddr, PageError> {
+        // One at a time: two requests (a double click) would both see it closed and both bind.
+        let _one = LAN_CHANGE.lock().unwrap_or_else(|e| e.into_inner());
         if let Some(at) = self.lock().lan {
             return Ok(at);
         }
         let ip = sys::local_ip().ok_or(PageError::NoLan)?;
-        let listener = TcpListener::bind((ip, self.port))?;
+        // Just closed: the listener it replaces lets go of the port a moment after its wake-up.
+        let mut bound = TcpListener::bind((ip, self.port));
+        for _ in 0..20 {
+            match &bound {
+                Err(e) if e.kind() == io::ErrorKind::AddrInUse => {
+                    thread::sleep(Duration::from_millis(50));
+                    bound = TcpListener::bind((ip, self.port));
+                }
+                _ => break,
+            }
+        }
+        let listener = bound?;
         let at = listener.local_addr()?;
         self.update(|st| st.lan = Some(at));
         let app = self.clone();
@@ -516,6 +532,7 @@ impl App {
 
     /// Back to this computer alone: the listener ends, and so do the pages and terminals it served.
     fn lan_off(&self) {
+        let _one = LAN_CHANGE.lock().unwrap_or_else(|e| e.into_inner());
         let (at, gone) = self.update(|st| {
             let gone = std::mem::take(&mut st.lan_browsers);
             st.clients.retain(|(who, c)| {

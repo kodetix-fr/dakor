@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- **Fixed**: opening the local network twice at once (a double click, or closing then opening again)
+  no longer fails with "only one use of each socket address" (os error 10048). The lists of the page
+  (group, model, mode) open in the theme's colours, not in light grey on the dark theme. The local
+  network's panel in the Settings follows the server: opened or closed from elsewhere, it shows it.
+- **Made for a phone**: the header and the session's head fit on one line each, a session opens on its
+  thread, larger to read, with the message field under it, under the terminal too. While typing, the
+  keyboard lifts the field and the header steps aside. A terminal shared with the computer takes back
+  its size on the screen in use.
 - **A login link waits for its button**: opening it shows one button, which signs the browser in. A phone's
   QR reader or a link preview that opened it first no longer spends it, which left the phone signed out.
 - **A phone at home**: the Settings can open Dakor to the local network, to follow and answer the
