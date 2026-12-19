@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
 <title>Dakor</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23141414'/%3E%3Ccircle cx='32' cy='32' r='21' fill='none' stroke='%23FFC21A' stroke-width='6'/%3E%3Cpath d='M22 33 L29 40 L43 24' fill='none' stroke='%23FFF' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style nonce="__NONCE__">
@@ -309,6 +309,7 @@ pre.rawcmd { margin: 0; padding: 10px 12px; font: 14px/1.5 var(--mono); color: v
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px }
 .field { min-height: 44px; padding: 8px 12px; color: var(--ink); background: var(--sunk); border: var(--bw) solid var(--edge); border-radius: var(--rs) }
 .field.grow { flex: 1 1 220px; min-width: 0 }
+select.field option { color: var(--ink); background: var(--panel) }
 textarea.field { width: 100%; resize: vertical }
 fieldset { margin: 0; padding: 0; border: 0; display: grid; gap: 8px }
 legend { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 18px; font-weight: 800 }
@@ -438,12 +439,27 @@ th, td { padding: 6px 8px; text-align: left; border-bottom: 1px solid var(--line
   .top { gap: 8px; padding: 8px 12px }
   .counts, .top .opt, .logo .lockup, .keys { display: none }
   .logo .mark, .back { display: inline-flex }
-  .gauge { flex: 1 1 140px; min-height: 36px }
-  .head { gap: 8px 10px; padding: 10px 12px }
-  .head h1 { font-size: 20px }
+  /* The header on one line: the quotas as figures, the network and a new task as their icons. */
+  .top { flex-wrap: nowrap }
+  .top kbd, .top .mem, .top .btn.danger, .gauge > .cells, .gauge .meta, .gauge .pill { display: none }
+  .top .plabel { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap }
+  .top .search, .top .btn.primary { flex: none; width: 44px; padding: 0; justify-content: center }
+  .top .gauge { flex: 0 1 auto; min-width: 0; gap: 0 4px }
+  /* The session's head on one line: back, its name and state, pause and stop. */
+  .head { flex-wrap: nowrap; gap: 8px; padding: 8px 10px }
+  .head .tile, .head .chip, .head .badge, .head > .gauge, .head > .spacer, .head .actions .btn:nth-child(2) { display: none }
+  .head .who, .head .title { flex: 1 1 auto; flex-wrap: nowrap; min-width: 0 }
+  .head h1 { min-width: 0; font-size: 17px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+  .head .stword, .head .actions { flex: none; flex-wrap: nowrap; white-space: nowrap }
   .metas { display: none }
-  .thread { padding: 14px 12px }
-  .composer { padding: 10px 12px 12px }
+  .tabs { padding: 4px 8px }
+  .tab kbd { display: none }
+  .thread { padding: 12px; font-size: 16px }
+  .composer { padding: 8px 10px 10px }
+  .composer > .meta { display: none }
+  .composer textarea { font-size: 16px }
+  /* Typing: the keyboard takes half the screen, the header and the session's head give up theirs. */
+  .app:has(.composer textarea:focus, .xterm-helper-textarea:focus) :is(.top, .head, .tabs) { display: none }
   .card { padding: 12px }
   .bubble { max-width: 90% }
   .field.grow { flex-basis: 100% }
@@ -1181,7 +1197,7 @@ function renderTop() {
     h('span', { class: 'spacer' }),
     restarting,
     stale,
-    snap.lan ? h('span', { class: 'pill dry', role: 'status', title: t('lan.at', { at: snap.lan }) }, icon('send', 14), ' ', t('lan.pill')) : null,
+    snap.lan ? h('span', { class: 'pill dry', role: 'status', title: t('lan.at', { at: snap.lan }) }, icon('send', 14), ' ', h('span', { class: 'plabel' }, t('lan.pill'))) : null,
     quota,
     total ? h('span', { class: 'meta mem', title: t('mem.total') }, icon('chip', 16), ' ', bytes(total)) : null,
     L.asleep.length ? btn('sm', t('close.asleep', { n: L.asleep.length }), 'moon', () => openStop(L.asleep, true), { 'data-focus': 'asleep', text: t('close.asleep.short', { n: L.asleep.length }), size: 15 }) : null,
@@ -1189,7 +1205,7 @@ function renderTop() {
     btn('icon opt', t('settings'), 'sliders', openSettings),
     btn('icon opt', t('journal'), 'journal', openJournal),
     btn('icon danger', t('stop.all'), 'stop', () => openStop(running(), true)),
-    btn('primary', t('new.task'), 'plus', () => openPalette(), { text: [t('new.task'), kbd('n')], size: 16 }))
+    btn('primary', t('new.task'), 'plus', () => openPalette(), { text: [h('span', { class: 'plabel' }, t('new.task')), kbd('n')], size: 16 }))
 }
 
 // The logo, a radar echo and the check of a cleared flight, in the theme's colours. Two forms, of which the
@@ -1390,7 +1406,7 @@ $('#side').after(queueGrip)
 // A session opens on what it needs from you; one with nothing to do opens on its thread.
 const hasAction = (id) => !!(requestOf(id) || answered.has(id) || (snap.settled ?? []).some((x) => x.session === id) || (snap.done ?? []).some((d) => d.session === id) || watchOf(sessionOf(id)) || sessionOf(id)?.status === 'waiting')
 function select(id) {
-  if (sel !== id) { sel = id; tab = termOf(id) ? 'terminal' : 'thread'; cardOpen = false; detail = null; detailOf = null; detailError = null }
+  if (sel !== id) { sel = id; tab = termOf(id) && !phone.matches ? 'terminal' : 'thread'; cardOpen = false; detail = null; detailOf = null; detailError = null }
   if (id && collapsed.delete(groupIdOf(sessionOr(id)))) store.set('collapsed', [...collapsed])
   if (id) show('pane')
   renderQueue(); renderPane(); loadDetail()
@@ -1481,8 +1497,9 @@ function renderPane() {
         tab === 'thread' || tab === 'terminal' ? h('div', { id: 'card', class: 'cardzone' }) : null,
         h('div', { id: 'view', role: 'tabpanel', 'aria-labelledby': `tab-${tab}`, class: tab === 'terminal' ? 'term' : tab === 'details' ? 'thread insp' : 'thread' }),
         // On a phone the card needs the room: the message field lives in the thread.
-        // A terminal of Dakor takes keys and files itself: no message field under it.
-        tab === 'settings' || tab === 'details' || (phone.matches && requestOf(sel)) || (tab === 'terminal' && termOf(sel)) ? null : composer(view)),
+        // A terminal of Dakor takes keys and files itself: no message field under it, but on a phone, where
+        // a field the keyboard lifts beats typing into the terminal.
+        tab === 'settings' || tab === 'details' || (phone.matches && requestOf(sel)) || (tab === 'terminal' && termOf(sel) && !phone.matches) ? null : composer(view)),
       narrow.matches || !inspOpen ? null : inspGrip,
       narrow.matches ? null : h('aside', { class: `inspector insp${inspOpen ? '' : ' shut'}`, id: 'inspector', 'aria-label': t('task') })))
   // Files pasted or dropped anywhere on the session wait above its message field; the terminal
@@ -2595,7 +2612,7 @@ events.onmessage = (e) => {
   // The requests on the board now: one that left never comes back under its id. "start" marks the first
   // snapshot, whose requests are not news.
   seen = new Set(snap.requests.map((r) => r.id).concat(['start']))
-  if (!sel) { sel = order(lists())[0] ?? null; tab = sel && termOf(sel) ? 'terminal' : 'thread' }
+  if (!sel) { sel = order(lists())[0] ?? null; tab = sel && termOf(sel) && !phone.matches ? 'terminal' : 'thread' }
   // A hidden tab keeps its state, its title and its notifications, and draws nothing until it shows.
   if (document.hidden) { renderTitle(); return }
   renderTop(); renderQueue()
@@ -2620,10 +2637,16 @@ events.onerror = async () => {
 // The server reads the sessions less often while no page shows; a Dakor that does not know the call
 // answers 404, and the page carries on.
 const sayVisible = () => post('/api/visible', { visible: !document.hidden })
+// One terminal, several screens (this computer, a phone): the one in use sets its size again, the last
+// one to have set it may have been narrower.
+const claimSize = () => liveTerm && post(`/api/term/${liveTerm.id}/resize`, { cols: liveTerm.term.cols, rows: liveTerm.term.rows })
 document.addEventListener('visibilitychange', () => {
   sayVisible()
-  if (!document.hidden) { render(); loadDetail(); overlayDraw?.() }
+  if (!document.hidden) { render(); loadDetail(); overlayDraw?.(); claimSize() }
 })
+addEventListener('focus', claimSize)
+// The keyboard came up and the page shrank: what was last said stays in sight above the field.
+addEventListener('resize', () => { if (phone.matches && document.activeElement?.id === 'composer') $('#view.thread')?.scrollTo({ top: 1e9 }) })
 sayVisible()
 render()
 phone.addEventListener('change', render)
