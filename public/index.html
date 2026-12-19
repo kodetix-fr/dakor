@@ -2493,6 +2493,7 @@ async function drawBrowsers() {
 }
 
 // The local network: this computer's Dakor opened to a phone on the same network, from this computer only.
+let lanSync = null
 function lanSection() {
   if (!['127.0.0.1', 'localhost'].includes(location.hostname)) return null
   const box = h('section', { class: 'menu', 'aria-label': t('lan') })
@@ -2512,13 +2513,17 @@ function lanSection() {
     const path = document.createElementNS('http://www.w3.org/2000/svg', 'path'); path.setAttribute('d', d); s.append(path)
     return s
   }
-  const draw = (at, link, qr) => fill(box, h('h3', {}, t('lan')), h('p', { class: 'meta m0' }, t('lan.note')),
+  let shown = null
+  const draw = (at, link, qr) => (shown = at ?? null, fill(box, h('h3', {}, t('lan')), h('p', { class: 'meta m0' }, t('lan.note')),
     at ? h('p', { class: 'm0' }, h('b', {}, t('lan.at', { at }))) : null,
     link ? [h('p', { class: 'meta m0' }, t('lan.link')), qr ? code(qr) : null, copyField(link, t('lan.link'))] : null,
     h('div', { class: 'row' },
       btn(at ? 'sm' : 'sm primary', at ? t('lan.phone') : t('lan.on'), 'send', open, { text: at ? t('lan.phone') : t('lan.on') }),
-      at ? btn('sm danger', t('lan.off'), 'x', shut, { text: t('lan.off') }) : null))
+      at ? btn('sm danger', t('lan.off'), 'x', shut, { text: t('lan.off') }) : null)))
   draw(snap.lan)
+  // Opened or closed from elsewhere (another browser, a double click): the panel follows the server. What
+  // it drew itself (the QR code of a link it just asked for) stays while the server agrees.
+  lanSync = () => { if (box.isConnected && (snap.lan ?? null) !== shown) draw(snap.lan) }
   return box
 }
 
@@ -2603,6 +2608,7 @@ events.onmessage = (e) => {
   const head = () => JSON.stringify([requestOf(sel) ?? null, sel ? named(sel) : null])
   const before = head()
   snap = JSON.parse(e.data)
+  lanSync?.()
   drawing()
   forgetAnswered()
   forgetGone()

@@ -4,7 +4,8 @@
 
 - **Fixed**: opening the local network twice at once (a double click, or closing then opening again)
   no longer fails with "only one use of each socket address" (os error 10048). The lists of the page
-  (group, model, mode) open in the theme's colours, not in light grey on the dark theme.
+  (group, model, mode) open in the theme's colours, not in light grey on the dark theme. The local
+  network's panel in the Settings follows the server: opened or closed from elsewhere, it shows it.
 - **Made for a phone**: the header and the session's head fit on one line each, a session opens on its
   thread, larger to read, with the message field under it, under the terminal too. While typing, the
   keyboard lifts the field and the header steps aside. A terminal shared with the computer takes back
