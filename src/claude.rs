@@ -133,8 +133,9 @@ fn cached<T>(cache: &'static Cache<T>, file: &Path, compute: impl FnOnce(u64, Op
     };
     let value = Arc::new(compute(size, previous));
     let mut map = sys::lock(map);
-    // ponytail: past 500 files, start over; each is read again once, when next asked for.
-    if map.len() > 500 {
+    // ponytail: past 5000 files, start over. The limit must stay well above what one session reads at
+    // each look (hundreds of subagents), or every look reads them all again.
+    if map.len() > 5000 {
         map.clear();
     }
     map.insert(file.to_path_buf(), (size, value.clone()));

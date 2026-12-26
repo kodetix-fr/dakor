@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- **Fixed**: the page froze, keys no longer reaching the terminal, on a session with hundreds of
+  subagents. Its detail was asked again at every update while the last answer was still coming, and
+  the server read all its transcripts again each time.
 - **Lighter page**: the ring that pulses on a session that waits fades as an opacity instead of
   animating a shadow, and the background gradients no longer repaint at every scroll or redraw. A tab
   left open with several sessions waiting kept a browser process busy on drawing alone.

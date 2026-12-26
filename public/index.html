@@ -767,7 +767,8 @@ let snap = { requests: [], sessions: [], done: [], settled: [], fleet: { groups:
 let seen = new Set() // ids of the requests of the snapshot before, with 'start' once one came
 let detail = null, detailOf = null // what /api/session last said, and of which session
 let detailError = null // why its last read failed, when it did
-let detailTimer = null, detailAsk = 0 // its next read, and the number of the latest one asked
+let detailTimer = null // its next read
+const reading = new Set() // the sessions whose detail is being read
 // The user's choices, kept in this browser.
 let lang = store.get('lang', null) ?? (navigator.language?.startsWith('fr') ? 'fr' : 'en')
 let look = store.get('skin', null) ?? 'auto' // a skin, or "auto"
@@ -1423,15 +1424,18 @@ function select(id) {
 const phone = matchMedia('(max-width: 760px)'), narrow = matchMedia('(max-width: 1100px)')
 const show = (screen) => { document.body.dataset.screen = screen }
 show('queue')
-// Read every 3 s while a session shows. Two reads can overlap (a selection made during one): only the
-// latest asked is kept, and only it asks for the next.
+// Read every 3 s while a session shows. One read at a time per session: a slow one asked again at every
+// snapshot would pile up and take all the connections the browser gives the page, the keys' included.
 async function loadDetail() {
   clearTimeout(detailTimer)
   // A hidden tab reads nothing: it reads again as soon as it shows.
   if (!sel || sel.startsWith('term:') || events.readyState === EventSource.CLOSED || document.hidden) return
-  const id = sel, ask = ++detailAsk
+  const id = sel
+  if (reading.has(id)) return
+  reading.add(id)
   const [d, err] = await get(`/api/session/${encodeURIComponent(id)}`)
-  if (ask !== detailAsk || sel !== id) return
+  reading.delete(id)
+  if (sel !== id) return
   const changed = err !== detailError || (!err && JSON.stringify(d) !== JSON.stringify(detail))
   // A read that failed leaves what the last good one showed, and the thread says it failed.
   if (!err) detail = d
