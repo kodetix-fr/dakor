@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- **Lighter page**: the ring that pulses on a session that waits fades as an opacity instead of
+  animating a shadow, and the background gradients no longer repaint at every scroll or redraw. A tab
+  left open with several sessions waiting kept a browser process busy on drawing alone.
 - **Fixed**: opening the local network twice at once (a double click, or closing then opening again)
   no longer fails with "only one use of each socket address" (os error 10048). The lists of the page
   (group, model, mode) open in the theme's colours, not in light grey on the dark theme. The local
