@@ -433,6 +433,18 @@ fn line_count(v: &Json) -> usize {
     v.str().map_or(0, |s| s.lines().count())
 }
 
+/// A subagent's description, and a workflow's journal: asked for with each detail, hundreds of files on a
+/// big session, so read again only once they changed.
+fn read_meta(file: &Path) -> Arc<Json> {
+    static CACHE: Cache<Json> = OnceLock::new();
+    cached(&CACHE, file, |_, _| crate::json::read_object(file)).unwrap_or_else(|| Arc::new(Json::Null))
+}
+
+fn read_journal(file: &Path) -> Arc<Vec<Json>> {
+    static CACHE: Cache<Vec<Json>> = OnceLock::new();
+    cached(&CACHE, file, |_, _| lines(file)).unwrap_or_default()
+}
+
 pub fn read_transcript(file: &Path) -> Arc<Transcript> {
     static CACHE: Cache<Transcript> = OnceLock::new();
     cached(&CACHE, file, |size, _| parsed(file, size)).unwrap_or_default()
@@ -449,18 +461,21 @@ fn parsed(file: &Path, size: u64) -> Transcript {
     // A transcript, how far it was read, the parser that read it.
     static READ: Mutex<Vec<(PathBuf, u64, Parser)>> = Mutex::new(Vec::new());
     let mut read = sys::lock(&READ);
-    let i = match read.iter().position(|(f, ..)| f == file) {
-        Some(i) => i,
+    // The last read goes to the back: past 64, the one left unread the longest goes, never the long transcript
+    // of a session that still writes among hundreds of subagents.
+    let entry = match read.iter().position(|(f, ..)| f == file) {
+        Some(i) => read.remove(i),
         None => {
-            // ponytail: the transcripts of a few sessions and their subagents; the oldest goes past 64.
+            // ponytail: the transcripts of a few sessions and their subagents.
             if read.len() >= 64 {
                 read.remove(0);
             }
-            read.push((file.to_path_buf(), 0, Parser::default()));
-            read.len() - 1
+            (file.to_path_buf(), 0, Parser::default())
         }
     };
-    let (_, offset, parser) = &mut read[i];
+    read.push(entry);
+    let last = read.len() - 1;
+    let (_, offset, parser) = &mut read[last];
     if size < *offset {
         (*offset, *parser) = (0, Parser::default());
     }
@@ -766,9 +781,10 @@ const RUNNING_MS: u64 = 10 * 60_000;
 
 /// `result`: None when the agent has not returned, Some(Json::Null) when it returned nothing.
 fn agent_of(dir: &Path, id: &str, label: Option<&str>, phase: Option<&str>, result: Option<&Json>) -> (Agent, Option<Arc<Transcript>>) {
-    let meta = crate::json::read_object(&dir.join(format!("agent-{id}.meta.json")));
+    let meta = read_meta(&dir.join(format!("agent-{id}.meta.json")));
     let file = dir.join(format!("agent-{id}.jsonl"));
-    let t = file.exists().then(|| read_transcript(&file));
+    // No transcript reads as an empty one, without asking the disk twice.
+    let t = Some(read_transcript(&file));
     let recent = t.as_ref().and_then(|t| t.end.as_deref()).and_then(sys::parse_iso).is_some_and(|end| sys::now_ms().saturating_sub(end) < RUNNING_MS);
     let agent = Agent {
         id: id.into(),
@@ -799,7 +815,7 @@ fn script_of(launch: Option<&Launch>) -> String {
 fn run_of(session_dir: &Path, run_id: &str, launch: Option<&Launch>, edits: &mut Vec<Edit>) -> Json {
     let record = crate::json::read_object(&session_dir.join("workflows").join(format!("{run_id}.json")));
     let dir = session_dir.join("subagents").join("workflows").join(run_id);
-    let journal = lines(&dir.join("journal.jsonl"));
+    let journal = read_journal(&dir.join("journal.jsonl"));
     let results: HashMap<&str, &Json> = journal.iter().filter(|e| e.get("type").str() == Some("result")).filter_map(|e| Some((e.get("agentId").str()?, e.get("result")))).collect();
     let agents: Vec<Agent> = journal
         .iter()
