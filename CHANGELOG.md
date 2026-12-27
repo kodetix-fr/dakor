@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Fixed**: a tab showing a busy terminal grew by tens of megabytes a minute, up to more than 10 GB after a
+  night, until the browser was unusable. The terminal is now drawn with WebGL.
 - **Fixed**: on a phone, closing the keyboard with Android's back button left the header and the tabs
   hidden, with no way back to the queue.
 - **Fixed**: the page froze, keys no longer reaching the terminal, on a session with hundreds of
