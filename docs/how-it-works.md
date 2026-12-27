@@ -25,7 +25,7 @@ run it; this page is for anyone who changes it or wants to know what an "Allow" 
   connection, so Claude Code behaves as usual.
 - **The companion mod** (`mod/`), a Claude Code plugin loaded in each session: usage figures, messages
   and slash commands typed on the page, interrupt and stop, a line under the prompt.
-- **xterm.js 5.5.0** with its fit addon, the only code not written for Dakor, frozen in
+- **xterm.js 5.5.0** with its fit and WebGL addons, the only code not written for Dakor, frozen in
   `public/vendor/xterm/` with its licence and SHA-256, checked by a test, loaded only when a Terminal tab
   opens.
 

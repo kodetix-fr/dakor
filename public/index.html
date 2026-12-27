@@ -2073,7 +2073,7 @@ function loadXterm() {
   if (xtermReady) return xtermReady
   patchForXterm()
   const script = (src) => new Promise((ok, ko) => { const s = h('script', { src }); s.nonce = NONCE; s.onload = ok; s.onerror = () => { s.remove(); ko() }; document.head.append(s) })
-  xtermReady = script('/vendor/xterm/xterm.js').then(() => script('/vendor/xterm/addon-fit.js')).catch((e) => { xtermReady = null; throw e })
+  xtermReady = script('/vendor/xterm/xterm.js').then(() => script('/vendor/xterm/addon-fit.js')).then(() => script('/vendor/xterm/addon-webgl.js')).catch((e) => { xtermReady = null; throw e })
   return xtermReady
 }
 const dropTerm = () => { liveTerm = null }
@@ -2118,6 +2118,13 @@ function startTerm(host, id) {
   const fit = new FitAddon.FitAddon()
   term.loadAddon(fit)
   term.open(host)
+  // Drawn on a canvas: drawn as elements, a terminal that writes all the time made the browser's memory grow
+  // by tens of megabytes a minute, never given back. Without WebGL, or its context lost, elements again.
+  try {
+    const gl = new WebglAddon.WebglAddon()
+    gl.onContextLoss(() => gl.dispose())
+    term.loadAddon(gl)
+  } catch {}
   // Keys that do not reach the terminal are said once, not at every key.
   let warned = false
   const input = (data) => post(`/api/term/${id}/input`, { data }).then((err) => { if (err && !warned) { warned = true; toast(err, 'alert') } })
@@ -2664,6 +2671,14 @@ document.addEventListener('visibilitychange', () => {
 addEventListener('focus', claimSize)
 // The keyboard came up and the page shrank: what was last said stays in sight above the field.
 addEventListener('resize', () => { if (phone.matches && document.activeElement?.id === 'composer') $('#view.thread')?.scrollTo({ top: 1e9 }) })
+// Android's back button closes the keyboard and leaves the field focused, the header and tabs still hidden for it:
+// the screen growing back by a keyboard's height lets the field go.
+let tall = visualViewport.height
+visualViewport.addEventListener('resize', () => {
+  const grew = visualViewport.height - tall > 150
+  tall = visualViewport.height
+  if (grew && phone.matches && document.activeElement?.matches('.composer textarea, .xterm-helper-textarea')) document.activeElement.blur()
+})
 sayVisible()
 render()
 phone.addEventListener('change', render)

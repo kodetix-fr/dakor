@@ -219,7 +219,7 @@ fn xterm_is_the_frozen_copy_its_readme_lists() {
             (cells.len() > 4 && cells[3].len() == 64).then(|| (cells[1], cells[3]))
         })
         .collect();
-    assert_eq!(rows.len(), 5, "{rows:?}");
+    assert_eq!(rows.len(), 7, "{rows:?}");
     for (file, hash) in rows {
         assert_eq!(crate::sys::sha256(&std::fs::read(dir.join(file)).unwrap()), hash, "{file} differs from the copy listed");
     }

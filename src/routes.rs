@@ -437,10 +437,12 @@ fn stop(app: &App, s: &TcpStream, body: &Json) -> io::Result<()> {
 }
 
 // xterm.js and its fit addon, frozen with their licences.
-const VENDOR: [(&str, &[u8]); 5] = [
+const VENDOR: [(&str, &[u8]); 7] = [
     ("xterm.js", include_bytes!("../public/vendor/xterm/xterm.js")),
     ("xterm.css", include_bytes!("../public/vendor/xterm/xterm.css")),
     ("addon-fit.js", include_bytes!("../public/vendor/xterm/addon-fit.js")),
+    ("addon-webgl.js", include_bytes!("../public/vendor/xterm/addon-webgl.js")),
+    ("LICENSE-addon-webgl.txt", include_bytes!("../public/vendor/xterm/LICENSE-addon-webgl.txt")),
     ("LICENSE-xterm.txt", include_bytes!("../public/vendor/xterm/LICENSE-xterm.txt")),
     ("LICENSE-addon-fit.txt", include_bytes!("../public/vendor/xterm/LICENSE-addon-fit.txt")),
 ];
