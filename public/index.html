@@ -2094,6 +2094,7 @@ async function showTerm(view, tty) {
     keptTerms.delete(tty.id); keptTerms.set(tty.id, kept)
     fill(view, kept.host)
     liveTerm = kept
+    kept.gl ??= drawOnCanvas(kept.term)
     try { kept.fit.fit() } catch {}
     return kept.term.focus()
   }
@@ -2109,6 +2110,27 @@ async function showTerm(view, tty) {
   liveTerm.fit.fit()
   liveTerm.term.focus()
 }
+// Drawn on a canvas: drawn as elements, a terminal that writes all the time made the browser's memory grow
+// by tens of megabytes a minute, never given back. Without WebGL, or its context lost, elements again.
+// The canvas keeps one image per character and colour and drops none, and a program that shades its text in
+// 24 bits makes new ones for ever: past a few textures of them, every terminal starts again with none.
+const ATLAS_TEXTURES = 8
+let textures = 0
+function drawOnCanvas(term) {
+  try {
+    const gl = new WebglAddon.WebglAddon()
+    gl.onContextLoss(() => gl.dispose())
+    gl.onAddTextureAtlasCanvas(() => { if (++textures === ATLAS_TEXTURES) setTimeout(forgetGlyphs) })
+    term.loadAddon(gl)
+    return gl
+  } catch {}
+}
+// The terminals share the images: they go only once none draws with them. A hidden one draws again when shown.
+function forgetGlyphs() {
+  textures = 0
+  for (const x of keptTerms.values()) { x.gl?.dispose(); x.gl = null }
+  if (liveTerm) liveTerm.gl = drawOnCanvas(liveTerm.term)
+}
 // A new xterm in `host`, tied to the terminal `id` of the server: its keys and its size go there, what it
 // draws comes from there.
 function startTerm(host, id) {
@@ -2118,13 +2140,7 @@ function startTerm(host, id) {
   const fit = new FitAddon.FitAddon()
   term.loadAddon(fit)
   term.open(host)
-  // Drawn on a canvas: drawn as elements, a terminal that writes all the time made the browser's memory grow
-  // by tens of megabytes a minute, never given back. Without WebGL, or its context lost, elements again.
-  try {
-    const gl = new WebglAddon.WebglAddon()
-    gl.onContextLoss(() => gl.dispose())
-    term.loadAddon(gl)
-  } catch {}
+  const gl = drawOnCanvas(term)
   // Keys that do not reach the terminal are said once, not at every key.
   let warned = false
   const input = (data) => post(`/api/term/${id}/input`, { data }).then((err) => { if (err && !warned) { warned = true; toast(err, 'alert') } })
@@ -2143,7 +2159,7 @@ function startTerm(host, id) {
   watch.observe(host)
   acceptFiles(host, (list) => input(` ${list.map((f) => f.path).join(' ')} `))
   rightClickCopiesOrPastes(host, term)
-  return { id, term, fit, source, host, watch }
+  return { id, term, fit, gl, source, host, watch }
 }
 // A right click copies the selection, or pastes, as in a terminal application: no menu. It is the page's:
 // xterm would report it to a program that follows the mouse (Claude Code), which pastes on it by itself,
