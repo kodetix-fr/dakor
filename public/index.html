@@ -162,7 +162,7 @@ details.fold[open] summary { color: var(--onPrimary); background: var(--primary)
 .srow .what.mono { font-family: var(--mono); font-size: 13px; color: var(--text2) }
 .srow .when { flex: none; display: inline-flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 700; color: var(--muted); white-space: nowrap }
 .srow.infra { background: var(--badBg); }
-.srow.infra > .st { color: var(--danger); animation: wiggle 1.3s ease-in-out infinite; animation-delay: var(--breath, 0s); transform-origin: 50% 10% }
+.srow.infra > .st { color: var(--danger); animation: wiggle 1.3s ease-in-out infinite; transform-origin: 50% 10% }
 .srow.wait { background: color-mix(in srgb, var(--st-wait) 10%, transparent) }
 .srow.wait > .st { color: var(--st-wait) }
 .srow.watch > .st { color: var(--st-watch) }
@@ -178,12 +178,12 @@ details.fold[open] summary { color: var(--onPrimary); background: var(--primary)
 /* One small animation per state, nothing at rest; their phase follows the clock, so a redraw does not restart them. */
 @keyframes wave { 0%, 60%, 100% { opacity: .25; transform: none } 30% { opacity: 1; transform: translateY(-2px) } }
 .busy { flex: none; display: inline-flex; align-items: center; gap: 2px }
-.busy i { width: 4px; height: 4px; border-radius: 50%; background: var(--st-work); animation: wave 1.2s ease-in-out infinite; animation-delay: var(--wave, 0s) }
-.busy i:nth-child(2) { animation-delay: calc(var(--wave, 0s) + .15s) }
-.busy i:nth-child(3) { animation-delay: calc(var(--wave, 0s) + .3s) }
+.busy i { width: 4px; height: 4px; border-radius: 50%; background: var(--st-work); animation: wave 1.2s ease-in-out infinite }
+.busy i:nth-child(2) { animation-delay: .15s }
+.busy i:nth-child(3) { animation-delay: .3s }
 /* The ring of what waits fades as an opacity, on a layer of its own: animating a box-shadow repaints at every
    frame, and the blur under the panels with it. */
-.srow.infra::after, .srow.wait::after, .gwait.infra::after, .gwait.wait::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; will-change: opacity; animation: ring 2.4s ease-out infinite; animation-delay: var(--breath, 0s) }
+.srow.infra::after, .srow.wait::after, .gwait.infra::after, .gwait.wait::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; will-change: opacity; animation: ring 2.4s ease-out infinite }
 .srow.infra::after, .gwait.infra::after { --ring: var(--red); animation-duration: 1.3s }
 .srow.wait::after, .gwait.wait::after { --ring: var(--orange) }
 .srow::after { box-shadow: inset 0 0 0 2px var(--ring) }
@@ -500,7 +500,8 @@ function h(tag, attrs = {}, ...children) {
   const el = document.createElement(tag)
   for (const [k, v] of Object.entries(attrs)) {
     if (v == null || v === false) continue
-    if (k.startsWith('on')) el.addEventListener(k.slice(2), v)
+    // As a property, its answer ignored: redraw() hands it over to the element it keeps.
+    if (k.startsWith('on')) { el[k] = (e) => { v(e) }; (el.handled ??= []).push(k) }
     else if (k === 'class') el.className = v
     else if (k === 'value') el.value = v
     // Through the CSSOM: the policy allows no style attribute.
@@ -528,10 +529,31 @@ function focusKey(el) {
 }
 // A redraw replaces every element: the one that had the keyboard focus gets it back in its new form, from
 // this drawing or from the one of a part drawn right after it (the view inside the pane).
-function fill(el, ...children) {
+function fill(el, ...children) { keepingFocus(el, () => el.replaceChildren(...kids(children))) }
+// As fill(), for what is drawn again and again: what did not change stays the element it was. One taken
+// out of the page can stay in memory for good, held by a browser extension that watches the page. Only for
+// parts whose code keeps no element of its own drawing, and adds no listener to one.
+function redraw(el, ...children) {
+  keepingFocus(el, () => {
+    const old = [...el.childNodes], next = kids(children).map((c) => (c instanceof Node ? c : document.createTextNode(c)))
+    next.forEach((n, i) => (old[i] ? patch(old[i], n) : el.append(n)))
+    for (const gone of old.slice(next.length)) gone.remove()
+  })
+}
+// A field holds what its attributes do not say: always the new one.
+const FIELDS = ['INPUT', 'TEXTAREA', 'SELECT']
+function patch(old, now) {
+  if (old === now) return
+  if (old.nodeName !== now.nodeName || old.childNodes.length !== now.childNodes.length || FIELDS.includes(now.nodeName) || !old.cloneNode(false).isEqualNode(now.cloneNode(false))) return old.replaceWith(now)
+  for (const k of new Set([...(old.handled ?? []), ...(now.handled ?? [])])) old[k] = now[k]
+  old.handled = now.handled
+  const next = [...now.childNodes]
+  ;[...old.childNodes].forEach((c, i) => patch(c, next[i]))
+}
+function keepingFocus(el, draw) {
   const active = document.activeElement
   if (active && active !== el && el.contains(active)) { refocus = focusKey(active); queueMicrotask(() => { refocus = null }) }
-  el.replaceChildren(...kids(children))
+  draw()
   if (!refocus || (document.activeElement && document.activeElement !== document.body)) return
   const back = document.querySelector(refocus)
   if (back) { back.focus({ preventScroll: true }); refocus = null }
@@ -1192,7 +1214,7 @@ function renderTop() {
   // What the page shows is the last good reading of `claude agents`.
   const poll = snap.poll
   const stale = poll?.failedAt > poll?.at && Date.now() - poll.at > 15_000 ? h('div', { class: 'pill dry', role: 'alert' }, icon('alert', 14), ' ', t('stale', { time: clock(poll.at) })) : null
-  fill($('#top'),
+  redraw($('#top'),
     h('button', { type: 'button', class: 'logo', 'aria-label': 'dakor', 'data-focus': 'logo', onclick: () => select(order(lists())[0] ?? null) }, logo()),
     h('div', { class: 'counts' },
       // The next request, around the groups, its group unfolded.
@@ -1256,9 +1278,7 @@ function renderQueue() {
   const rail = folded && !phone.matches
   side.className = rail ? 'queue rail' : 'queue'
   queueGrip.hidden = phone.matches || rail
-  document.documentElement.style.setProperty('--wave', `${-(Date.now() % 1200)}ms`)
-  document.documentElement.style.setProperty('--breath', `${-(Date.now() % 2000)}ms`)
-  fill(side,
+  redraw(side,
     h('div', { class: 'chips', role: 'group', 'aria-label': t('groups') },
       phone.matches ? null : btn('icon sm', t(rail ? 'unfold' : 'fold'), rail ? 'unfold' : 'fold', () => fold(!rail)),
       btn('sm', t('group.new'), 'plus', () => openGroups(true), { text: t('group.new') }),
@@ -1267,6 +1287,7 @@ function renderQueue() {
     h('p', { class: 'keys', 'aria-label': t('keys') },
       [['j k', 'updown', 'keys.updown'], ['a', 'check', 'keys.a'], ['d', 'x', 'keys.d'], ['1 2 3', 'question', 'keys.num'], ['e', 'done', 'keys.e'], ['r', 'send', 'keys.r'], ['n', 'plus', 'keys.n'], ['t', 'terminal', 'keys.t'], ['i', 'panel', 'keys.i'], ['[', 'fold', 'keys.fold'], ['Ctrl K', 'search', 'keys.k']]
         .filter(([k]) => keysOn || k === 'Ctrl K').map(([k, i, label]) => h('span', { title: t(label), class: 'inline g4' }, h('kbd', {}, k), icon(i, 16), h('span', { class: 'sr' }, t(label))))))
+  for (const a of side.getAnimations({ subtree: true })) if (a.effect.getTiming().iterations === Infinity) a.startTime = 0
   renderWaits()
 }
 
@@ -1296,7 +1317,7 @@ function renderWaits() {
   const reads = L.done.map((d) => item(d.session, 'read', t('review'), (d.message || '').split('\n')[0], [btn('sm primary', t('validate'), 'check', () => queueRead(d), { text: t('validate'), size: 16 }), open(d.session)], false, d.at))
   box.hidden = !(asks.length + reads.length)
   box.setAttribute('aria-label', t('waiting'))
-  fill(box, asks.length ? [h('h2', {}, icon('bell', 14), t('waiting'), ` · ${asks.length}`), asks] : null,
+  redraw(box, asks.length ? [h('h2', {}, icon('bell', 14), t('waiting'), ` · ${asks.length}`), asks] : null,
     reads.length ? [h('h2', {}, icon('eye', 14), t('review'), ` · ${reads.length}`), reads] : null)
 }
 
@@ -1634,7 +1655,7 @@ function threadView(view, items) {
   const busy = s?.status === 'busy'
   const live = (i) => busy && i === turns.length - 1
   const arts = new Map((detailOf === sel ? detail?.artifacts ?? [] : []).map((a) => [a.url, a]))
-  fill(view,
+  redraw(view,
     items.length ? seg(t('tab.thread'), [[false, t('thread.all')], [true, t('thread.mine')]], mineOnly, (v) => { mineOnly = v; renderView() }, { cls: 'seg2' }) : null,
     detailError ? h('p', { class: 'empty', role: 'alert' }, t('err.detail', { error: detailError })) : detailOf === sel && !detail ? h('p', { class: 'empty' }, t('no.transcript')) : null,
     turns.map((turn, i) => h('article', { class: 'turn', 'data-turn': i, 'data-focus': `turn:${turn.ask?.at ?? turn.steps[0]?.at ?? i}` },
@@ -2213,14 +2234,14 @@ function renderInspector(box = $('#inspector')) {
   if (!inspOpen && !narrow.matches) {
     // Hidden: one icon per section that has something, with its count; any of them opens the panel.
     const railBtn = (iconName, label) => btn('icon sm flat', label, iconName, () => showInsp(true), { 'data-focus': iconName })
-    fill(box, [['flag', t('task'), 0], ['art', t('artifacts'), arts.length + before.length], ['plan', t('plan'), steps.length], ['diff', t('files', { n: files.length }), files.length], ['coin', t('cost'), 0]]
+    redraw(box, [['flag', t('task'), 0], ['art', t('artifacts'), arts.length + before.length], ['plan', t('plan'), steps.length], ['diff', t('files', { n: files.length }), files.length], ['coin', t('cost'), 0]]
       .filter(([, , n], i) => i === 0 || i === 4 || n)
       .map(([i, label, n]) => { const b = railBtn(i, label); if (n) b.append(h('span', { class: 'n', 'aria-hidden': 'true' }, n)); return b }))
     return
   }
   // The session's title, then its first request: not a resume summary, which is not a request.
   const first = prompts[0]?.text ?? ''
-  fill(box,
+  redraw(box,
     section('flag', t('task'), (s.title || d?.title) ? h('b', { class: 'task-title' }, s.title || d.title) : null,
       first ? h('p', { class: taskOpen ? 'task-text' : 'task-text clamp' }, first) : null,
       first.length > 180 ? h('button', { type: 'button', class: 'textlink', 'data-focus': 'task', onclick: () => { taskOpen = !taskOpen; renderInspector() } }, t(taskOpen ? 'task.less' : 'task.more')) : null),

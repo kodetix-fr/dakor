@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- **Fixed**: with a browser extension that watches pages (a password manager), the tab kept every element
+  the page had drawn and replaced, and its memory grew by gigabytes in a day. The bar, the queue, the
+  panel and the thread now keep what did not change.
 - **Faster**: the detail of a session with hundreds of subagents answers more than twice as fast, and no
   longer reads its whole transcript again now and then.
 - **Fixed**: a tab showing a busy terminal grew by tens of megabytes a minute, up to more than 10 GB after a
